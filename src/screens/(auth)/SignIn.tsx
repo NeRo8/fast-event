@@ -1,13 +1,14 @@
+import { colors } from "@/src/constants/colors";
 import { useSignIn } from "@/src/services/api/auth/mutations";
 import { useSetCredentials } from "@/src/store/AuthStore";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ActivityIndicator,
-  PlatformColor,
   Pressable,
   ScrollView,
+  StyleSheet,
   Text,
   TextInput,
   View,
@@ -15,8 +16,8 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const useLogin = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("artur.duchenko@gmail.com");
+  const [password, setPassword] = useState("adminadmin");
   const { mutateAsync: signIn, isPending } = useSignIn();
   const setCredentials = useSetCredentials();
 
@@ -35,130 +36,69 @@ const useLogin = () => {
 };
 
 export const SignInScreen = () => {
-  const { email, password, setEmail, setPassword, handleSignIn, isPending } = useLogin();
+  const { email, password, setEmail, setPassword, handleSignIn, isPending } =
+    useLogin();
   const insets = useSafeAreaInsets();
+
+  const scrollContentStyle = useMemo(
+    () => ({
+      paddingTop: insets.top + 48,
+      paddingBottom: insets.bottom + 24,
+    }),
+    [insets.top, insets.bottom],
+  );
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: PlatformColor("systemBackground") }}
-      contentContainerStyle={{
-        flexGrow: 1,
-        paddingHorizontal: 24,
-        paddingTop: insets.top + 48,
-        paddingBottom: insets.bottom + 24,
-      }}
+      style={styles.scroll}
+      contentContainerStyle={[styles.scrollContent, scrollContentStyle]}
       keyboardShouldPersistTaps="handled"
     >
-      <View style={{ marginBottom: 48 }}>
-        <View
-          style={{
-            width: 64,
-            height: 64,
-            borderRadius: 16,
-            borderCurve: "continuous",
-            backgroundColor: "#007AFF",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: 20,
-            boxShadow: "0 4px 16px rgba(0, 122, 255, 0.35)",
-          }}
-        >
-          <Ionicons name="flash" size={32} color="white" />
+      <View style={styles.hero}>
+        <View style={styles.logo}>
+          <Ionicons name="flash" size={32} color={colors.onTint} />
         </View>
-        <Text
-          style={{
-            fontSize: 34,
-            fontWeight: "700",
-            color: PlatformColor("label"),
-            marginBottom: 6,
-          }}
-        >
-          FastEvent
-        </Text>
-        <Text style={{ fontSize: 17, color: PlatformColor("secondaryLabel") }}>
-          Sign in to continue
-        </Text>
+        <Text style={styles.appTitle}>FastEvent</Text>
+        <Text style={styles.appSubtitle}>Sign in to continue</Text>
       </View>
 
-      <View style={{ gap: 14 }}>
-        <View style={{ gap: 6 }}>
-          <Text
-            style={{
-              fontSize: 13,
-              fontWeight: "600",
-              color: PlatformColor("secondaryLabel"),
-              textTransform: "uppercase",
-              letterSpacing: 0.6,
-            }}
-          >
-            Email
-          </Text>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              height: 52,
-              backgroundColor: PlatformColor("secondarySystemBackground"),
-              borderRadius: 12,
-              borderCurve: "continuous",
-              paddingHorizontal: 14,
-              gap: 10,
-            }}
-          >
-            <Ionicons name="mail-outline" size={20} color={PlatformColor("tertiaryLabel") as any} />
+      <View style={styles.form}>
+        <View style={styles.fieldGroup}>
+          <Text style={styles.fieldLabel}>Email</Text>
+          <View style={styles.inputRow}>
+            <Ionicons
+              name="mail-outline"
+              size={20}
+              color={colors.tertiaryLabel}
+            />
             <TextInput
               autoCapitalize="none"
               placeholder="you@example.com"
-              placeholderTextColor={PlatformColor("placeholderText") as any}
+              placeholderTextColor={colors.placeholderText}
               keyboardType="email-address"
               value={email}
               onChangeText={setEmail}
-              style={{
-                flex: 1,
-                fontSize: 17,
-                color: PlatformColor("label") as any,
-              }}
+              style={styles.input}
             />
           </View>
         </View>
 
-        <View style={{ gap: 6 }}>
-          <Text
-            style={{
-              fontSize: 13,
-              fontWeight: "600",
-              color: PlatformColor("secondaryLabel"),
-              textTransform: "uppercase",
-              letterSpacing: 0.6,
-            }}
-          >
-            Password
-          </Text>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              height: 52,
-              backgroundColor: PlatformColor("secondarySystemBackground"),
-              borderRadius: 12,
-              borderCurve: "continuous",
-              paddingHorizontal: 14,
-              gap: 10,
-            }}
-          >
-            <Ionicons name="lock-closed-outline" size={20} color={PlatformColor("tertiaryLabel") as any} />
+        <View style={styles.fieldGroup}>
+          <Text style={styles.fieldLabel}>Password</Text>
+          <View style={styles.inputRow}>
+            <Ionicons
+              name="lock-closed-outline"
+              size={20}
+              color={colors.tertiaryLabel}
+            />
             <TextInput
               autoCapitalize="none"
               secureTextEntry
               placeholder="••••••••"
-              placeholderTextColor={PlatformColor("placeholderText") as any}
+              placeholderTextColor={colors.placeholderText}
               value={password}
               onChangeText={setPassword}
-              style={{
-                flex: 1,
-                fontSize: 17,
-                color: PlatformColor("label") as any,
-              }}
+              style={styles.input}
             />
           </View>
         </View>
@@ -166,27 +106,99 @@ export const SignInScreen = () => {
         <Pressable
           onPress={handleSignIn}
           disabled={isPending}
-          style={({ pressed }) => ({
-            height: 52,
-            backgroundColor: "#007AFF",
-            borderRadius: 12,
-            borderCurve: "continuous",
-            alignItems: "center",
-            justifyContent: "center",
-            marginTop: 8,
-            opacity: pressed || isPending ? 0.75 : 1,
-            boxShadow: "0 4px 12px rgba(0, 122, 255, 0.3)",
-          })}
+          style={({ pressed }) => [
+            styles.signInButton,
+            (pressed || isPending) && styles.signInButtonPressed,
+          ]}
         >
           {isPending ? (
-            <ActivityIndicator color="white" />
+            <ActivityIndicator color={colors.onTint} />
           ) : (
-            <Text style={{ color: "white", fontSize: 17, fontWeight: "600" }}>
-              Sign In
-            </Text>
+            <Text style={styles.signInButtonText}>Sign In</Text>
           )}
         </Pressable>
       </View>
     </ScrollView>
   );
 };
+
+const styles = StyleSheet.create({
+  scroll: {
+    flex: 1,
+    backgroundColor: colors.systemBackground,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    paddingHorizontal: 24,
+  },
+  hero: {
+    marginBottom: 48,
+  },
+  logo: {
+    width: 64,
+    height: 64,
+    borderRadius: 16,
+    borderCurve: "continuous",
+    backgroundColor: colors.tint,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: 20,
+    boxShadow: colors.shadowLogo,
+  },
+  appTitle: {
+    fontSize: 34,
+    fontWeight: "700",
+    color: colors.label,
+    marginBottom: 6,
+  },
+  appSubtitle: {
+    fontSize: 17,
+    color: colors.secondaryLabel,
+  },
+  form: {
+    gap: 14,
+  },
+  fieldGroup: {
+    gap: 6,
+  },
+  fieldLabel: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: colors.secondaryLabel,
+    textTransform: "uppercase",
+    letterSpacing: 0.6,
+  },
+  inputRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    height: 52,
+    backgroundColor: colors.secondarySystemBackground,
+    borderRadius: 12,
+    borderCurve: "continuous",
+    paddingHorizontal: 14,
+    gap: 10,
+  },
+  input: {
+    flex: 1,
+    fontSize: 17,
+    color: colors.label,
+  },
+  signInButton: {
+    height: 52,
+    backgroundColor: colors.tint,
+    borderRadius: 12,
+    borderCurve: "continuous",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 8,
+    boxShadow: colors.shadowPrimaryButton,
+  },
+  signInButtonPressed: {
+    opacity: 0.75,
+  },
+  signInButtonText: {
+    color: colors.onTint,
+    fontSize: 17,
+    fontWeight: "600",
+  },
+});

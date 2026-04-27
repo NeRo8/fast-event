@@ -1,75 +1,45 @@
+import { colors } from "@/src/constants/colors";
 import { Event } from "@/src/services/api/events/types";
+import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
-import { PlatformColor, Pressable, Text, View } from "react-native";
-
-type EventItemProps = Event & {
-  onPress: () => void;
-};
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 const STATUS_CONFIG = {
-  active: { label: "Active", color: "#34C759", bg: "rgba(52, 199, 89, 0.12)" },
-  closed: { label: "Closed", color: PlatformColor("secondaryLabel"), bg: PlatformColor("tertiarySystemFill") },
+  active: { label: "Active" },
+  closed: { label: "Closed" },
 };
 
-export const EventItem = ({ title, description, status, onPress }: EventItemProps) => {
+export const EventItem = ({ id, title, description, status }: Event) => {
+  const navigation = useNavigation();
+
   const statusConfig = STATUS_CONFIG[status];
+  const badgeStyle =
+    status === "active" ? styles.badgeActive : styles.badgeClosed;
+  const badgeTextStyle =
+    status === "active" ? styles.badgeTextActive : styles.badgeTextClosed;
 
   const handlePress = () => {
     Haptics.selectionAsync();
-    onPress();
+    navigation.navigate("Event", { eventId: id });
   };
 
   return (
     <Pressable onPress={handlePress}>
       {({ pressed }) => (
-        <View
-          style={{
-            backgroundColor: PlatformColor("secondarySystemBackground"),
-            borderRadius: 14,
-            borderCurve: "continuous",
-            padding: 16,
-            gap: 8,
-            opacity: pressed ? 0.75 : 1,
-            boxShadow: "0 1px 4px rgba(0, 0, 0, 0.06)",
-          }}
-        >
-          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
-            <Text
-              style={{
-                fontSize: 16,
-                fontWeight: "600",
-                color: PlatformColor("label"),
-                flex: 1,
-              }}
-              numberOfLines={1}
-            >
+        <View style={[styles.card, pressed && styles.cardPressed]}>
+          <View style={styles.headerRow}>
+            <Text style={styles.title} numberOfLines={1}>
               {title}
             </Text>
-            <View
-              style={{
-                paddingHorizontal: 10,
-                paddingVertical: 4,
-                borderRadius: 20,
-                backgroundColor: statusConfig.bg as any,
-              }}
-            >
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: "600",
-                  color: statusConfig.color as any,
-                }}
-              >
+            <View style={[styles.badge, badgeStyle]}>
+              <Text style={[styles.badgeText, badgeTextStyle]}>
                 {statusConfig.label}
               </Text>
             </View>
           </View>
 
           {description ? (
-            <Text
-              style={{ fontSize: 14, color: PlatformColor("secondaryLabel"), lineHeight: 20 }}
-              numberOfLines={2}
-            >
+            <Text style={styles.description} numberOfLines={2}>
               {description}
             </Text>
           ) : null}
@@ -78,3 +48,55 @@ export const EventItem = ({ title, description, status, onPress }: EventItemProp
     </Pressable>
   );
 };
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.secondarySystemBackground,
+    borderRadius: 14,
+    borderCurve: "continuous",
+    padding: 16,
+    gap: 8,
+    boxShadow: colors.shadowCard,
+  },
+  cardPressed: {
+    opacity: 0.75,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  title: {
+    fontSize: 16,
+    fontWeight: "600",
+    color: colors.label,
+    flex: 1,
+  },
+  badge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
+  badgeActive: {
+    backgroundColor: colors.successMutedBg,
+  },
+  badgeClosed: {
+    backgroundColor: colors.tertiarySystemFill,
+  },
+  badgeText: {
+    fontSize: 12,
+    fontWeight: "600",
+  },
+  badgeTextActive: {
+    color: colors.success,
+  },
+  badgeTextClosed: {
+    color: colors.secondaryLabel,
+  },
+  description: {
+    fontSize: 14,
+    color: colors.secondaryLabel,
+    lineHeight: 20,
+  },
+});

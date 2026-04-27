@@ -1,3 +1,4 @@
+import { colors } from "@/src/constants/colors";
 import { useOrganizations } from "@/src/services/api/organizations/queries";
 import { Organization } from "@/src/services/api/organizations/types";
 import {
@@ -5,15 +6,15 @@ import {
   useSetSelectedOrganization,
 } from "@/src/store/AppStore";
 import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 import { Checkbox } from "expo-checkbox";
 import * as Haptics from "expo-haptics";
-import { useRouter } from "expo-router";
 import { useCallback, useState } from "react";
 import {
   FlatList,
   ListRenderItemInfo,
-  PlatformColor,
   Pressable,
+  StyleSheet,
   Text,
   View,
 } from "react-native";
@@ -22,7 +23,7 @@ import { OrganizationItem } from "./widgets/OrganizationItem";
 const keyExtractor = (item: Organization) => item.id.toString();
 
 export const ChooseOrganizationScreen = () => {
-  const router = useRouter();
+  const navigation = useNavigation();
   const { data: organizations } = useOrganizations();
 
   const [rememberOrganization, setRememberOrganization] = useState(false);
@@ -31,7 +32,7 @@ export const ChooseOrganizationScreen = () => {
 
   const handlePressOrganization = useCallback(
     (organizationId: number) => setSelectedOrganization(organizationId),
-    [],
+    [setSelectedOrganization],
   );
 
   const renderItem = ({ item }: ListRenderItemInfo<Organization>) => (
@@ -43,53 +44,34 @@ export const ChooseOrganizationScreen = () => {
   );
 
   const handlePressContinue = useCallback(() => {
-    if (rememberOrganization) {
-      setSelectedOrganization(selectedOrganizationId);
-    }
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    router.replace("/(main)/events");
-  }, [rememberOrganization, selectedOrganizationId]);
+    navigation.navigate("Main");
+  }, []);
 
   return (
-    <View
-      style={{ flex: 1, backgroundColor: PlatformColor("systemBackground") }}
-    >
+    <View style={styles.screen}>
       <FlatList
         data={organizations}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ padding: 16, gap: 10 }}
+        contentContainerStyle={styles.listContent}
       />
 
-      <View
-        style={{
-          padding: 16,
-          gap: 12,
-          borderTopWidth: 0.5,
-          borderTopColor: PlatformColor("separator"),
-          backgroundColor: PlatformColor("systemBackground"),
-        }}
-      >
+      <View style={styles.footer}>
         <Pressable
           onPress={() => {
             Haptics.selectionAsync();
             setRememberOrganization((v) => !v);
           }}
-          style={{ flexDirection: "row", alignItems: "center", gap: 10 }}
+          style={styles.rememberRow}
         >
           <Checkbox
             value={rememberOrganization}
             onValueChange={setRememberOrganization}
-            color={rememberOrganization ? "#007AFF" : undefined}
+            color={rememberOrganization ? colors.tint : undefined}
           />
-          <Text
-            style={{
-              fontSize: 15,
-              color: PlatformColor("secondaryLabel"),
-              flex: 1,
-            }}
-          >
+          <Text style={styles.rememberLabel}>
             Remember and skip this step next time
           </Text>
         </Pressable>
@@ -97,36 +79,77 @@ export const ChooseOrganizationScreen = () => {
         <Pressable
           onPress={handlePressContinue}
           disabled={!selectedOrganizationId}
-          style={({ pressed }) => ({
-            height: 52,
-            backgroundColor: selectedOrganizationId
-              ? "#007AFF"
-              : PlatformColor("tertiarySystemFill"),
-            borderRadius: 14,
-            borderCurve: "continuous",
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: 8,
-            opacity: pressed ? 0.75 : 1,
-          })}
+          style={({ pressed }) => [
+            styles.continueButton,
+            !selectedOrganizationId && styles.continueButtonDisabled,
+            pressed && !!selectedOrganizationId && styles.continueButtonPressed,
+          ]}
         >
           <Text
-            style={{
-              fontSize: 17,
-              fontWeight: "600",
-              color: selectedOrganizationId
-                ? "white"
-                : PlatformColor("tertiaryLabel"),
-            }}
+            style={[
+              styles.continueText,
+              !selectedOrganizationId && styles.continueTextDisabled,
+            ]}
           >
             Continue
           </Text>
           {!!selectedOrganizationId && (
-            <Ionicons name="arrow-forward" size={18} color="white" />
+            <Ionicons name="arrow-forward" size={18} color={colors.onTint} />
           )}
         </Pressable>
       </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.systemBackground,
+  },
+  listContent: {
+    padding: 16,
+    gap: 10,
+  },
+  footer: {
+    padding: 16,
+    gap: 12,
+    borderTopWidth: 0.5,
+    borderTopColor: colors.separator,
+    backgroundColor: colors.systemBackground,
+  },
+  rememberRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+  },
+  rememberLabel: {
+    fontSize: 15,
+    color: colors.secondaryLabel,
+    flex: 1,
+  },
+  continueButton: {
+    height: 52,
+    backgroundColor: colors.tint,
+    borderRadius: 14,
+    borderCurve: "continuous",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+  },
+  continueButtonDisabled: {
+    backgroundColor: colors.tertiarySystemFill,
+  },
+  continueButtonPressed: {
+    opacity: 0.75,
+  },
+  continueText: {
+    fontSize: 17,
+    fontWeight: "600",
+    color: colors.onTint,
+  },
+  continueTextDisabled: {
+    color: colors.tertiaryLabel,
+  },
+});
