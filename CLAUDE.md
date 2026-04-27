@@ -1,0 +1,81 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+# Development
+npx expo start          # Start dev server (all platforms)
+npx expo start --ios    # iOS only
+npx expo start --android # Android only
+npx expo start --web    # Web only
+
+# Code quality
+npm run lint            # ESLint (expo + tanstack/query plugins)
+npm run type-check      # TypeScript (tsc --noEmit)
+
+# API types
+npm run generate:api    # Regenerate OpenAPI types from http://127.0.0.1:8000/api/schema
+```
+
+No test suite is currently configured.
+
+## Architecture
+
+### Tech Stack
+
+- **Expo ~54** with New Architecture, React Compiler, and Typed Routes enabled
+- **React Query 5** for server state; **Zustand 5** for client state
+- **Axios** with a Bearer token interceptor (token sourced from AuthStore)
+- **OpenAPI TypeScript** — types in `src/services/api/schema.d.ts` are auto-generated; run `generate:api` after backend schema changes
+
+### Navigation
+
+Navigation is purely code-based (not file-based despite Expo Router being present):
+
+```
+RootNavigation (conditional on isAuthenticated)
+├── AuthNavigation (Stack)         — SignIn screen
+└── GlobalNavigation (Stack)       — authenticated app
+    ├── ChooseOrganization          — shown first if no org selected
+    ├── Main → MainNavigation (Bottom Tabs)
+    │   ├── Events
+    │   ├── Groups
+    │   └── Profile
+    └── Event                       — event detail
+```
+
+Navigation param types live in `src/navigations/types.ts`.
+
+### State Management
+
+Two Zustand stores in `src/store/`:
+- **AuthStore** — `accessToken`, `refreshToken`, `isAuthenticated`; call `setCredentials()` after login, `reset()` on logout
+- **AppStore** — `selectedOrganizationId`; set after org selection in ChooseOrganization
+
+Both export selector hooks (e.g. `useIsAuthenticatedSelector`) for fine-grained re-renders.
+
+### API Layer
+
+Each resource lives in `src/services/api/<resource>/` with three files:
+- `api.ts` — async functions calling Axios
+- `queries.ts` / `mutations.ts` — React Query hooks
+- `types.ts` — types derived from the OpenAPI schema
+
+Query keys always include `organizationId` when org-scoped; queries are disabled (`enabled: false`) when `selectedOrganizationId` is absent. Mutations invalidate related query keys in `onSettled` — see `useRespondToEvent` in `src/services/api/events/mutations.ts` as the reference pattern.
+
+The shared Axios instance and QueryClient are in `src/services/api/api.ts`. `ErrorHandler` in `src/services/api/error.ts` handles 401s (logout not yet implemented).
+
+### Styling Conventions
+
+- `StyleSheet.create()` at the bottom of each file
+- Colors centralized in `src/constants/colors.ts` using `PlatformColor` for iOS semantic colors (light/dark mode)
+- Safe area insets via `useSafeAreaInsets()` — do not hardcode padding for notch/home-indicator areas
+
+### Code Conventions
+
+- Path alias `@/*` maps to `./` — use absolute imports via `@/`
+- Screen-local subcomponents go in a `widgets/` subdirectory alongside the screen `index.tsx`
+- Route group folders use parentheses: `(auth)`, `(main)` — purely organizational, no routing significance
+- Environment variable for backend: `EXPO_PUBLIC_API_URL` (default `http://127.0.0.1:8000`)

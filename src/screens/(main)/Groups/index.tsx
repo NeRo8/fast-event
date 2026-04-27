@@ -2,15 +2,12 @@ import { colors } from "@/src/constants/colors";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  FlatList,
-  ListRenderItemInfo,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { FlatList, ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
+import { GroupItem } from "./widgets/GroupItem";
 
 const keyExtractor = (item: Group) => item.id.toString();
+
+const renderItem = ({ item }: ListRenderItemInfo<Group>) => <GroupItem {...item} />;
 
 const EmptyState = () => (
   <View style={styles.emptyRoot}>
@@ -19,17 +16,6 @@ const EmptyState = () => (
     <Text style={styles.emptySubtitle}>
       Groups for this organization will appear here once they are created.
     </Text>
-  </View>
-);
-
-const renderItem = ({ item }: ListRenderItemInfo<Group>) => (
-  <View style={styles.card}>
-    <Text style={styles.cardTitle}>{item.name}</Text>
-    {!!item.description && (
-      <Text style={styles.cardDescription} selectable>
-        {item.description}
-      </Text>
-    )}
   </View>
 );
 
@@ -75,22 +61,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.tertiaryLabel,
     textAlign: "center",
-  },
-  card: {
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 12,
-    borderCurve: "continuous",
-    backgroundColor: colors.secondarySystemGroupedBackground,
-    gap: 4,
-  },
-  cardTitle: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: colors.label,
-  },
-  cardDescription: {
-    fontSize: 15,
-    color: colors.secondaryLabel,
   },
 });

@@ -22,7 +22,14 @@ export const GlobalNavigation = () => {
       }}
     >
       <GlobalNativeStack.Screen name="Main" component={MainNavigation} />
-      <GlobalNativeStack.Screen name="Event" component={EventScreen} />
+      <GlobalNativeStack.Screen
+        name="Event"
+        component={EventScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Event",
+        }}
+      />
       <GlobalNativeStack.Screen
         name="ChooseOrganization"
         component={ChooseOrganizationScreen}
