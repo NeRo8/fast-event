@@ -1,5 +1,7 @@
 import { colors } from "@/src/constants/colors";
-import { StyleSheet, Text, View } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
+import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
 
 export interface MemberItemProps {
   user: {
@@ -9,6 +11,7 @@ export interface MemberItemProps {
   };
   joined_at: string;
   role: "manager" | "worker" | "org_admin" | undefined;
+  phoneNumber: string | undefined;
 }
 
 const ROLE_CONFIG = {
@@ -29,7 +32,33 @@ const ROLE_CONFIG = {
   },
 } as const;
 
-export const MemberItem = ({ user, joined_at, role }: MemberItemProps) => {
+const CallButton = ({ phoneNumber }: { phoneNumber: string }) => {
+  const handlePress = async () => {
+    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Linking.openURL(`tel:${phoneNumber}`);
+  };
+
+  return (
+    <Pressable
+      onPress={handlePress}
+      style={({ pressed }) => [
+        styles.callButton,
+        pressed && styles.callButtonPressed,
+      ]}
+      accessibilityRole="button"
+      accessibilityLabel={`Call ${phoneNumber}`}
+    >
+      <Ionicons name="call" size={16} color={colors.onTint} />
+    </Pressable>
+  );
+};
+
+export const MemberItem = ({
+  user,
+  joined_at,
+  role,
+  phoneNumber,
+}: MemberItemProps) => {
   const fullName =
     user.first_name && user.last_name
       ? `${user.first_name} ${user.last_name}`
@@ -49,28 +78,41 @@ export const MemberItem = ({ user, joined_at, role }: MemberItemProps) => {
 
   return (
     <View style={styles.card}>
-      <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{initials}</Text>
+      <View style={styles.avatarCol}>
+        <View style={styles.avatar}>
+          <Text style={styles.avatarText}>{initials}</Text>
+        </View>
+        <View style={[styles.roleBadge, { backgroundColor: roleBadge.bg }]}>
+          <Text style={[styles.roleText, { color: roleBadge.color }]}>
+            {roleBadge.label}
+          </Text>
+        </View>
       </View>
 
       <View style={styles.info}>
-        <View style={styles.nameRow}>
-          <Text style={styles.name} numberOfLines={1}>
-            {fullName ?? user.username}
-          </Text>
-          <View style={[styles.roleBadge, { backgroundColor: roleBadge.bg }]}>
-            <Text style={[styles.roleText, { color: roleBadge.color }]}>
-              {roleBadge.label}
-            </Text>
-          </View>
-        </View>
+        <Text style={styles.name} numberOfLines={1}>
+          {fullName ?? user.username}
+        </Text>
 
         {fullName ? (
           <Text style={styles.username}>@{user.username}</Text>
         ) : null}
 
+        {phoneNumber ? (
+          <View style={styles.phoneRow}>
+            <Ionicons
+              name="call-outline"
+              size={12}
+              color={colors.tertiaryLabel}
+            />
+            <Text style={styles.phoneNumber}>{phoneNumber}</Text>
+          </View>
+        ) : null}
+
         <Text style={styles.joined}>Joined {joinedDate}</Text>
       </View>
+
+      {phoneNumber ? <CallButton phoneNumber={phoneNumber} /> : null}
     </View>
   );
 };
@@ -86,6 +128,13 @@ const styles = StyleSheet.create({
     gap: 12,
     boxShadow: colors.shadowCard,
   },
+
+  /* ── Avatar column ── */
+  avatarCol: {
+    alignItems: "center",
+    gap: 6,
+    flexShrink: 0,
+  },
   avatar: {
     width: 46,
     height: 46,
@@ -93,45 +142,63 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(0, 122, 255, 0.12)",
     alignItems: "center",
     justifyContent: "center",
-    flexShrink: 0,
   },
   avatarText: {
     fontSize: 17,
     fontWeight: "700",
     color: colors.tint,
   },
+  roleBadge: {
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 5,
+    borderCurve: "continuous",
+  },
+  roleText: {
+    fontSize: 10,
+    fontWeight: "600",
+  },
+
+  /* ── Info ── */
   info: {
     flex: 1,
-    gap: 2,
-  },
-  nameRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 8,
+    gap: 3,
   },
   name: {
-    flex: 1,
     fontSize: 15,
     fontWeight: "600",
     color: colors.label,
   },
-  roleBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 6,
-    borderCurve: "continuous",
-  },
-  roleText: {
-    fontSize: 11,
-    fontWeight: "600",
-  },
   username: {
+    fontSize: 13,
+    color: colors.secondaryLabel,
+  },
+  phoneRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+  },
+  phoneNumber: {
     fontSize: 13,
     color: colors.secondaryLabel,
   },
   joined: {
     fontSize: 12,
     color: colors.tertiaryLabel,
-    marginTop: 1,
+  },
+
+  /* ── Call button ── */
+  callButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.tint,
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    boxShadow: colors.shadowPrimaryButton,
+  },
+  callButtonPressed: {
+    opacity: 0.7,
   },
 });

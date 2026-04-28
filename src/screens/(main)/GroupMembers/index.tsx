@@ -8,7 +8,12 @@ import { useSelectedGroupIdSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
-  <MemberItem user={item.user} joined_at={item.joined_at} role={item.role} />
+  <MemberItem
+    user={item.user}
+    joined_at={item.joined_at}
+    role={item.role}
+    phoneNumber={item.user.phone_number}
+  />
 );
 
 const keyExtractor = (item: GroupMember) => item.id.toString();
