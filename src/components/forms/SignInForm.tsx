@@ -20,7 +20,11 @@ type SignInFormValues = {
 const schema: yup.ObjectSchema<SignInFormValues> = yup
   .object({
     username: yup.string().required("Username is required"),
-    password: yup.string().min(8).max(32).required("Password is required"),
+    password: yup
+      .string()
+      .min(8, "Password must be at least 8 characters")
+      .max(32, "Password must be less than 32 characters")
+      .required("Password is required"),
   })
   .required();
 
