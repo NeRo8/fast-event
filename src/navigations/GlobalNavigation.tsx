@@ -2,10 +2,17 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
 
-import { useSelectedOrganizationIdSelector } from "../store/AppStore";
+import {
+  useAppStoreHydrated,
+  useSelectedOrganizationIdSelector,
+} from "../store/AppStore";
 
 import { colors } from "../constants/colors";
 import { EventScreen } from "../screens/(main)/Event";
+import {
+  useGroupPermissions,
+  useOrganizationPermissions,
+} from "../services/api/permissions/queries";
 import { GroupNavigation } from "./GroupNavigation";
 import { MainNavigation } from "./MainNavigation";
 import { GlobalStackParamList } from "./types";
@@ -13,7 +20,13 @@ import { GlobalStackParamList } from "./types";
 const GlobalNativeStack = createNativeStackNavigator<GlobalStackParamList>();
 
 export const GlobalNavigation = () => {
+  const hydrated = useAppStoreHydrated();
   const selectedOrganizationId = useSelectedOrganizationIdSelector();
+
+  useOrganizationPermissions();
+  useGroupPermissions();
+
+  if (!hydrated) return null;
 
   return (
     <GlobalNativeStack.Navigator

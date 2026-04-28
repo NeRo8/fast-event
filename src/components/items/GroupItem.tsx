@@ -1,7 +1,7 @@
 import { colors } from "@/src/constants/colors";
 import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
-import { useSetSelectedGroup } from "@/src/store/AppStore";
 import { Group } from "@/src/services/api/groups/types";
+import { useSetSelectedGroup } from "@/src/store/AppStore";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 14,

@@ -52,7 +52,7 @@ export const EventItem = ({ id, title, description, status }: Event) => {
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 16,

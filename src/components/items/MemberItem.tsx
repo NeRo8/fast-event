@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.systemBackground,
+    backgroundColor: colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 14,
@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: colors.tint,
+    backgroundColor: colors.callButton,
     alignItems: "center",
     justifyContent: "center",
     flexShrink: 0,

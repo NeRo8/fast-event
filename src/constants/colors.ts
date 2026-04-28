@@ -12,6 +12,8 @@ export const colors = {
   secondarySystemGroupedBackground: "#F3F4F6",
   separator: "#E5E7EB",
   tertiarySystemFill: "#D1D5DB",
+  cardBackground: "#FFFFFF",
+  callButton: "#34C759",
 
   text: "#111827",
 

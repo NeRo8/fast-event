@@ -332,6 +332,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organizations/{org_id}/groups/{group_id}/permissions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_groups_permissions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organizations/{org_id}/groups/{id}/": {
         parameters: {
             query?: never;
@@ -444,6 +460,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organizations/{org_id}/permissions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_permissions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organizations/{id}/": {
         parameters: {
             query?: never;
@@ -534,6 +566,27 @@ export interface components {
          * @enum {string}
          */
         GroupMembershipRoleEnum: "manager" | "worker";
+        GroupPermissionFlags: {
+            edit: boolean;
+            delete: boolean;
+            create_event: boolean;
+            invite_members: boolean;
+            remove_members: boolean;
+        };
+        GroupPermissions: {
+            group_id: number;
+            group_name: string;
+            organization_id: number;
+            role: components["schemas"]["GroupPermissionsRoleEnum"];
+            permissions: components["schemas"]["GroupPermissionFlags"];
+        };
+        /**
+         * @description * `manager` - manager
+         *     * `worker` - worker
+         *     * `superuser` - superuser
+         * @enum {string}
+         */
+        GroupPermissionsRoleEnum: "manager" | "worker" | "superuser";
         Invitation: {
             readonly id: number;
             organization?: number | null;
@@ -584,6 +637,26 @@ export interface components {
          * @enum {string}
          */
         OrganizationMembershipRoleEnum: "org_admin" | "worker";
+        OrganizationPermissionFlags: {
+            edit: boolean;
+            delete: boolean;
+            create_group: boolean;
+            invite_members: boolean;
+            remove_members: boolean;
+        };
+        OrganizationPermissions: {
+            organization_id: number;
+            organization_name: string;
+            role: components["schemas"]["OrganizationPermissionsRoleEnum"];
+            permissions: components["schemas"]["OrganizationPermissionFlags"];
+        };
+        /**
+         * @description * `org_admin` - org_admin
+         *     * `worker` - worker
+         *     * `superuser` - superuser
+         * @enum {string}
+         */
+        OrganizationPermissionsRoleEnum: "org_admin" | "worker" | "superuser";
         PatchedEvent: {
             readonly id?: number;
             group?: number;
@@ -1562,6 +1635,28 @@ export interface operations {
             };
         };
     };
+    organizations_groups_permissions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                group_id: number;
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupPermissions"];
+                };
+            };
+        };
+    };
     organizations_groups_retrieve: {
         parameters: {
             query?: never;
@@ -1874,6 +1969,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    organizations_permissions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                org_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationPermissions"];
+                };
             };
         };
     };

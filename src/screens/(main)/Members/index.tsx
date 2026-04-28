@@ -1,3 +1,4 @@
+import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { MemberItem } from "@/src/components/items/MemberItem";
@@ -28,12 +29,19 @@ const EmptyState = () => (
 export const MembersScreen = (_: MembersScreenProps) => {
   const { data: members } = useOrgMembers();
 
+  const handleAddMember = () => {
+    console.log("add member");
+  };
+
   return (
-    <ItemList
-      data={members}
-      renderItem={renderItem}
-      keyExtractor={keyExtractor}
-      ListEmptyComponent={EmptyState}
-    />
+    <>
+      <ItemList
+        data={members}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        ListEmptyComponent={EmptyState}
+      />
+      <FloatActionButton onPress={handleAddMember} />
+    </>
   );
 };

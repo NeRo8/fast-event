@@ -1,3 +1,4 @@
+import { logout } from "@/src/utils/logout";
 import { isAxiosError } from "axios";
 
 export interface IErrorHandler {
@@ -18,6 +19,7 @@ export class ErrorHandler implements IErrorHandler {
     // Handle 401 Unauthorized only for the main API entity
     if (isAxiosError(errorObj) && errorObj.response?.status === 401) {
       //TODO: implement logout
+      logout();
       return;
     }
 

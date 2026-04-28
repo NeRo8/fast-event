@@ -1,10 +1,11 @@
+import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
+import { GroupItem } from "@/src/components/items";
 import { GroupsScreenProps } from "@/src/navigations/types";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
 import { ListRenderItemInfo } from "react-native";
-import { GroupItem } from "@/src/components/items";
 
 const keyExtractor = (item: Group) => item.id.toString();
 
@@ -23,12 +24,19 @@ const EmptyState = () => (
 export const GroupsScreen = (_: GroupsScreenProps) => {
   const { data: groups } = useGroups();
 
+  const handleAddGroup = () => {
+    console.log("add group");
+  };
+
   return (
-    <ItemList
-      data={groups}
-      renderItem={renderItem}
-      keyExtractor={keyExtractor}
-      ListEmptyComponent={EmptyState}
-    />
+    <>
+      <ItemList
+        data={groups}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        ListEmptyComponent={EmptyState}
+      />
+      <FloatActionButton onPress={handleAddGroup} />;
+    </>
   );
 };

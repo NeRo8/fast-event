@@ -3,13 +3,15 @@ import { ChooseOrganizationScreenProps } from "@/src/navigations/types";
 import { useOrganizations } from "@/src/services/api/organizations/queries";
 import { Organization } from "@/src/services/api/organizations/types";
 import {
+  useRememberOrganizationIdSelector,
   useSelectedOrganizationIdSelector,
+  useSetRememberOrganizationId,
   useSetSelectedOrganization,
 } from "@/src/store/AppStore";
 import { Ionicons } from "@expo/vector-icons";
 import { Checkbox } from "expo-checkbox";
 import * as Haptics from "expo-haptics";
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import {
   FlatList,
   ListRenderItemInfo,
@@ -29,8 +31,10 @@ export const ChooseOrganizationScreen = ({
   const { data: organizations } = useOrganizations();
   const insets = useSafeAreaInsets();
 
-  const [rememberOrganization, setRememberOrganization] = useState(false);
+  const rememberOrganizationId = useRememberOrganizationIdSelector();
   const selectedOrganizationId = useSelectedOrganizationIdSelector();
+
+  const setRememberOrganizationId = useSetRememberOrganizationId();
   const setSelectedOrganization = useSetSelectedOrganization();
 
   const handlePressOrganization = useCallback(
@@ -51,6 +55,11 @@ export const ChooseOrganizationScreen = ({
     navigation.reset({ index: 0, routes: [{ name: "Main" }] });
   }, [navigation]);
 
+  const handlePressRemember = useCallback(() => {
+    Haptics.selectionAsync();
+    setRememberOrganizationId(!rememberOrganizationId);
+  }, [rememberOrganizationId, setRememberOrganizationId]);
+
   return (
     <View style={styles.screen}>
       <FlatList
@@ -62,17 +71,11 @@ export const ChooseOrganizationScreen = ({
         contentContainerStyle={styles.listContent}
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
-        <Pressable
-          onPress={() => {
-            Haptics.selectionAsync();
-            setRememberOrganization((v) => !v);
-          }}
-          style={styles.rememberRow}
-        >
+        <Pressable onPress={handlePressRemember} style={styles.rememberRow}>
           <Checkbox
-            value={rememberOrganization}
-            onValueChange={setRememberOrganization}
-            color={rememberOrganization ? colors.tint : undefined}
+            value={rememberOrganizationId}
+            onValueChange={handlePressRemember}
+            color={rememberOrganizationId ? colors.tint : undefined}
           />
           <Text style={styles.rememberLabel}>
             Remember and skip this step next time

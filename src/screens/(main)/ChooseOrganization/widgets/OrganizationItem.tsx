@@ -9,7 +9,12 @@ type OrganizationItemProps = Organization & {
   isSelected: boolean;
 };
 
-export const OrganizationItem = ({ name, description, onPress, isSelected }: OrganizationItemProps) => {
+export const OrganizationItem = ({
+  name,
+  description,
+  onPress,
+  isSelected,
+}: OrganizationItemProps) => {
   const handlePress = () => {
     Haptics.selectionAsync();
     onPress();
@@ -25,7 +30,12 @@ export const OrganizationItem = ({ name, description, onPress, isSelected }: Org
             pressed && styles.rowPressed,
           ]}
         >
-          <View style={[styles.iconWrap, isSelected ? styles.iconWrapSelected : styles.iconWrapDefault]}>
+          <View
+            style={[
+              styles.iconWrap,
+              isSelected ? styles.iconWrapSelected : styles.iconWrapDefault,
+            ]}
+          >
             <Ionicons
               name="business-outline"
               size={22}
@@ -42,7 +52,9 @@ export const OrganizationItem = ({ name, description, onPress, isSelected }: Org
             ) : null}
           </View>
 
-          {isSelected && <Ionicons name="checkmark-circle" size={24} color={colors.tint} />}
+          {isSelected && (
+            <Ionicons name="checkmark-circle" size={24} color={colors.tint} />
+          )}
         </View>
       )}
     </Pressable>
@@ -53,7 +65,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 16,

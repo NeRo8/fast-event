@@ -1,4 +1,6 @@
+import * as SecureStore from "expo-secure-store";
 import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
 type State = {
   isAuthenticated: boolean;
@@ -19,16 +21,30 @@ const initialState: State = {
   refreshToken: null,
 };
 
-export const useAuthStore = create<Store>((set) => ({
-  ...initialState,
-  setCredentials: (accessToken: string, refreshToken: string) =>
-    set({
-      accessToken,
-      refreshToken,
-      isAuthenticated: !!accessToken && !!refreshToken,
-    }),
-  reset: () => set(initialState),
+const secureStorage = createJSONStorage(() => ({
+  getItem: (key: string) => SecureStore.getItemAsync(key),
+  setItem: (key: string, value: string) => SecureStore.setItemAsync(key, value),
+  removeItem: (key: string) => SecureStore.deleteItemAsync(key),
 }));
+
+export const useAuthStore = create<Store>()(
+  persist(
+    (set) => ({
+      ...initialState,
+      setCredentials: (accessToken: string, refreshToken: string) =>
+        set({
+          accessToken,
+          refreshToken,
+          isAuthenticated: !!accessToken && !!refreshToken,
+        }),
+      reset: () => set(initialState),
+    }),
+    {
+      name: "auth-storage",
+      storage: secureStorage,
+    },
+  ),
+);
 
 export const useIsAuthenticatedSelector = () =>
   useAuthStore((state) => state.isAuthenticated);

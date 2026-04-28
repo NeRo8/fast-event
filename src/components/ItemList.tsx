@@ -1,28 +1,11 @@
 import { colors } from "@/src/constants/colors";
-import { ComponentType } from "react";
-import { FlatList, ListRenderItem, StyleSheet } from "react-native";
+import { FlatList, FlatListProps, StyleSheet } from "react-native";
 
-interface ItemListProps<T> {
-  data: T[] | undefined;
-  renderItem: ListRenderItem<T>;
-  keyExtractor: (item: T) => string;
-  ListEmptyComponent: ComponentType;
-}
-
-export const ItemList = <T,>({
-  data,
-  renderItem,
-  keyExtractor,
-  ListEmptyComponent,
-}: ItemListProps<T>) => (
+export const ItemList = <T,>(props: FlatListProps<T>) => (
   <FlatList
-    data={data}
-    renderItem={renderItem}
-    keyExtractor={keyExtractor}
-    contentInsetAdjustmentBehavior="automatic"
+    {...props}
     style={styles.list}
     contentContainerStyle={styles.listContent}
-    ListEmptyComponent={ListEmptyComponent}
   />
 );
 
@@ -32,8 +15,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.tertiarySystemBackground,
   },
   listContent: {
+    flexGrow: 1,
     padding: 16,
     gap: 10,
-    flexGrow: 1,
   },
 });
