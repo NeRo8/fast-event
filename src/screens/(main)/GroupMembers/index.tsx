@@ -1,10 +1,14 @@
+import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { MemberItem } from "@/src/components/items/MemberItem";
 import { GroupMembersScreenProps } from "@/src/navigations/types";
 import { useGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMember } from "@/src/services/api/groups/types";
-import { useSelectedGroupIdSelector } from "@/src/store/AppStore";
+import {
+  useGroupPermissionsSelector,
+  useSelectedGroupIdSelector,
+} from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
@@ -28,14 +32,25 @@ const EmptyState = () => (
 
 export const GroupMembersScreen = (_: GroupMembersScreenProps) => {
   const groupId = useSelectedGroupIdSelector();
+  const permissions = useGroupPermissionsSelector();
+
   const { data: members } = useGroupMembers(groupId);
 
+  const handleAddMember = () => {
+    console.log("add member");
+  };
+
   return (
-    <ItemList
-      data={members}
-      renderItem={renderItem}
-      keyExtractor={keyExtractor}
-      ListEmptyComponent={EmptyState}
-    />
+    <>
+      <ItemList
+        data={members}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        ListEmptyComponent={EmptyState}
+      />
+      {permissions.invite_members && (
+        <FloatActionButton onPress={handleAddMember} />
+      )}
+    </>
   );
 };

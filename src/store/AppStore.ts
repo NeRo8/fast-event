@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 import {
@@ -100,17 +99,3 @@ export const useSetOrganizationPermissions = () =>
   useAppStore((state) => state.setOrganizationPermissions);
 export const useSetGroupPermissions = () =>
   useAppStore((state) => state.setGroupPermissions);
-
-export const useAppStoreHydrated = () => {
-  const [hydrated, setHydrated] = useState(useAppStore.persist.hasHydrated());
-
-  useEffect(() => {
-    const unsubscribe = useAppStore.persist.onFinishHydration(() =>
-      setHydrated(true),
-    );
-    setHydrated(useAppStore.persist.hasHydrated());
-    return unsubscribe;
-  }, []);
-
-  return hydrated;
-};
