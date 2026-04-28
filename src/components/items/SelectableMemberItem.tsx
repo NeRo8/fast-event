@@ -1,6 +1,9 @@
-import { colors } from "@/src/constants/colors";
-import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
+
+import { Ionicons } from "@expo/vector-icons";
+
+import { colors } from "@constants/colors";
+
 import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
 import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
 import { MemberRole, MemberUser } from "./widgets/memberTypes";

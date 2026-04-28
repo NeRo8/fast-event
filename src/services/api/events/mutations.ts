@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
+import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
 import { respondToEvent } from "./api";
 import type { RespondToEventInput } from "./types";

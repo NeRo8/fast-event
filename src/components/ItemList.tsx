@@ -1,5 +1,6 @@
-import { colors } from "@/src/constants/colors";
 import { FlatList, FlatListProps, StyleSheet } from "react-native";
+
+import { colors } from "@constants/colors";
 
 export const ItemList = <T,>(props: FlatListProps<T>) => (
   <FlatList

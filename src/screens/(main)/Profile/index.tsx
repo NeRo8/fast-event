@@ -1,12 +1,17 @@
-import { colors } from "@/src/constants/colors";
-import { ProfileCompositeScreenProps } from "@/src/navigations/types";
-import { useOrganization } from "@/src/services/api/organizations/queries";
-import { useProfile } from "@/src/services/api/profile/queries";
-import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
-import { useResetAuthStore } from "@/src/store/AuthStore";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+
+import { ProfileCompositeScreenProps } from "@navigations/types";
+
+import { useOrganization } from "@services/api/organizations/queries";
+import { useProfile } from "@services/api/profile/queries";
+
+import { useSelectedOrganizationIdSelector } from "@store/AppStore";
+import { useResetAuthStore } from "@store/AuthStore";
+
+import { colors } from "@constants/colors";
 
 const InfoRow = ({
   icon,

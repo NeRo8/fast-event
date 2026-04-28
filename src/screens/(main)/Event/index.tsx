@@ -1,11 +1,3 @@
-import { colors } from "@/src/constants/colors";
-import { EventScreenProps } from "@/src/navigations/types";
-import { useRespondToEvent } from "@/src/services/api/events/mutations";
-import { useEvent } from "@/src/services/api/events/queries";
-import { useProfile } from "@/src/services/api/profile/queries";
-import { components } from "@/src/services/api/schema.d";
-import { Ionicons } from "@expo/vector-icons";
-import * as Haptics from "expo-haptics";
 import {
   ActivityIndicator,
   Pressable,
@@ -14,7 +6,19 @@ import {
   Text,
   View,
 } from "react-native";
+
+import { Ionicons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { EventScreenProps } from "@navigations/types";
+
+import { useRespondToEvent } from "@services/api/events/mutations";
+import { useEvent } from "@services/api/events/queries";
+import { useProfile } from "@services/api/profile/queries";
+import { components } from "@services/api/schema.d";
+
+import { colors } from "@constants/colors";
 
 type ResponseEnum = components["schemas"]["ResponseEnum"];
 type EventResponse = components["schemas"]["EventResponse"];

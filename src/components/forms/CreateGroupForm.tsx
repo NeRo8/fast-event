@@ -1,12 +1,15 @@
-import { Button } from "@/src/components/buttons/Button";
-import { useCreateGroup } from "@/src/services/api/groups/mutations";
+import { StyleSheet, View } from "react-native";
+
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
-import { StyleSheet, View } from "react-native";
 import * as yup from "yup";
-import { Input } from "../inputs/Input";
+
+import { Button } from "@components/buttons/Button";
+import { Input } from "@components/inputs/Input";
+
+import { useCreateGroup } from "@services/api/groups/mutations";
 
 type CreateGroupFormValues = {
   name: string;

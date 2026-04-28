@@ -1,6 +1,8 @@
-import { CreateEventForm } from "@/src/components/forms/CreateEventForm";
-import { CreateEventModalScreenProps } from "@/src/navigations/types";
 import { ScrollView, StyleSheet } from "react-native";
+
+import { CreateEventForm } from "@components/forms/CreateEventForm";
+
+import { CreateEventModalScreenProps } from "@navigations/types";
 
 export const CreateEventModalScreen = (_: CreateEventModalScreenProps) => {
   return (

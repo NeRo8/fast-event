@@ -1,11 +1,16 @@
-import { colors } from "@/src/constants/colors";
-import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
-import { Group } from "@/src/services/api/groups/types";
-import { useSetSelectedGroup } from "@/src/store/AppStore";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+
+import { GlobalNativeStackNavigationProp } from "@navigations/types";
+
+import { Group } from "@services/api/groups/types";
+
+import { useSetSelectedGroup } from "@store/AppStore";
+
+import { colors } from "@constants/colors";
 
 export const GroupItem = ({ id, name, description }: Group) => {
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Group">>();

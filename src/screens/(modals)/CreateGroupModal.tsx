@@ -1,6 +1,8 @@
-import { CreateGroupForm } from "@/src/components/forms/CreateGroupForm";
-import { CreateGroupModalScreenProps } from "@/src/navigations/types";
 import { ScrollView, StyleSheet } from "react-native";
+
+import { CreateGroupForm } from "@components/forms/CreateGroupForm";
+
+import { CreateGroupModalScreenProps } from "@navigations/types";
 
 export const CreateGroupModalScreen = (_: CreateGroupModalScreenProps) => {
   return (

@@ -1,7 +1,8 @@
 import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 import axios from "axios";
 
-import { useAuthStore } from "@/src/store/AuthStore";
+import { useAuthStore } from "@store/AuthStore";
+
 import { errorHandler } from "./error";
 
 const client = axios.create({

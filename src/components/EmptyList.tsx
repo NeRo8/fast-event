@@ -1,6 +1,8 @@
-import { colors } from "@/src/constants/colors";
-import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
+
+import { Ionicons } from "@expo/vector-icons";
+
+import { colors } from "@constants/colors";
 
 interface EmptyListProps {
   icon: React.ComponentProps<typeof Ionicons>["name"];

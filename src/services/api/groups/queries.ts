@@ -1,8 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+
 import {
   useSelectedGroupIdSelector,
   useSelectedOrganizationIdSelector,
-} from "@/src/store/AppStore";
-import { useQuery } from "@tanstack/react-query";
+} from "@store/AppStore";
+
 import {
   availableGroupMembers,
   getGroup,

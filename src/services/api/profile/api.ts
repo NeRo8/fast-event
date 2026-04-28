@@ -1,4 +1,5 @@
 import api from "../client";
+
 import type { ProfileResponse } from "./types";
 
 export const getProfile = async () => {

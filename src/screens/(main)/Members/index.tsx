@@ -1,12 +1,16 @@
-import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
-import { EmptyList } from "@/src/components/EmptyList";
-import { ItemList } from "@/src/components/ItemList";
-import { MemberItem } from "@/src/components/items/MemberItem";
-import { MembersScreenProps } from "@/src/navigations/types";
-import { useOrgMembers } from "@/src/services/api/organizations/queries";
-import { OrgMember } from "@/src/services/api/organizations/types";
-import { useOrganizationPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
+
+import { FloatActionButton } from "@components/buttons/FloatActionButton";
+import { EmptyList } from "@components/EmptyList";
+import { ItemList } from "@components/ItemList";
+import { MemberItem } from "@components/items/MemberItem";
+
+import { MembersScreenProps } from "@navigations/types";
+
+import { useOrgMembers } from "@services/api/organizations/queries";
+import { OrgMember } from "@services/api/organizations/types";
+
+import { useOrganizationPermissionsSelector } from "@store/AppStore";
 
 const renderItem = ({ item }: ListRenderItemInfo<OrgMember>) => (
   <MemberItem

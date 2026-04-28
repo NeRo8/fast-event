@@ -1,5 +1,7 @@
-import { ROLE_CONFIG } from "@/src/constants/role";
 import { StyleSheet, Text, View } from "react-native";
+
+import { ROLE_CONFIG } from "@constants/role";
+
 import { MemberRole, MemberUser, getMemberDisplayData } from "./memberTypes";
 
 interface MemberAvatarColProps {
@@ -8,7 +10,11 @@ interface MemberAvatarColProps {
   role: MemberRole;
 }
 
-export const MemberAvatarCol = ({ user, joined_at, role }: MemberAvatarColProps) => {
+export const MemberAvatarCol = ({
+  user,
+  joined_at,
+  role,
+}: MemberAvatarColProps) => {
   const { initials } = getMemberDisplayData(user, joined_at);
   const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
 

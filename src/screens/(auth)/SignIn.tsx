@@ -1,11 +1,15 @@
-import { SignInForm } from "@/src/components/forms/SignInForm";
-import { colors } from "@/src/constants/colors";
-import { SignInScreenProps } from "@/src/navigations/types";
+import { useMemo } from "react";
+
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { useMemo } from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import { SignInForm } from "@components/forms/SignInForm";
+
+import { SignInScreenProps } from "@navigations/types";
+
+import { colors } from "@constants/colors";
 
 export const SignInScreen = (_: SignInScreenProps) => {
   const insets = useSafeAreaInsets();

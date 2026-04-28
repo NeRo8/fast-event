@@ -1,4 +1,4 @@
-import { AddMemberToGroupForm } from "@/src/components/forms/AddMemberToGroupForm";
+import { AddMemberToGroupForm } from "@components/forms/AddMemberToGroupForm";
 
 export const AddMemeberToGroupModalScreen = () => {
   return <AddMemberToGroupForm />;

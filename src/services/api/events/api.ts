@@ -1,4 +1,5 @@
 import api from "../client";
+
 import type {
   EventResponse,
   EventsListResponse,

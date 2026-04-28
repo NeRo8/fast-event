@@ -1,14 +1,16 @@
-import { Controller, useForm } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
 
-import { Button } from "@/src/components/buttons/Button";
-import { Input } from "@/src/components/inputs/Input";
-
-import { useSignIn } from "@/src/services/api/auth/mutations";
-import { useSetCredentials } from "@/src/store/AuthStore";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
+import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
+
+import { Button } from "@components/buttons/Button";
+import { Input } from "@components/inputs/Input";
+
+import { useSignIn } from "@services/api/auth/mutations";
+
+import { useSetCredentials } from "@store/AuthStore";
 
 type SignInFormValues = {
   username: string;

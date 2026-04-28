@@ -1,14 +1,3 @@
-import { Button } from "@/src/components/buttons/Button";
-import { Picker } from "@/src/components/pickers/Picker";
-import { colors } from "@/src/constants/colors";
-import { useInviteGroupMember } from "@/src/services/api/groups/mutations";
-import { useAvailableGroupMembers } from "@/src/services/api/groups/queries";
-import { GroupMembershipRoleEnum } from "@/src/services/api/groups/types";
-import { OrgMember } from "@/src/services/api/organizations/types";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { useNavigation } from "@react-navigation/native";
-import * as Haptics from "expo-haptics";
-import { Controller, useForm } from "react-hook-form";
 import {
   FlatList,
   ListRenderItemInfo,
@@ -17,9 +6,24 @@ import {
   Text,
   View,
 } from "react-native";
+
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useNavigation } from "@react-navigation/native";
+import * as Haptics from "expo-haptics";
+import { Controller, useForm } from "react-hook-form";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as yup from "yup";
-import { SelectableMemberItem } from "../items/SelectableMemberItem";
+
+import { Button } from "@components/buttons/Button";
+import { SelectableMemberItem } from "@components/items/SelectableMemberItem";
+import { Picker } from "@components/pickers/Picker";
+
+import { useInviteGroupMember } from "@services/api/groups/mutations";
+import { useAvailableGroupMembers } from "@services/api/groups/queries";
+import { GroupMembershipRoleEnum } from "@services/api/groups/types";
+import { OrgMember } from "@services/api/organizations/types";
+
+import { colors } from "@constants/colors";
 
 type AddMemberToGroupFormValues = {
   userId: number;

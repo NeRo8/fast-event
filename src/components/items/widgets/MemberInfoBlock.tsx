@@ -1,6 +1,9 @@
-import { colors } from "@/src/constants/colors";
-import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, Text, View } from "react-native";
+
+import { Ionicons } from "@expo/vector-icons";
+
+import { colors } from "@constants/colors";
+
 import { MemberUser, getMemberDisplayData } from "./memberTypes";
 
 interface MemberInfoBlockProps {
@@ -9,7 +12,11 @@ interface MemberInfoBlockProps {
   phoneNumber?: string;
 }
 
-export const MemberInfoBlock = ({ user, joined_at, phoneNumber }: MemberInfoBlockProps) => {
+export const MemberInfoBlock = ({
+  user,
+  joined_at,
+  phoneNumber,
+}: MemberInfoBlockProps) => {
   const { fullName, joinedDate } = getMemberDisplayData(user, joined_at);
 
   return (
@@ -20,7 +27,11 @@ export const MemberInfoBlock = ({ user, joined_at, phoneNumber }: MemberInfoBloc
       {!!fullName && <Text style={styles.username}>@{user.username}</Text>}
       {!!phoneNumber && (
         <View style={styles.phoneRow}>
-          <Ionicons name="call-outline" size={12} color={colors.tertiaryLabel} />
+          <Ionicons
+            name="call-outline"
+            size={12}
+            color={colors.tertiaryLabel}
+          />
           <Text style={styles.phoneNumber}>{phoneNumber}</Text>
         </View>
       )}

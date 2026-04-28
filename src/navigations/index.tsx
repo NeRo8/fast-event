@@ -1,6 +1,7 @@
+import { NavigationContainer } from "@react-navigation/native";
+
 import { useIsAuthenticatedSelector } from "../store/AuthStore";
 
-import { NavigationContainer } from "@react-navigation/native";
 
 import { AuthNavigation } from "./AuthNavigation";
 import { GlobalNavigation } from "./GlobalNavigation";

@@ -1,5 +1,7 @@
-import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
 import { useQuery } from "@tanstack/react-query";
+
+import { useSelectedOrganizationIdSelector } from "@store/AppStore";
+
 import { getOrgMembers, getOrganization, getOrganizations } from "./api";
 
 export const useOrganizations = () =>

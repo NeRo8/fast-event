@@ -1,10 +1,9 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
 
-import { useSelectedOrganizationIdSelector } from "../store/AppStore";
 
 import { colors } from "../constants/colors";
+import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
 import { EventScreen } from "../screens/(main)/Event";
 import { AddMemeberToGroupModalScreen } from "../screens/(modals)/AddMemeberToGroupModal";
 import { CreateEventModalScreen } from "../screens/(modals)/CreateEventModal";
@@ -13,6 +12,8 @@ import {
   useGroupPermissions,
   useOrganizationPermissions,
 } from "../services/api/permissions/queries";
+import { useSelectedOrganizationIdSelector } from "../store/AppStore";
+
 import { GroupNavigation } from "./GroupNavigation";
 import { MainNavigation } from "./MainNavigation";
 import { GlobalStackParamList } from "./types";

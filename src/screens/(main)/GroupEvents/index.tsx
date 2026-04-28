@@ -1,12 +1,16 @@
-import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
-import { EmptyList } from "@/src/components/EmptyList";
-import { ItemList } from "@/src/components/ItemList";
-import { EventItem } from "@/src/components/items";
-import { GroupEventsCompositeScreenProps } from "@/src/navigations/types";
-import { useGroupEvents } from "@/src/services/api/groups/queries";
-import { GroupEvent } from "@/src/services/api/groups/types";
-import { useGroupPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
+
+import { FloatActionButton } from "@components/buttons/FloatActionButton";
+import { EmptyList } from "@components/EmptyList";
+import { ItemList } from "@components/ItemList";
+import { EventItem } from "@components/items";
+
+import { GroupEventsCompositeScreenProps } from "@navigations/types";
+
+import { useGroupEvents } from "@services/api/groups/queries";
+import { GroupEvent } from "@services/api/groups/types";
+
+import { useGroupPermissionsSelector } from "@store/AppStore";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupEvent>) => (
   <EventItem {...item} />

@@ -1,8 +1,11 @@
-import { colors } from "@/src/constants/colors";
-import { Organization } from "@/src/services/api/organizations/types";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { Organization } from "@services/api/organizations/types";
+
+import { colors } from "@constants/colors";
 
 type OrganizationItemProps = Organization & {
   onPress: () => void;

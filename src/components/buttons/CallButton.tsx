@@ -1,8 +1,9 @@
 import { Linking, Pressable, StyleSheet } from "react-native";
 
-import { colors } from "@/src/constants/colors";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+
+import { colors } from "@constants/colors";
 
 interface CallButtonProps {
   phoneNumber: string;

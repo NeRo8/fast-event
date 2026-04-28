@@ -1,5 +1,6 @@
-import { logout } from "@/src/utils/logout";
 import { isAxiosError } from "axios";
+
+import { logout } from "@utils/logout";
 
 export interface IErrorHandler {
   handle(error: Error | unknown): void;

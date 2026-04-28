@@ -1,11 +1,13 @@
+import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+
+import { colors } from "../constants/colors";
 import { EventsScreen } from "../screens/(main)/Events";
 import { GroupsScreen } from "../screens/(main)/Groups";
 import { MembersScreen } from "../screens/(main)/Members";
 import { ProfileScreen } from "../screens/(main)/Profile";
 
-import { Ionicons } from "@expo/vector-icons";
-import { colors } from "../constants/colors";
+
 import { MainTabsParamList } from "./types";
 
 const MainBottomTabNavigator = createBottomTabNavigator<MainTabsParamList>();

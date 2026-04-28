@@ -1,5 +1,5 @@
-import { useAppStore } from "@/src/store/AppStore";
-import { useAuthStore } from "@/src/store/AuthStore";
+import { useAppStore } from "@store/AppStore";
+import { useAuthStore } from "@store/AuthStore";
 
 export const logout = () => {
   try {

@@ -1,11 +1,15 @@
-import { Button } from "@/src/components/buttons/Button";
-import { useCreateEvent } from "@/src/services/api/groups/mutations";
+import { StyleSheet, View } from "react-native";
+
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
-import { StyleSheet, View } from "react-native";
 import * as yup from "yup";
+
+import { Button } from "@components/buttons/Button";
+
+import { useCreateEvent } from "@services/api/groups/mutations";
+
 import { Input } from "../inputs/Input";
 
 type CreateEventFormValues = {

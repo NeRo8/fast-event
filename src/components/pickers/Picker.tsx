@@ -1,7 +1,8 @@
-import { colors } from "@/src/constants/colors";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 import * as Haptics from "expo-haptics";
+
+import { colors } from "@constants/colors";
 
 type PickerData = {
   label: string;

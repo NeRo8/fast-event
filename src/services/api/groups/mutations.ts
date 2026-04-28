@@ -1,8 +1,10 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import {
   useSelectedGroupIdSelector,
   useSelectedOrganizationIdSelector,
-} from "@/src/store/AppStore";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+} from "@store/AppStore";
+
 import {
   createEvent,
   createGroup,
@@ -13,7 +15,6 @@ import {
   CreateEventBody,
   CreateGroupBody,
   InviteGroupMemberBody,
-  RemoveGroupMemberBody,
 } from "./types";
 
 export const useCreateGroup = () => {
@@ -99,7 +100,7 @@ export const useRemoveGroupMember = () => {
   const groupId = useSelectedGroupIdSelector();
 
   return useMutation({
-    mutationFn: (body: RemoveGroupMemberBody) => {
+    mutationFn: (userId: number) => {
       if (!organizationId) {
         throw new Error("Organization ID is required");
       }
@@ -107,7 +108,7 @@ export const useRemoveGroupMember = () => {
         throw new Error("Group ID is required");
       }
 
-      return removeGroupMember(organizationId, groupId, body);
+      return removeGroupMember(organizationId, groupId, userId);
     },
     onSettled: () => {
       if (!organizationId || !groupId) return;

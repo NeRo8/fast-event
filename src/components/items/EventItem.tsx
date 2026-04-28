@@ -1,9 +1,14 @@
-import { colors } from "@/src/constants/colors";
-import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
-import { Event } from "@/src/services/api/events/types";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import { GlobalNativeStackNavigationProp } from "@navigations/types";
+
+import { Event } from "@services/api/events/types";
+
+import { colors } from "@constants/colors";
+
 
 const STATUS_CONFIG = {
   active: { label: "Active" },

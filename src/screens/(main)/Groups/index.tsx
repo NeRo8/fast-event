@@ -1,12 +1,16 @@
-import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
-import { EmptyList } from "@/src/components/EmptyList";
-import { ItemList } from "@/src/components/ItemList";
-import { GroupItem } from "@/src/components/items";
-import { GroupsCompositeScreenProps } from "@/src/navigations/types";
-import { useGroups } from "@/src/services/api/groups/queries";
-import { Group } from "@/src/services/api/groups/types";
-import { useOrganizationPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
+
+import { FloatActionButton } from "@components/buttons/FloatActionButton";
+import { EmptyList } from "@components/EmptyList";
+import { ItemList } from "@components/ItemList";
+import { GroupItem } from "@components/items";
+
+import { GroupsCompositeScreenProps } from "@navigations/types";
+
+import { useGroups } from "@services/api/groups/queries";
+import { Group } from "@services/api/groups/types";
+
+import { useOrganizationPermissionsSelector } from "@store/AppStore";
 
 const keyExtractor = (item: Group) => item.id.toString();
 

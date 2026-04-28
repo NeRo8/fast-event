@@ -1,9 +1,12 @@
-import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
 import { useState } from "react";
+
 import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 
-import { colors } from "@/src/constants/colors";
-import { useGroup } from "@/src/services/api/groups/queries";
+import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
+
+import { useGroup } from "@services/api/groups/queries";
+
+import { colors } from "@constants/colors";
 
 export const GroupTabBar = ({
   state,

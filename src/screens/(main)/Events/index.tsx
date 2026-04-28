@@ -1,10 +1,13 @@
-import { EmptyList } from "@/src/components/EmptyList";
-import { ItemList } from "@/src/components/ItemList";
-import { EventsScreenProps } from "@/src/navigations/types";
-import { useEvents } from "@/src/services/api/events/queries";
-import { Event } from "@/src/services/api/events/types";
 import { ListRenderItemInfo } from "react-native";
-import { EventItem } from "@/src/components/items";
+
+import { EmptyList } from "@components/EmptyList";
+import { ItemList } from "@components/ItemList";
+import { EventItem } from "@components/items";
+
+import { EventsScreenProps } from "@navigations/types";
+
+import { useEvents } from "@services/api/events/queries";
+import { Event } from "@services/api/events/types";
 
 const keyExtractor = (item: Event) => item.id.toString();
 

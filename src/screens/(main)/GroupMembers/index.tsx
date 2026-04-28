@@ -1,12 +1,16 @@
-import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
-import { EmptyList } from "@/src/components/EmptyList";
-import { ItemList } from "@/src/components/ItemList";
-import { MemberItem } from "@/src/components/items/MemberItem";
-import { GroupMembersCompositeScreenProps } from "@/src/navigations/types";
-import { useGroupMembers } from "@/src/services/api/groups/queries";
-import { GroupMember } from "@/src/services/api/groups/types";
-import { useGroupPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
+
+import { FloatActionButton } from "@components/buttons/FloatActionButton";
+import { EmptyList } from "@components/EmptyList";
+import { ItemList } from "@components/ItemList";
+import { MemberItem } from "@components/items/MemberItem";
+
+import { GroupMembersCompositeScreenProps } from "@navigations/types";
+
+import { useGroupMembers } from "@services/api/groups/queries";
+import { GroupMember } from "@services/api/groups/types";
+
+import { useGroupPermissionsSelector } from "@store/AppStore";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
   <MemberItem

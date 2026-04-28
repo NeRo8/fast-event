@@ -1,11 +1,14 @@
+import { useEffect } from "react";
+
+import { useQuery } from "@tanstack/react-query";
+
 import {
   useSelectedGroupIdSelector,
   useSelectedOrganizationIdSelector,
   useSetGroupPermissions,
   useSetOrganizationPermissions,
-} from "@/src/store/AppStore";
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+} from "@store/AppStore";
+
 import { getGroupPermissions, getOrganizationPermissions } from "./api";
 
 export const useOrganizationPermissions = () => {

@@ -1,4 +1,3 @@
-import { colors } from "@/src/constants/colors";
 import {
   StyleSheet,
   Text,
@@ -8,6 +7,8 @@ import {
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+
+import { colors } from "@constants/colors";
 
 interface InputProps extends TextInputProps {
   icon?: keyof typeof Ionicons.glyphMap;

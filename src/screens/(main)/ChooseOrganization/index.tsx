@@ -1,15 +1,5 @@
-import { Button } from "@/src/components/buttons/Button";
-import { colors } from "@/src/constants/colors";
-import { ChooseOrganizationScreenProps } from "@/src/navigations/types";
-import { useOrganizations } from "@/src/services/api/organizations/queries";
-import { Organization } from "@/src/services/api/organizations/types";
-import {
-  useSetRememberOrganizationId,
-  useSetSelectedOrganization,
-} from "@/src/store/AppStore";
-import { Checkbox } from "expo-checkbox";
-import * as Haptics from "expo-haptics";
 import { useCallback } from "react";
+
 import {
   FlatList,
   ListRenderItemInfo,
@@ -18,12 +8,29 @@ import {
   Text,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { OrganizationItem } from "./widgets/OrganizationItem";
 
 import { yupResolver } from "@hookform/resolvers/yup";
+import { Checkbox } from "expo-checkbox";
+import * as Haptics from "expo-haptics";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as yup from "yup";
+
+import { Button } from "@components/buttons/Button";
+
+import { ChooseOrganizationScreenProps } from "@navigations/types";
+
+import { useOrganizations } from "@services/api/organizations/queries";
+import { Organization } from "@services/api/organizations/types";
+
+import {
+  useSetRememberOrganizationId,
+  useSetSelectedOrganization,
+} from "@store/AppStore";
+
+import { colors } from "@constants/colors";
+
+import { OrganizationItem } from "./widgets/OrganizationItem";
 
 const keyExtractor = (item: Organization) => item.id.toString();
 

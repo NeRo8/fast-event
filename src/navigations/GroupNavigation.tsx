@@ -1,6 +1,8 @@
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+
 import { GroupEventsScreen } from "../screens/(main)/GroupEvents";
 import { GroupMembersScreen } from "../screens/(main)/GroupMembers";
+
 import { GroupTabsParamList } from "./types";
 import { GroupTabBar } from "./widgets/GroupTabBar";
 
