@@ -5,6 +5,7 @@ import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
 import { useSelectedOrganizationIdSelector } from "../store/AppStore";
 
 import { EventScreen } from "../screens/(main)/Event";
+import { GroupNavigation } from "./GroupNavigation";
 import { MainNavigation } from "./MainNavigation";
 import { GlobalStackParamList } from "./types";
 
@@ -28,6 +29,15 @@ export const GlobalNavigation = () => {
         options={{
           headerShown: true,
           headerTitle: "Event",
+        }}
+      />
+      <GlobalNativeStack.Screen
+        name="Group"
+        component={GroupNavigation}
+        options={{
+          headerShown: true,
+          headerTitle: "Group",
+          headerShadowVisible: false,
         }}
       />
       <GlobalNativeStack.Screen

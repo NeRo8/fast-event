@@ -1,13 +1,22 @@
 import { colors } from "@/src/constants/colors";
+import { GroupsScreenProps } from "@/src/navigations/types";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
-import { FlatList, ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
+import {
+  FlatList,
+  ListRenderItemInfo,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { GroupItem } from "./widgets/GroupItem";
 
 const keyExtractor = (item: Group) => item.id.toString();
 
-const renderItem = ({ item }: ListRenderItemInfo<Group>) => <GroupItem {...item} />;
+const renderItem = ({ item }: ListRenderItemInfo<Group>) => (
+  <GroupItem {...item} />
+);
 
 const EmptyState = () => (
   <View style={styles.emptyRoot}>
@@ -19,7 +28,7 @@ const EmptyState = () => (
   </View>
 );
 
-export const GroupsScreen = () => {
+export const GroupsScreen = (_: GroupsScreenProps) => {
   const { data: groups } = useGroups();
 
   return (

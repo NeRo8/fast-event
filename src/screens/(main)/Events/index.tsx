@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { EventsScreenProps } from "@/src/navigations/types";
 import { useEvents } from "@/src/services/api/events/queries";
 import { Event } from "@/src/services/api/events/types";
 import { Ionicons } from "@expo/vector-icons";
@@ -27,7 +28,7 @@ const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
   <EventItem {...item} />
 );
 
-export const EventsScreen = () => {
+export const EventsScreen = (_: EventsScreenProps) => {
   const { data: events } = useEvents();
 
   return (

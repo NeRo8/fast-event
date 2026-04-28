@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { ProfileCompositeScreenProps } from "@/src/navigations/types";
 import { useProfile } from "@/src/services/api/profile/queries";
 import { useResetAuthStore } from "@/src/store/AuthStore";
 import { Ionicons } from "@expo/vector-icons";
@@ -29,7 +30,7 @@ const InfoRow = ({
   );
 };
 
-export const ProfileScreen = () => {
+export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
   const { data: profile } = useProfile();
   const resetAuth = useResetAuthStore();
   const insets = useSafeAreaInsets();
@@ -41,17 +42,25 @@ export const ProfileScreen = () => {
 
   const initials = fullName
     ? `${profile!.first_name![0]}${profile!.last_name![0]}`.toUpperCase()
-    : profile?.username?.[0]?.toUpperCase() ?? "?";
+    : (profile?.username?.[0]?.toUpperCase() ?? "?");
 
   const handleSignOut = () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
     resetAuth();
   };
 
+  const handleChangeOrganization = () => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+    navigation.navigate("ChooseOrganization");
+  };
+
   return (
     <ScrollView
       style={styles.scroll}
-      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: insets.bottom + 24 },
+      ]}
       contentInsetAdjustmentBehavior="automatic"
     >
       <View style={styles.heroCard}>
@@ -64,12 +73,31 @@ export const ProfileScreen = () => {
 
       <View style={styles.infoCard}>
         <InfoRow icon="mail-outline" label="Email" value={profile?.email} />
-        <InfoRow icon="call-outline" label="Phone" value={profile?.phone_number} />
+        <InfoRow
+          icon="call-outline"
+          label="Phone"
+          value={profile?.phone_number}
+        />
+      </View>
+
+      <View style={styles.contentBlock}>
+        <Pressable
+          onPress={handleChangeOrganization}
+          style={({ pressed }) => [
+            styles.signOutButton,
+            pressed && styles.signOutButtonPressed,
+          ]}
+        >
+          <Text style={styles.signOutText}>Change organization</Text>
+        </Pressable>
       </View>
 
       <Pressable
         onPress={handleSignOut}
-        style={({ pressed }) => [styles.signOutButton, pressed && styles.signOutButtonPressed]}
+        style={({ pressed }) => [
+          styles.signOutButton,
+          pressed && styles.signOutButtonPressed,
+        ]}
       >
         <Ionicons name="log-out-outline" size={20} color="#FF3B30" />
         <Text style={styles.signOutText}>Sign Out</Text>
@@ -96,6 +124,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     gap: 6,
     boxShadow: colors.shadowCard,
+  },
+  contentBlock: {
+    flex: 1,
   },
   avatarCircle: {
     width: 80,

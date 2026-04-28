@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { ChooseOrganizationScreenProps } from "@/src/navigations/types";
 import { useOrganizations } from "@/src/services/api/organizations/queries";
 import { Organization } from "@/src/services/api/organizations/types";
 import {
@@ -6,7 +7,6 @@ import {
   useSetSelectedOrganization,
 } from "@/src/store/AppStore";
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
 import { Checkbox } from "expo-checkbox";
 import * as Haptics from "expo-haptics";
 import { useCallback, useState } from "react";
@@ -22,8 +22,9 @@ import { OrganizationItem } from "./widgets/OrganizationItem";
 
 const keyExtractor = (item: Organization) => item.id.toString();
 
-export const ChooseOrganizationScreen = () => {
-  const navigation = useNavigation();
+export const ChooseOrganizationScreen = ({
+  navigation,
+}: ChooseOrganizationScreenProps) => {
   const { data: organizations } = useOrganizations();
 
   const [rememberOrganization, setRememberOrganization] = useState(false);
@@ -46,7 +47,7 @@ export const ChooseOrganizationScreen = () => {
   const handlePressContinue = useCallback(() => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     navigation.navigate("Main");
-  }, []);
+  }, [navigation]);
 
   return (
     <View style={styles.screen}>

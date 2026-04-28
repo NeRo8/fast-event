@@ -2,9 +2,10 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { EventsScreen } from "../screens/(main)/Events";
 import { GroupsScreen } from "../screens/(main)/Groups";
 import { ProfileScreen } from "../screens/(main)/Profile";
-import { MainStackParamList } from "./types";
 
-const MainBottomTabNavigator = createBottomTabNavigator<MainStackParamList>();
+import { MainTabsParamList } from "./types";
+
+const MainBottomTabNavigator = createBottomTabNavigator<MainTabsParamList>();
 
 export const MainNavigation = () => {
   return (

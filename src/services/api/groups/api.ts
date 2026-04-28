@@ -1,4 +1,4 @@
-import api from "../api";
+import api from "../client";
 import type { GroupsListResponse } from "./types";
 
 export const getGroups = async (organizationId: number) => {

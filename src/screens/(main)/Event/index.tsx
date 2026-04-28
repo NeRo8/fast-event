@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { EventScreenProps } from "@/src/navigations/types";
 import { useRespondToEvent } from "@/src/services/api/events/mutations";
 import { useEvent } from "@/src/services/api/events/queries";
 import { components } from "@/src/services/api/schema.d";
@@ -68,7 +69,7 @@ const ResponseRow = ({ item }: { item: EventResponse }) => {
   );
 };
 
-export const EventScreen = ({ route }: { route: { params: { eventId: number } } }) => {
+export const EventScreen = ({ route }: EventScreenProps) => {
   const { eventId } = route.params;
   const { data: event } = useEvent(eventId);
   const { data: profile } = useProfile();

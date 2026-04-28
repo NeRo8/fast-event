@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { SignInScreenProps } from "@/src/navigations/types";
 import { useSignIn } from "@/src/services/api/auth/mutations";
 import { useSetCredentials } from "@/src/store/AuthStore";
 import { Ionicons } from "@expo/vector-icons";
@@ -35,7 +36,7 @@ const useLogin = () => {
   return { email, password, setEmail, setPassword, handleSignIn, isPending };
 };
 
-export const SignInScreen = () => {
+export const SignInScreen = (_: SignInScreenProps) => {
   const { email, password, setEmail, setPassword, handleSignIn, isPending } =
     useLogin();
   const insets = useSafeAreaInsets();

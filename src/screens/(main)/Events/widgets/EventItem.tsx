@@ -1,4 +1,5 @@
 import { colors } from "@/src/constants/colors";
+import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
 import { Event } from "@/src/services/api/events/types";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
@@ -10,7 +11,7 @@ const STATUS_CONFIG = {
 };
 
 export const EventItem = ({ id, title, description, status }: Event) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<GlobalNativeStackNavigationProp<"Event">>();
 
   const statusConfig = STATUS_CONFIG[status];
   const badgeStyle =

@@ -4,11 +4,11 @@ import axios from "axios";
 import { useAuthStore } from "@/src/store/AuthStore";
 import { errorHandler } from "./error";
 
-const api = axios.create({
+const client = axios.create({
   baseURL: `${process.env.EXPO_PUBLIC_API_URL}/api`,
 });
 
-api.interceptors.request.use((config) => {
+client.interceptors.request.use((config) => {
   const accessToken = useAuthStore.getState().accessToken;
 
   if (accessToken) {
@@ -43,4 +43,4 @@ export const queryClient = new QueryClient({
   }),
 });
 
-export default api;
+export default client;

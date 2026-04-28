@@ -1,23 +1,38 @@
 import { colors } from "@/src/constants/colors";
+import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
 import { Group } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet, Text, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import * as Haptics from "expo-haptics";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-export const GroupItem = ({ name, description }: Group) => (
-  <View style={styles.card}>
-    <View style={styles.iconWrap}>
-      <Ionicons name="people" size={20} color={colors.tint} />
-    </View>
-    <View style={styles.textBlock}>
-      <Text style={styles.name}>{name}</Text>
-      {description ? (
-        <Text style={styles.description} numberOfLines={2}>
-          {description}
-        </Text>
-      ) : null}
-    </View>
-  </View>
-);
+export const GroupItem = ({ id, name, description }: Group) => {
+  const navigation = useNavigation<GlobalNativeStackNavigationProp<"Group">>();
+
+  const handlePress = () => {
+    Haptics.selectionAsync();
+    navigation.navigate("Group", {
+      groupId: id,
+    });
+  };
+  return (
+    <TouchableOpacity onPress={handlePress}>
+      <View style={styles.card}>
+        <View style={styles.iconWrap}>
+          <Ionicons name="people" size={20} color={colors.tint} />
+        </View>
+        <View style={styles.textBlock}>
+          <Text style={styles.name}>{name}</Text>
+          {description ? (
+            <Text style={styles.description} numberOfLines={2}>
+              {description}
+            </Text>
+          ) : null}
+        </View>
+      </View>
+    </TouchableOpacity>
+  );
+};
 
 const styles = StyleSheet.create({
   card: {
