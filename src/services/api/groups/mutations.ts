@@ -2,7 +2,7 @@ import {
   useSelectedGroupIdSelector,
   useSelectedOrganizationIdSelector,
 } from "@/src/store/AppStore";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   createEvent,
   createGroup,
@@ -17,6 +17,7 @@ import {
 } from "./types";
 
 export const useCreateGroup = () => {
+  const queryClient = useQueryClient();
   const organizationId = useSelectedOrganizationIdSelector();
 
   return useMutation({
@@ -26,10 +27,17 @@ export const useCreateGroup = () => {
       }
       return createGroup(organizationId, body);
     },
+    onSettled: () => {
+      if (!organizationId) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["groups", organizationId],
+      });
+    },
   });
 };
 
 export const useCreateEvent = () => {
+  const queryClient = useQueryClient();
   const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
@@ -44,10 +52,21 @@ export const useCreateEvent = () => {
 
       return createEvent(organizationId, groupId, body);
     },
+    onSettled: () => {
+      if (!organizationId || !groupId) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["groupEvents", organizationId, groupId],
+      });
+
+      void queryClient.invalidateQueries({
+        queryKey: ["events", organizationId],
+      });
+    },
   });
 };
 
 export const useInviteGroupMember = () => {
+  const queryClient = useQueryClient();
   const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
@@ -62,10 +81,20 @@ export const useInviteGroupMember = () => {
 
       return inviteGroupMember(organizationId, groupId, body);
     },
+    onSettled: () => {
+      if (!organizationId || !groupId) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["groupMembers", organizationId, groupId],
+      });
+      void queryClient.invalidateQueries({
+        queryKey: ["availableGroupMembers", organizationId, groupId],
+      });
+    },
   });
 };
 
 export const useRemoveGroupMember = () => {
+  const queryClient = useQueryClient();
   const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
@@ -79,6 +108,15 @@ export const useRemoveGroupMember = () => {
       }
 
       return removeGroupMember(organizationId, groupId, body);
+    },
+    onSettled: () => {
+      if (!organizationId || !groupId) return;
+      void queryClient.invalidateQueries({
+        queryKey: ["groupMembers", organizationId, groupId],
+      });
+      void queryClient.invalidateQueries({
+        queryKey: ["availableGroupMembers", organizationId, groupId],
+      });
     },
   });
 };

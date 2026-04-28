@@ -1,6 +1,7 @@
 import { Button } from "@/src/components/buttons/Button";
 import { useCreateGroup } from "@/src/services/api/groups/mutations";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
@@ -26,6 +27,7 @@ const defaultValues: CreateGroupFormValues = {
 const resolver = yupResolver(schema);
 
 export const CreateGroupForm = () => {
+  const navigation = useNavigation();
   const { mutateAsync: createGroup, isPending } = useCreateGroup();
   const {
     control,
@@ -43,6 +45,8 @@ export const CreateGroupForm = () => {
         name: data.name,
         description: data.description,
       });
+
+      navigation.goBack();
     } catch (error) {
       console.error(error);
     }

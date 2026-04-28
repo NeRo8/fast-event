@@ -3,14 +3,14 @@ import type { components, operations } from "./schema.d";
 export type { components };
 
 export type RequestBody<T extends keyof operations> = operations[T] extends {
-  requestBody: { content: { "application/json": infer B } };
+  requestBody?: { content: { "application/json": infer B } };
 }
   ? B
   : never;
 
 export type ResponseBody<
   T extends keyof operations,
-  S extends keyof operations[T]["responses"] = 200 &
+  S extends keyof operations[T]["responses"] = (200 | 201) &
     keyof operations[T]["responses"],
 > = operations[T]["responses"][S] extends {
   content: { "application/json": infer B };

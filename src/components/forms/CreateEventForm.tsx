@@ -1,6 +1,7 @@
 import { Button } from "@/src/components/buttons/Button";
 import { useCreateEvent } from "@/src/services/api/groups/mutations";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
 import { StyleSheet, View } from "react-native";
@@ -27,6 +28,7 @@ const resolver = yupResolver(schema);
 
 export const CreateEventForm = () => {
   const { mutateAsync: createEvent, isPending } = useCreateEvent();
+  const navigation = useNavigation();
 
   const {
     control,
@@ -39,11 +41,14 @@ export const CreateEventForm = () => {
 
   const onSubmit = async (data: CreateEventFormValues) => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+
     try {
       await createEvent({
         title: data.title,
         description: data.description,
       });
+
+      navigation.goBack();
     } catch (error) {
       console.error(error);
     }

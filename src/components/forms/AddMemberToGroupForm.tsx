@@ -6,6 +6,7 @@ import { useAvailableGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMembershipRoleEnum } from "@/src/services/api/groups/types";
 import { OrgMember } from "@/src/services/api/organizations/types";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -42,6 +43,7 @@ const defaultValues: Partial<AddMemberToGroupFormValues> = {
 const resolver = yupResolver(schema);
 
 export const AddMemberToGroupForm = () => {
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
   const { mutateAsync: inviteGroupMember, isPending } = useInviteGroupMember();
   const { data: availableGroupMembers } = useAvailableGroupMembers();
@@ -66,6 +68,8 @@ export const AddMemberToGroupForm = () => {
         user_id: data.userId,
         role: data.role,
       });
+
+      navigation.goBack();
     } catch (error) {
       console.error(error);
     }

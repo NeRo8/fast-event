@@ -10,7 +10,22 @@ const STATUS_CONFIG = {
   closed: { label: "Closed" },
 };
 
-export const EventItem = ({ id, title, description, status }: Event) => {
+const formatDate = (iso: string) =>
+  new Date(iso).toLocaleDateString(undefined, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+export const EventItem = ({
+  id,
+  title,
+  description,
+  status,
+  created_at,
+}: Event) => {
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Event">>();
 
   const statusConfig = STATUS_CONFIG[status];
@@ -44,6 +59,12 @@ export const EventItem = ({ id, title, description, status }: Event) => {
               {description}
             </Text>
           )}
+
+          <View style={styles.metaRow}>
+            <Text style={styles.metaText}>
+              Created {formatDate(created_at)}
+            </Text>
+          </View>
         </View>
       )}
     </Pressable>
@@ -99,5 +120,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.secondaryLabel,
     lineHeight: 20,
+  },
+  metaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 4,
+  },
+  metaText: {
+    fontSize: 12,
+    color: colors.secondaryLabel,
   },
 });

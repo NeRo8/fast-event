@@ -39,7 +39,7 @@ export const MainNavigation = () => {
         options={{
           headerTitle: "Groups",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="people" color={color} size={size} />
+            <Ionicons name="people-circle" color={color} size={size} />
           ),
         }}
       />
@@ -49,7 +49,7 @@ export const MainNavigation = () => {
         options={{
           headerTitle: "Organization members",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person-add" color={color} size={size} />
+            <Ionicons name="people" color={color} size={size} />
           ),
         }}
       />
