@@ -1,99 +1,24 @@
-import { colors } from "@/src/constants/colors";
-import { Ionicons } from "@expo/vector-icons";
-
 import { CallButton } from "@/src/components/buttons/CallButton";
-import { StyleSheet, Text, View } from "react-native";
+import { colors } from "@/src/constants/colors";
+import { StyleSheet, View } from "react-native";
+import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
+import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
+import { MemberRole, MemberUser } from "./widgets/memberTypes";
 
 export interface MemberItemProps {
-  user: {
-    first_name?: string | null;
-    last_name?: string | null;
-    username: string;
-  };
+  user: MemberUser;
   joined_at: string;
-  role: "manager" | "worker" | "org_admin" | undefined;
+  role: MemberRole;
   phoneNumber: string | undefined;
 }
 
-const ROLE_CONFIG = {
-  manager: {
-    label: "Manager",
-    bg: "rgba(0, 122, 255, 0.1)",
-    color: colors.tint,
-  },
-  worker: {
-    label: "Worker",
-    bg: colors.tertiarySystemBackground,
-    color: colors.secondaryLabel,
-  },
-  org_admin: {
-    label: "Admin",
-    bg: "rgba(0, 122, 255, 0.1)",
-    color: colors.tint,
-  },
-} as const;
-
-export const MemberItem = ({
-  user,
-  joined_at,
-  role,
-  phoneNumber,
-}: MemberItemProps) => {
-  const fullName =
-    user.first_name && user.last_name
-      ? `${user.first_name} ${user.last_name}`
-      : null;
-
-  const initials = fullName
-    ? `${user.first_name![0]}${user.last_name![0]}`.toUpperCase()
-    : user.username[0].toUpperCase();
-
-  const joinedDate = new Date(joined_at).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
-  const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
-
-  return (
-    <View style={styles.card}>
-      <View style={styles.avatarCol}>
-        <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{initials}</Text>
-        </View>
-        <View style={[styles.roleBadge, { backgroundColor: roleBadge.bg }]}>
-          <Text style={[styles.roleText, { color: roleBadge.color }]}>
-            {roleBadge.label}
-          </Text>
-        </View>
-      </View>
-
-      <View style={styles.info}>
-        <Text style={styles.name} numberOfLines={1}>
-          {fullName ?? user.username}
-        </Text>
-
-        {!!fullName && <Text style={styles.username}>@{user.username}</Text>}
-
-        {!!phoneNumber && (
-          <View style={styles.phoneRow}>
-            <Ionicons
-              name="call-outline"
-              size={12}
-              color={colors.tertiaryLabel}
-            />
-            <Text style={styles.phoneNumber}>{phoneNumber}</Text>
-          </View>
-        )}
-
-        <Text style={styles.joined}>Joined {joinedDate}</Text>
-      </View>
-
-      {!!phoneNumber && <CallButton phoneNumber={phoneNumber} />}
-    </View>
-  );
-};
+export const MemberItem = ({ user, joined_at, role, phoneNumber }: MemberItemProps) => (
+  <View style={styles.card}>
+    <MemberAvatarCol user={user} joined_at={joined_at} role={role} />
+    <MemberInfoBlock user={user} joined_at={joined_at} phoneNumber={phoneNumber} />
+    {!!phoneNumber && <CallButton phoneNumber={phoneNumber} />}
+  </View>
+);
 
 const styles = StyleSheet.create({
   card: {
@@ -105,63 +30,5 @@ const styles = StyleSheet.create({
     padding: 14,
     gap: 12,
     boxShadow: colors.shadowCard,
-  },
-
-  /* ── Avatar column ── */
-  avatarCol: {
-    alignItems: "center",
-    gap: 6,
-    flexShrink: 0,
-  },
-  avatar: {
-    width: 46,
-    height: 46,
-    borderRadius: 23,
-    backgroundColor: "rgba(0, 122, 255, 0.12)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  avatarText: {
-    fontSize: 17,
-    fontWeight: "700",
-    color: colors.tint,
-  },
-  roleBadge: {
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 5,
-    borderCurve: "continuous",
-  },
-  roleText: {
-    fontSize: 10,
-    fontWeight: "600",
-  },
-
-  /* ── Info ── */
-  info: {
-    flex: 1,
-    gap: 3,
-  },
-  name: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: colors.label,
-  },
-  username: {
-    fontSize: 13,
-    color: colors.secondaryLabel,
-  },
-  phoneRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 4,
-  },
-  phoneNumber: {
-    fontSize: 13,
-    color: colors.secondaryLabel,
-  },
-  joined: {
-    fontSize: 12,
-    color: colors.tertiaryLabel,
   },
 });

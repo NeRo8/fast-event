@@ -38,6 +38,9 @@ export const GlobalNavigation = () => {
           color: colors.onTint,
         },
         headerTintColor: colors.onTint,
+        contentStyle: {
+          backgroundColor: colors.tertiarySystemBackground,
+        },
       }}
     >
       <GlobalNativeStack.Screen name="Main" component={MainNavigation} />

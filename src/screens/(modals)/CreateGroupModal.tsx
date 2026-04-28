@@ -1,5 +1,4 @@
 import { CreateGroupForm } from "@/src/components/forms/CreateGroupForm";
-import { colors } from "@/src/constants/colors";
 import { CreateGroupModalScreenProps } from "@/src/navigations/types";
 import { ScrollView, StyleSheet } from "react-native";
 
@@ -17,7 +16,6 @@ export const CreateGroupModalScreen = (_: CreateGroupModalScreenProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.systemBackground,
   },
   contentContainer: {
     flexGrow: 1,

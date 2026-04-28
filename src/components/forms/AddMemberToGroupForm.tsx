@@ -4,13 +4,21 @@ import { colors } from "@/src/constants/colors";
 import { useInviteGroupMember } from "@/src/services/api/groups/mutations";
 import { GroupMembershipRoleEnum } from "@/src/services/api/groups/types";
 import { useOrgMembers } from "@/src/services/api/organizations/queries";
+import { OrgMember } from "@/src/services/api/organizations/types";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
-import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
+import {
+  FlatList,
+  ListRenderItemInfo,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as yup from "yup";
-import { MemberItem } from "../items/MemberItem";
+import { SelectableMemberItem } from "../items/SelectableMemberItem";
 
 type AddMemberToGroupFormValues = {
   userId: number;
@@ -63,42 +71,36 @@ export const AddMemberToGroupForm = () => {
     }
   };
 
-  return (
-    <View style={[styles.formWrapper, { paddingBottom: insets.bottom }]}>
-      <View style={styles.contentWrapper}>
-        <Controller
-          control={control}
-          name="userId"
-          render={() => (
-            <View style={styles.memberListWrapper}>
-              <Text style={styles.label}>Select a member</Text>
-              <FlatList
-                data={organizationMembers}
-                keyExtractor={(item) => item.id.toString()}
-                renderItem={({ item }) => {
-                  const isSelected = selectedUserId === item.user.id;
-                  const handlePress = () => {
-                    Haptics.selectionAsync();
-                    setValue("userId", item.user.id, {
-                      shouldValidate: true,
-                    });
-                  };
+  const renderItem = ({ item }: ListRenderItemInfo<OrgMember>) => {
+    const isSelected = selectedUserId === item.user.id;
+    const handlePress = () => {
+      Haptics.selectionAsync();
+      setValue("userId", item.user.id, { shouldValidate: true });
+    };
 
-                  return (
-                    <Pressable onPress={handlePress}>
-                      <MemberItem
-                        user={item.user}
-                        joined_at={item.joined_at}
-                        role={item.role}
-                        phoneNumber={item.user.phone_number}
-                      />
-                    </Pressable>
-                  );
-                }}
-              />
-            </View>
-          )}
+    return (
+      <Pressable onPress={handlePress}>
+        <SelectableMemberItem
+          user={item.user}
+          joined_at={item.joined_at}
+          role={item.role}
+          isSelected={isSelected}
         />
+      </Pressable>
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <FlatList
+        data={organizationMembers}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={renderItem}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={<Text style={styles.label}>Select a member</Text>}
+      />
+      <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
         <Controller
           control={control}
           name="role"
@@ -114,42 +116,36 @@ export const AddMemberToGroupForm = () => {
             />
           )}
         />
+        <Button
+          disabled={isPending || !isValid}
+          isPending={isPending}
+          onPress={handleSubmit(onSubmit)}
+          title="Add Member"
+        />
       </View>
-      <Button
-        disabled={isPending || !isValid}
-        isPending={isPending}
-        onPress={handleSubmit(onSubmit)}
-        title="Add Member"
-      />
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  formWrapper: {
+  container: {
     flex: 1,
-    gap: 24,
   },
-  contentWrapper: {
-    flex: 1,
-    gap: 16,
-  },
-  memberItem: {
-    padding: 12,
-    borderRadius: 8,
-  },
-  memberItemSelected: {
-    backgroundColor: "rgba(0,0,0,0.08)",
-  },
-  memberName: {
-    fontSize: 15,
-  },
-  memberListWrapper: {
-    flex: 1,
+  listContent: {
+    padding: 24,
+    gap: 10,
   },
   label: {
     fontSize: 14,
     fontWeight: "500",
     color: colors.secondaryLabel,
+    marginBottom: 4,
+  },
+  footer: {
+    gap: 16,
+    padding: 24,
+    borderTopWidth: 0.5,
+    borderTopColor: colors.separator,
+    backgroundColor: colors.systemBackground,
   },
 });

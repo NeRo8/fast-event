@@ -1,5 +1,4 @@
 import { CreateEventForm } from "@/src/components/forms/CreateEventForm";
-import { colors } from "@/src/constants/colors";
 import { CreateEventModalScreenProps } from "@/src/navigations/types";
 import { ScrollView, StyleSheet } from "react-native";
 
@@ -17,7 +16,6 @@ export const CreateEventModalScreen = (_: CreateEventModalScreenProps) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.systemBackground,
   },
   contentContainer: {
     flexGrow: 1,
