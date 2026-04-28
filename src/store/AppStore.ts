@@ -79,15 +79,12 @@ export const useAppStore = create<Store>()(
 //Selectors
 export const useSelectedOrganizationIdSelector = () =>
   useAppStore((state) => state.selectedOrganizationId);
-
 export const useSelectedGroupIdSelector = () =>
   useAppStore((state) => state.selectedGroupId);
-
 export const useOrganizationPermissionsSelector = () =>
   useAppStore((state) => state.organizationPermissions);
 export const useGroupPermissionsSelector = () =>
   useAppStore((state) => state.groupPermissions);
-
 export const useRememberOrganizationIdSelector = () =>
   useAppStore((state) => state.rememberOrganizationId);
 
@@ -105,9 +102,7 @@ export const useSetGroupPermissions = () =>
   useAppStore((state) => state.setGroupPermissions);
 
 export const useAppStoreHydrated = () => {
-  const [hydrated, setHydrated] = useState(
-    useAppStore.persist.hasHydrated(),
-  );
+  const [hydrated, setHydrated] = useState(useAppStore.persist.hasHydrated());
 
   useEffect(() => {
     const unsubscribe = useAppStore.persist.onFinishHydration(() =>

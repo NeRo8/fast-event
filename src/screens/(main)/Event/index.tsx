@@ -2,8 +2,8 @@ import { colors } from "@/src/constants/colors";
 import { EventScreenProps } from "@/src/navigations/types";
 import { useRespondToEvent } from "@/src/services/api/events/mutations";
 import { useEvent } from "@/src/services/api/events/queries";
-import { components } from "@/src/services/api/schema.d";
 import { useProfile } from "@/src/services/api/profile/queries";
+import { components } from "@/src/services/api/schema.d";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import {
@@ -25,11 +25,31 @@ const RESPONSE_OPTIONS: {
   icon: keyof typeof Ionicons.glyphMap;
   color: string;
 }[] = [
-  { value: "arrivingNow", label: "Arriving now", icon: "flash", color: "#34C759" },
+  {
+    value: "arrivingNow",
+    label: "Arriving now",
+    icon: "flash",
+    color: "#34C759",
+  },
   { value: "onMyWay", label: "On my way", icon: "walk", color: "#007AFF" },
-  { value: "willArriveInAHour", label: "In an hour", icon: "time-outline", color: "#FF9500" },
-  { value: "willArriveInALongTime", label: "Later", icon: "hourglass-outline", color: "#8E8E93" },
-  { value: "reject", label: "Reject", icon: "close-circle-outline", color: "#FF3B30" },
+  {
+    value: "willArriveInAHour",
+    label: "In an hour",
+    icon: "time-outline",
+    color: "#FF9500",
+  },
+  {
+    value: "willArriveInALongTime",
+    label: "Later",
+    icon: "hourglass-outline",
+    color: "#8E8E93",
+  },
+  {
+    value: "reject",
+    label: "Reject",
+    icon: "close-circle-outline",
+    color: "#FF3B30",
+  },
 ];
 
 const formatDate = (iso: string) =>
@@ -62,7 +82,9 @@ const ResponseRow = ({ item }: { item: EventResponse }) => {
         </Text>
         <View style={styles.responseStatusRow}>
           <Ionicons name={cfg.icon} size={13} color={cfg.color} />
-          <Text style={[styles.responseStatus, { color: cfg.color }]}>{cfg.label}</Text>
+          <Text style={[styles.responseStatus, { color: cfg.color }]}>
+            {cfg.label}
+          </Text>
         </View>
       </View>
     </View>
@@ -92,34 +114,59 @@ export const EventScreen = ({ route }: EventScreenProps) => {
   return (
     <ScrollView
       style={styles.scroll}
-      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 24 }]}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: insets.bottom + 24 },
+      ]}
       contentInsetAdjustmentBehavior="automatic"
     >
       <View style={styles.headerCard}>
         <View style={styles.titleRow}>
           <Text style={styles.title}>{event.title}</Text>
-          <View style={[styles.badge, isActive ? styles.badgeActive : styles.badgeClosed]}>
-            <Text style={[styles.badgeText, isActive ? styles.badgeTextActive : styles.badgeTextClosed]}>
+          <View
+            style={[
+              styles.badge,
+              isActive ? styles.badgeActive : styles.badgeClosed,
+            ]}
+          >
+            <Text
+              style={[
+                styles.badgeText,
+                isActive ? styles.badgeTextActive : styles.badgeTextClosed,
+              ]}
+            >
               {isActive ? "Active" : "Closed"}
             </Text>
           </View>
         </View>
 
-        {event.description ? (
+        {!!event.description && (
           <Text style={styles.description}>{event.description}</Text>
-        ) : null}
+        )}
 
         <View style={styles.metaRow}>
-          <Ionicons name="calendar-outline" size={15} color={colors.tertiaryLabel} />
-          <Text style={styles.metaText}>Created {formatDate(event.created_at)}</Text>
+          <Ionicons
+            name="calendar-outline"
+            size={15}
+            color={colors.tertiaryLabel}
+          />
+          <Text style={styles.metaText}>
+            Created {formatDate(event.created_at)}
+          </Text>
         </View>
 
-        {event.closed_at ? (
+        {!!event.closed_at && (
           <View style={styles.metaRow}>
-            <Ionicons name="lock-closed-outline" size={15} color={colors.tertiaryLabel} />
-            <Text style={styles.metaText}>Closed {formatDate(event.closed_at)}</Text>
+            <Ionicons
+              name="lock-closed-outline"
+              size={15}
+              color={colors.tertiaryLabel}
+            />
+            <Text style={styles.metaText}>
+              Closed {formatDate(event.closed_at)}
+            </Text>
           </View>
-        ) : null}
+        )}
       </View>
 
       {isActive && (
@@ -137,7 +184,10 @@ export const EventScreen = ({ route }: EventScreenProps) => {
                   disabled={isPending}
                   style={({ pressed }) => [
                     styles.responseOption,
-                    isSelected && { borderColor: option.color, backgroundColor: `${option.color}14` },
+                    isSelected && {
+                      borderColor: option.color,
+                      backgroundColor: `${option.color}14`,
+                    },
                     pressed && !isPending && styles.responseOptionPressed,
                   ]}
                 >
@@ -172,7 +222,11 @@ export const EventScreen = ({ route }: EventScreenProps) => {
 
         {responses.length === 0 ? (
           <View style={styles.emptyResponses}>
-            <Ionicons name="chatbubble-outline" size={36} color={colors.tertiaryLabel} />
+            <Ionicons
+              name="chatbubble-outline"
+              size={36}
+              color={colors.tertiaryLabel}
+            />
             <Text style={styles.emptyText}>No responses yet</Text>
           </View>
         ) : (

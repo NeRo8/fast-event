@@ -40,11 +40,11 @@ export const GroupTabBar = ({
             <Text style={styles.groupName} numberOfLines={1}>
               {group?.name ?? "Group"}
             </Text>
-            {group?.description ? (
+            {!!group?.description && (
               <Text style={styles.groupDescription} numberOfLines={1}>
                 {group.description}
               </Text>
-            ) : null}
+            )}
           </View>
         </View>
       </View>
@@ -118,7 +118,7 @@ export const GroupTabBar = ({
             );
           })}
 
-          {tabWidth > 0 ? (
+          {tabWidth > 0 && (
             <Animated.View
               pointerEvents="none"
               style={[
@@ -126,7 +126,7 @@ export const GroupTabBar = ({
                 { width: tabWidth, transform: [{ translateX }] },
               ]}
             />
-          ) : null}
+          )}
         </View>
       </View>
     </View>

@@ -5,6 +5,7 @@ import { GroupItem } from "@/src/components/items";
 import { GroupsScreenProps } from "@/src/navigations/types";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
+import { useOrganizationPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const keyExtractor = (item: Group) => item.id.toString();
@@ -22,6 +23,8 @@ const EmptyState = () => (
 );
 
 export const GroupsScreen = (_: GroupsScreenProps) => {
+  const permissions = useOrganizationPermissionsSelector();
+
   const { data: groups } = useGroups();
 
   const handleAddGroup = () => {
@@ -36,7 +39,9 @@ export const GroupsScreen = (_: GroupsScreenProps) => {
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
       />
-      <FloatActionButton onPress={handleAddGroup} />;
+      {permissions.create_group && (
+        <FloatActionButton onPress={handleAddGroup} />
+      )}
     </>
   );
 };

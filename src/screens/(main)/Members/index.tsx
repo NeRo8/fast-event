@@ -5,6 +5,7 @@ import { MemberItem } from "@/src/components/items/MemberItem";
 import { MembersScreenProps } from "@/src/navigations/types";
 import { useOrgMembers } from "@/src/services/api/organizations/queries";
 import { OrgMember } from "@/src/services/api/organizations/types";
+import { useOrganizationPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<OrgMember>) => (
@@ -27,6 +28,8 @@ const EmptyState = () => (
 );
 
 export const MembersScreen = (_: MembersScreenProps) => {
+  const permissions = useOrganizationPermissionsSelector();
+
   const { data: members } = useOrgMembers();
 
   const handleAddMember = () => {
@@ -41,7 +44,9 @@ export const MembersScreen = (_: MembersScreenProps) => {
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
       />
-      <FloatActionButton onPress={handleAddMember} />
+      {permissions.invite_members && (
+        <FloatActionButton onPress={handleAddMember} />
+      )}
     </>
   );
 };

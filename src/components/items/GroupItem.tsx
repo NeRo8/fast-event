@@ -24,11 +24,11 @@ export const GroupItem = ({ id, name, description }: Group) => {
         </View>
         <View style={styles.textBlock}>
           <Text style={styles.name}>{name}</Text>
-          {description ? (
+          {!!description && (
             <Text style={styles.description} numberOfLines={2}>
               {description}
             </Text>
-          ) : null}
+          )}
         </View>
       </View>
     </TouchableOpacity>

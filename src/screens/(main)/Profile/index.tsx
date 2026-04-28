@@ -72,13 +72,13 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>{initials}</Text>
         </View>
-        {fullName ? <Text style={styles.fullName}>{fullName}</Text> : null}
+        {!!fullName && <Text style={styles.fullName}>{fullName}</Text>}
         <Text style={styles.username}>@{profile?.username}</Text>
       </View>
 
       <View style={styles.body}>
         {/* Contact */}
-        {hasContactInfo ? (
+        {hasContactInfo && (
           <>
             <SectionHeader title="Contact" />
             <View style={styles.card}>
@@ -95,7 +95,7 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
               />
             </View>
           </>
-        ) : null}
+        )}
 
         {/* Organization */}
         <SectionHeader title="Organization" />
@@ -106,11 +106,11 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
             </View>
             <View style={styles.orgText}>
               <Text style={styles.orgName}>{organization?.name ?? "—"}</Text>
-              {organization?.description ? (
+              {!!organization?.description && (
                 <Text style={styles.orgDescription} numberOfLines={2}>
                   {organization.description}
                 </Text>
-              ) : null}
+              )}
             </View>
           </View>
           <View style={styles.cardDivider} />

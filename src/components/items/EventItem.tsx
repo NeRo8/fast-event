@@ -39,11 +39,11 @@ export const EventItem = ({ id, title, description, status }: Event) => {
             </View>
           </View>
 
-          {description ? (
+          {!!description && (
             <Text style={styles.description} numberOfLines={2}>
               {description}
             </Text>
-          ) : null}
+          )}
         </View>
       )}
     </Pressable>

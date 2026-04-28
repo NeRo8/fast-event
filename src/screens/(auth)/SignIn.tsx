@@ -120,7 +120,7 @@ export const SignInScreen = (_: SignInScreenProps) => {
           </View>
         </View>
 
-        {error ? <Text style={styles.errorText}>{error}</Text> : null}
+        {!!error && <Text style={styles.errorText}>{error}</Text>}
 
         <Pressable
           onPress={handleSignIn}

@@ -94,11 +94,9 @@ export const MemberItem = ({
           {fullName ?? user.username}
         </Text>
 
-        {fullName ? (
-          <Text style={styles.username}>@{user.username}</Text>
-        ) : null}
+        {!!fullName && <Text style={styles.username}>@{user.username}</Text>}
 
-        {phoneNumber ? (
+        {!!phoneNumber && (
           <View style={styles.phoneRow}>
             <Ionicons
               name="call-outline"
@@ -107,12 +105,12 @@ export const MemberItem = ({
             />
             <Text style={styles.phoneNumber}>{phoneNumber}</Text>
           </View>
-        ) : null}
+        )}
 
         <Text style={styles.joined}>Joined {joinedDate}</Text>
       </View>
 
-      {phoneNumber ? <CallButton phoneNumber={phoneNumber} /> : null}
+      {!!phoneNumber && <CallButton phoneNumber={phoneNumber} />}
     </View>
   );
 };

@@ -45,11 +45,11 @@ export const OrganizationItem = ({
 
           <View style={styles.textBlock}>
             <Text style={styles.name}>{name}</Text>
-            {description ? (
+            {!!description && (
               <Text style={styles.description} numberOfLines={1}>
                 {description}
               </Text>
-            ) : null}
+            )}
           </View>
 
           {isSelected && (
