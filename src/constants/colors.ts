@@ -1,19 +1,19 @@
-import { PlatformColor } from "react-native";
-
 /**
- * Central palette: semantic iOS colors where available, plus fixed brand values.
+ * Central palette: fixed hex-based semantic colors.
  */
 export const colors = {
-  label: PlatformColor("label"),
-  secondaryLabel: PlatformColor("secondaryLabel"),
-  tertiaryLabel: PlatformColor("tertiaryLabel"),
-  placeholderText: PlatformColor("placeholderText"),
-  systemBackground: PlatformColor("systemBackground"),
-  secondarySystemBackground: PlatformColor("secondarySystemBackground"),
-  tertiarySystemBackground: PlatformColor("tertiarySystemBackground"),
-  secondarySystemGroupedBackground: PlatformColor("secondarySystemGroupedBackground"),
-  separator: PlatformColor("separator"),
-  tertiarySystemFill: PlatformColor("tertiarySystemFill"),
+  label: "#111827",
+  secondaryLabel: "#4B5563",
+  tertiaryLabel: "#9CA3AF",
+  placeholderText: "#9CA3AF",
+  systemBackground: "#FFFFFF",
+  secondarySystemBackground: "#F9FAFB",
+  tertiarySystemBackground: "#F3F4F6",
+  secondarySystemGroupedBackground: "#F3F4F6",
+  separator: "#E5E7EB",
+  tertiarySystemFill: "#D1D5DB",
+
+  text: "#111827",
 
   tint: "#007AFF",
   onTint: "#FFFFFF",

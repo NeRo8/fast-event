@@ -18,6 +18,7 @@ import {
   Text,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { OrganizationItem } from "./widgets/OrganizationItem";
 
 const keyExtractor = (item: Organization) => item.id.toString();
@@ -26,6 +27,7 @@ export const ChooseOrganizationScreen = ({
   navigation,
 }: ChooseOrganizationScreenProps) => {
   const { data: organizations } = useOrganizations();
+  const insets = useSafeAreaInsets();
 
   const [rememberOrganization, setRememberOrganization] = useState(false);
   const selectedOrganizationId = useSelectedOrganizationIdSelector();
@@ -56,10 +58,10 @@ export const ChooseOrganizationScreen = ({
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         contentInsetAdjustmentBehavior="automatic"
+        style={styles.screen}
         contentContainerStyle={styles.listContent}
       />
-
-      <View style={styles.footer}>
+      <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
         <Pressable
           onPress={() => {
             Haptics.selectionAsync();
@@ -109,6 +111,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.systemBackground,
   },
   listContent: {
+    flexGrow: 1,
     padding: 16,
     gap: 10,
   },

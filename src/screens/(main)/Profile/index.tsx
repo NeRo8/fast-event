@@ -1,6 +1,8 @@
 import { colors } from "@/src/constants/colors";
 import { ProfileCompositeScreenProps } from "@/src/navigations/types";
+import { useOrganization } from "@/src/services/api/organizations/queries";
 import { useProfile } from "@/src/services/api/profile/queries";
+import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
 import { useResetAuthStore } from "@/src/store/AuthStore";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
@@ -11,16 +13,18 @@ const InfoRow = ({
   icon,
   label,
   value,
+  isLast,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   value: string | undefined | null;
+  isLast?: boolean;
 }) => {
   if (!value) return null;
   return (
-    <View style={styles.infoRow}>
+    <View style={[styles.infoRow, isLast && styles.infoRowLast]}>
       <View style={styles.infoIconWrap}>
-        <Ionicons name={icon} size={18} color={colors.tint} />
+        <Ionicons name={icon} size={16} color={colors.tint} />
       </View>
       <View style={styles.infoText}>
         <Text style={styles.infoLabel}>{label}</Text>
@@ -30,8 +34,15 @@ const InfoRow = ({
   );
 };
 
+const SectionHeader = ({ title }: { title: string }) => (
+  <Text style={styles.sectionHeader}>{title}</Text>
+);
+
 export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
+  const selectedOrganizationId = useSelectedOrganizationIdSelector();
   const { data: profile } = useProfile();
+  const { data: organization } = useOrganization(selectedOrganizationId);
+
   const resetAuth = useResetAuthStore();
   const insets = useSafeAreaInsets();
 
@@ -54,16 +65,12 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
     navigation.navigate("ChooseOrganization");
   };
 
+  const hasContactInfo = profile?.email || profile?.phone_number;
+
   return (
-    <ScrollView
-      style={styles.scroll}
-      contentContainerStyle={[
-        styles.content,
-        { paddingBottom: insets.bottom + 24 },
-      ]}
-      contentInsetAdjustmentBehavior="automatic"
-    >
-      <View style={styles.heroCard}>
+    <ScrollView style={styles.scroll}>
+      {/* Hero */}
+      <View style={styles.hero}>
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>{initials}</Text>
         </View>
@@ -71,37 +78,69 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
         <Text style={styles.username}>@{profile?.username}</Text>
       </View>
 
-      <View style={styles.infoCard}>
-        <InfoRow icon="mail-outline" label="Email" value={profile?.email} />
-        <InfoRow
-          icon="call-outline"
-          label="Phone"
-          value={profile?.phone_number}
-        />
-      </View>
+      <View style={styles.body}>
+        {/* Contact */}
+        {hasContactInfo ? (
+          <>
+            <SectionHeader title="Contact" />
+            <View style={styles.card}>
+              <InfoRow
+                icon="mail-outline"
+                label="Email"
+                value={profile?.email}
+              />
+              <InfoRow
+                icon="call-outline"
+                label="Phone"
+                value={profile?.phone_number}
+                isLast
+              />
+            </View>
+          </>
+        ) : null}
 
-      <View style={styles.contentBlock}>
+        {/* Organization */}
+        <SectionHeader title="Organization" />
+        <View style={styles.card}>
+          <View style={styles.orgRow}>
+            <View style={styles.orgIconWrap}>
+              <Ionicons name="business-outline" size={18} color={colors.tint} />
+            </View>
+            <View style={styles.orgText}>
+              <Text style={styles.orgName}>{organization?.name ?? "—"}</Text>
+              {organization?.description ? (
+                <Text style={styles.orgDescription} numberOfLines={2}>
+                  {organization.description}
+                </Text>
+              ) : null}
+            </View>
+          </View>
+          <View style={styles.cardDivider} />
+          <Pressable
+            onPress={handleChangeOrganization}
+            style={({ pressed }) => [
+              styles.changeOrgRow,
+              pressed && styles.pressed,
+            ]}
+          >
+            <Text style={styles.changeOrgText}>Switch organization</Text>
+            <Ionicons name="chevron-forward" size={16} color={colors.tint} />
+          </Pressable>
+        </View>
+
+        {/* Sign out */}
+        <SectionHeader title="Account" />
         <Pressable
-          onPress={handleChangeOrganization}
+          onPress={handleSignOut}
           style={({ pressed }) => [
             styles.signOutButton,
-            pressed && styles.signOutButtonPressed,
+            pressed && styles.pressed,
           ]}
         >
-          <Text style={styles.signOutText}>Change organization</Text>
+          <Ionicons name="log-out-outline" size={18} color="#FF3B30" />
+          <Text style={styles.signOutText}>Sign Out</Text>
         </Pressable>
       </View>
-
-      <Pressable
-        onPress={handleSignOut}
-        style={({ pressed }) => [
-          styles.signOutButton,
-          pressed && styles.signOutButtonPressed,
-        ]}
-      >
-        <Ionicons name="log-out-outline" size={20} color="#FF3B30" />
-        <Text style={styles.signOutText}>Sign Out</Text>
-      </Pressable>
     </ScrollView>
   );
 };
@@ -109,105 +148,179 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
 const styles = StyleSheet.create({
   scroll: {
     flex: 1,
-    backgroundColor: colors.systemBackground,
+    backgroundColor: colors.tertiarySystemBackground,
   },
-  content: {
-    padding: 16,
-    gap: 12,
-  },
-  heroCard: {
-    backgroundColor: colors.secondarySystemBackground,
-    borderRadius: 20,
-    borderCurve: "continuous",
-    alignItems: "center",
-    paddingVertical: 28,
-    paddingHorizontal: 24,
-    gap: 6,
-    boxShadow: colors.shadowCard,
-  },
-  contentBlock: {
-    flex: 1,
-  },
-  avatarCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+
+  /* ── Hero ── */
+  hero: {
     backgroundColor: colors.tint,
     alignItems: "center",
+    paddingTop: 36,
+    paddingBottom: 40,
+    gap: 4,
+  },
+  avatarCircle: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: "rgba(255,255,255,0.25)",
+    borderWidth: 3,
+    borderColor: "rgba(255,255,255,0.6)",
+    alignItems: "center",
     justifyContent: "center",
-    marginBottom: 8,
+    marginBottom: 10,
   },
   avatarText: {
-    fontSize: 30,
+    fontSize: 34,
     fontWeight: "700",
-    color: colors.onTint,
+    color: "#FFFFFF",
   },
   fullName: {
     fontSize: 22,
     fontWeight: "700",
-    color: colors.label,
+    color: "#FFFFFF",
   },
   username: {
-    fontSize: 15,
-    color: colors.secondaryLabel,
+    fontSize: 14,
+    color: "rgba(255,255,255,0.75)",
   },
-  infoCard: {
-    backgroundColor: colors.secondarySystemBackground,
-    borderRadius: 16,
+
+  /* ── Body ── */
+  body: {
+    padding: 16,
+    gap: 6,
+    marginTop: -16,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    backgroundColor: colors.tertiarySystemBackground,
+  },
+
+  sectionHeader: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: colors.tertiaryLabel,
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+    marginTop: 12,
+    marginBottom: 4,
+    paddingHorizontal: 4,
+  },
+
+  /* ── Card ── */
+  card: {
+    backgroundColor: colors.systemBackground,
+    borderRadius: 14,
     borderCurve: "continuous",
     overflow: "hidden",
     boxShadow: colors.shadowCard,
   },
+  cardDivider: {
+    height: StyleSheet.hairlineWidth,
+    backgroundColor: colors.separator,
+    marginLeft: 16,
+  },
+
+  /* ── Info rows ── */
   infoRow: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 16,
-    paddingVertical: 14,
-    gap: 14,
-    borderBottomWidth: 0.5,
+    paddingVertical: 13,
+    gap: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.separator,
   },
+  infoRowLast: {
+    borderBottomWidth: 0,
+  },
   infoIconWrap: {
-    width: 34,
-    height: 34,
+    width: 32,
+    height: 32,
     borderRadius: 8,
     borderCurve: "continuous",
-    backgroundColor: "rgba(0, 122, 255, 0.1)",
+    backgroundColor: "rgba(0, 122, 255, 0.08)",
     alignItems: "center",
     justifyContent: "center",
   },
   infoText: {
     flex: 1,
-    gap: 2,
+    gap: 1,
   },
   infoLabel: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "600",
     color: colors.tertiaryLabel,
     textTransform: "uppercase",
-    letterSpacing: 0.4,
+    letterSpacing: 0.3,
   },
   infoValue: {
     fontSize: 15,
     color: colors.label,
   },
+
+  /* ── Organization ── */
+  orgRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    gap: 12,
+  },
+  orgIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    borderCurve: "continuous",
+    backgroundColor: "rgba(0, 122, 255, 0.08)",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  orgText: {
+    flex: 1,
+    gap: 2,
+  },
+  orgName: {
+    fontSize: 15,
+    fontWeight: "600",
+    color: colors.label,
+  },
+  orgDescription: {
+    fontSize: 13,
+    color: colors.secondaryLabel,
+    lineHeight: 18,
+  },
+  changeOrgRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 16,
+    paddingVertical: 13,
+  },
+  changeOrgText: {
+    fontSize: 15,
+    color: colors.tint,
+  },
+
+  /* ── Sign out ── */
   signOutButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    height: 52,
-    backgroundColor: colors.secondarySystemBackground,
+    height: 50,
+    backgroundColor: colors.systemBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     boxShadow: colors.shadowCard,
-  },
-  signOutButtonPressed: {
-    opacity: 0.7,
+    marginTop: 4,
   },
   signOutText: {
-    fontSize: 17,
+    fontSize: 16,
     fontWeight: "600",
     color: "#FF3B30",
+  },
+
+  pressed: {
+    opacity: 0.6,
   },
 });

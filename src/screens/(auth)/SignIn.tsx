@@ -17,28 +17,44 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const useLogin = () => {
-  const [email, setEmail] = useState("artur.duchenko@gmail.com");
+  const [username, setUsername] = useState("artur.duchenko@gmail.com");
   const [password, setPassword] = useState("adminadmin");
+  const [error, setError] = useState<string | null>(null);
   const { mutateAsync: signIn, isPending } = useSignIn();
   const setCredentials = useSetCredentials();
 
   const handleSignIn = async () => {
+    setError(null);
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    const { access, refresh } = await signIn({
-      username: email,
-      password,
-      access: "",
-      refresh: "",
-    });
-    setCredentials(access, refresh);
+    try {
+      const { access, refresh } = await signIn({ username, password });
+      setCredentials(access, refresh);
+    } catch {
+      setError("Invalid username or password.");
+    }
   };
 
-  return { email, password, setEmail, setPassword, handleSignIn, isPending };
+  return {
+    username,
+    password,
+    setUsername,
+    setPassword,
+    handleSignIn,
+    isPending,
+    error,
+  };
 };
 
 export const SignInScreen = (_: SignInScreenProps) => {
-  const { email, password, setEmail, setPassword, handleSignIn, isPending } =
-    useLogin();
+  const {
+    username,
+    password,
+    setUsername,
+    setPassword,
+    handleSignIn,
+    isPending,
+    error,
+  } = useLogin();
   const insets = useSafeAreaInsets();
 
   const scrollContentStyle = useMemo(
@@ -65,20 +81,20 @@ export const SignInScreen = (_: SignInScreenProps) => {
 
       <View style={styles.form}>
         <View style={styles.fieldGroup}>
-          <Text style={styles.fieldLabel}>Email</Text>
+          <Text style={styles.fieldLabel}>Username</Text>
           <View style={styles.inputRow}>
             <Ionicons
-              name="mail-outline"
+              name="person-outline"
               size={20}
               color={colors.tertiaryLabel}
             />
             <TextInput
               autoCapitalize="none"
-              placeholder="you@example.com"
+              autoCorrect={false}
+              placeholder="username"
               placeholderTextColor={colors.placeholderText}
-              keyboardType="email-address"
-              value={email}
-              onChangeText={setEmail}
+              value={username}
+              onChangeText={setUsername}
               style={styles.input}
             />
           </View>
@@ -103,6 +119,8 @@ export const SignInScreen = (_: SignInScreenProps) => {
             />
           </View>
         </View>
+
+        {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
         <Pressable
           onPress={handleSignIn}
@@ -183,6 +201,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 17,
     color: colors.label,
+  },
+  errorText: {
+    fontSize: 14,
+    color: "#FF3B30",
+    textAlign: "center",
   },
   signInButton: {
     height: 52,

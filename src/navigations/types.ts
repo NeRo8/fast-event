@@ -14,8 +14,9 @@ export type SignInScreenProps = AuthNativeStackNavigationScreenProps<"SignIn">;
 
 export type MainTabsParamList = {
   Events: undefined;
-  Profile: undefined;
   Groups: undefined;
+  Members: undefined;
+  Profile: undefined;
 };
 
 type MainBottomTabNavigationScreenProps<T extends keyof MainTabsParamList> =
@@ -24,6 +25,7 @@ type MainBottomTabNavigationScreenProps<T extends keyof MainTabsParamList> =
 export type EventsScreenProps = MainBottomTabNavigationScreenProps<"Events">;
 export type ProfileScreenProps = MainBottomTabNavigationScreenProps<"Profile">;
 export type GroupsScreenProps = MainBottomTabNavigationScreenProps<"Groups">;
+export type MembersScreenProps = MainBottomTabNavigationScreenProps<"Members">;
 
 export type GroupTabsParamList = {
   GroupEvents: { groupId: number };

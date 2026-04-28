@@ -1,6 +1,6 @@
 import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
 import { useQuery } from "@tanstack/react-query";
-import { getGroups } from "./api";
+import { getGroup, getGroupEvents, getGroupMembers, getGroups } from "./api";
 
 export const useGroups = () => {
   const organizationId = useSelectedOrganizationIdSelector();
@@ -12,6 +12,51 @@ export const useGroups = () => {
         throw new Error("Organization ID is required");
       }
       return getGroups(organizationId);
+    },
+    enabled: !!organizationId,
+  });
+};
+
+export const useGroup = (groupId: number) => {
+  const organizationId = useSelectedOrganizationIdSelector();
+
+  return useQuery({
+    queryKey: ["group", organizationId, groupId],
+    queryFn: () => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+      return getGroup(organizationId, groupId);
+    },
+    enabled: !!organizationId,
+  });
+};
+
+export const useGroupEvents = (groupId: number) => {
+  const organizationId = useSelectedOrganizationIdSelector();
+
+  return useQuery({
+    queryKey: ["groupEvents", organizationId, groupId],
+    queryFn: () => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+      return getGroupEvents(organizationId, groupId);
+    },
+    enabled: !!organizationId,
+  });
+};
+
+export const useGroupMembers = (groupId: number) => {
+  const organizationId = useSelectedOrganizationIdSelector();
+
+  return useQuery({
+    queryKey: ["groupMembers", organizationId, groupId],
+    queryFn: () => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+      return getGroupMembers(organizationId, groupId);
     },
     enabled: !!organizationId,
   });

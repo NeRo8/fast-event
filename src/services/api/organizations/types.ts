@@ -2,3 +2,8 @@ import type { ResponseBody, ResponseItem } from "../types";
 
 export type OrganizationsListResponse = ResponseBody<"organizations_list">;
 export type Organization = ResponseItem<"organizations_list">;
+
+export type OrganizationResponse = ResponseBody<"organizations_retrieve">;
+
+export type OrgMembersListResponse = ResponseBody<"organizations_members_list">;
+export type OrgMember = ResponseItem<"organizations_members_list">;

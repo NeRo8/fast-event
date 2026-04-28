@@ -4,6 +4,7 @@ import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
 
 import { useSelectedOrganizationIdSelector } from "../store/AppStore";
 
+import { colors } from "../constants/colors";
 import { EventScreen } from "../screens/(main)/Event";
 import { GroupNavigation } from "./GroupNavigation";
 import { MainNavigation } from "./MainNavigation";
@@ -20,6 +21,13 @@ export const GlobalNavigation = () => {
       screenOptions={{
         headerShown: false,
         headerBackButtonDisplayMode: "minimal",
+        headerStyle: {
+          backgroundColor: colors.tint,
+        },
+        headerTitleStyle: {
+          color: colors.onTint,
+        },
+        headerTintColor: colors.onTint,
       }}
     >
       <GlobalNativeStack.Screen name="Main" component={MainNavigation} />
@@ -43,6 +51,10 @@ export const GlobalNavigation = () => {
       <GlobalNativeStack.Screen
         name="ChooseOrganization"
         component={ChooseOrganizationScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Choose Organization",
+        }}
       />
     </GlobalNativeStack.Navigator>
   );
