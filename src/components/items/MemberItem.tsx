@@ -1,7 +1,8 @@
 import { colors } from "@/src/constants/colors";
 import { Ionicons } from "@expo/vector-icons";
-import * as Haptics from "expo-haptics";
-import { Linking, Pressable, StyleSheet, Text, View } from "react-native";
+
+import { CallButton } from "@/src/components/buttons/CallButton";
+import { StyleSheet, Text, View } from "react-native";
 
 export interface MemberItemProps {
   user: {
@@ -31,27 +32,6 @@ const ROLE_CONFIG = {
     color: colors.tint,
   },
 } as const;
-
-const CallButton = ({ phoneNumber }: { phoneNumber: string }) => {
-  const handlePress = async () => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    Linking.openURL(`tel:${phoneNumber}`);
-  };
-
-  return (
-    <Pressable
-      onPress={handlePress}
-      style={({ pressed }) => [
-        styles.callButton,
-        pressed && styles.callButtonPressed,
-      ]}
-      accessibilityRole="button"
-      accessibilityLabel={`Call ${phoneNumber}`}
-    >
-      <Ionicons name="call" size={16} color={colors.onTint} />
-    </Pressable>
-  );
-};
 
 export const MemberItem = ({
   user,
@@ -183,20 +163,5 @@ const styles = StyleSheet.create({
   joined: {
     fontSize: 12,
     color: colors.tertiaryLabel,
-  },
-
-  /* ── Call button ── */
-  callButton: {
-    width: 42,
-    height: 42,
-    borderRadius: 21,
-    backgroundColor: colors.callButton,
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-    boxShadow: colors.shadowPrimaryButton,
-  },
-  callButtonPressed: {
-    opacity: 0.7,
   },
 });
