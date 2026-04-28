@@ -4,19 +4,16 @@ import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/src/constants/colors";
 import { useGroup } from "@/src/services/api/groups/queries";
-
-interface GroupTabBarProps extends MaterialTopTabBarProps {
-  groupId: number;
-}
+import { useSelectedGroupIdSelector } from "@/src/store/AppStore";
 
 export const GroupTabBar = ({
   state,
   descriptors,
   navigation,
   position,
-  groupId,
-}: GroupTabBarProps) => {
+}: MaterialTopTabBarProps) => {
   const [containerWidth, setContainerWidth] = useState(0);
+  const groupId = useSelectedGroupIdSelector();
 
   const { data: group } = useGroup(groupId);
 

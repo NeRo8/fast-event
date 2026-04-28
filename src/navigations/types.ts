@@ -1,7 +1,16 @@
-import { BottomTabNavigationProp, BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import {
+  BottomTabNavigationProp,
+  BottomTabScreenProps,
+} from "@react-navigation/bottom-tabs";
 import { MaterialTopTabScreenProps } from "@react-navigation/material-top-tabs";
-import { CompositeScreenProps, NavigatorScreenParams } from "@react-navigation/native";
-import { NativeStackNavigationProp, NativeStackScreenProps } from "@react-navigation/native-stack";
+import {
+  CompositeScreenProps,
+  NavigatorScreenParams,
+} from "@react-navigation/native";
+import {
+  NativeStackNavigationProp,
+  NativeStackScreenProps,
+} from "@react-navigation/native-stack";
 
 export type AuthStackParamList = {
   SignIn: undefined;
@@ -43,7 +52,7 @@ export type GroupMembersScreenProps =
 
 export type GlobalStackParamList = {
   Main: NavigatorScreenParams<MainTabsParamList> | undefined;
-  Group: { groupId: number };
+  Group: undefined;
   Event: { eventId: number };
   ChooseOrganization: undefined;
 };

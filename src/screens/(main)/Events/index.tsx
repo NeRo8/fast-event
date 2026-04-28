@@ -1,22 +1,19 @@
-import { colors } from "@/src/constants/colors";
+import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { EventsScreenProps } from "@/src/navigations/types";
 import { useEvents } from "@/src/services/api/events/queries";
 import { Event } from "@/src/services/api/events/types";
-import { Ionicons } from "@expo/vector-icons";
-import { ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
+import { ListRenderItemInfo } from "react-native";
 import { EventItem } from "@/src/components/items";
 
 const keyExtractor = (item: Event) => item.id.toString();
 
 const EmptyState = () => (
-  <View style={styles.emptyRoot}>
-    <Ionicons name="calendar-outline" size={52} color={colors.tertiaryLabel} />
-    <Text style={styles.emptyTitle}>No Events</Text>
-    <Text style={styles.emptySubtitle}>
-      Events will appear here once they are created.
-    </Text>
-  </View>
+  <EmptyList
+    icon="calendar-outline"
+    title="No Events"
+    description="Events will appear here once they are created."
+  />
 );
 
 const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
@@ -35,23 +32,3 @@ export const EventsScreen = (_: EventsScreenProps) => {
     />
   );
 };
-
-const styles = StyleSheet.create({
-  emptyRoot: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    paddingTop: 80,
-  },
-  emptyTitle: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: colors.secondaryLabel,
-  },
-  emptySubtitle: {
-    fontSize: 15,
-    color: colors.tertiaryLabel,
-    textAlign: "center",
-  },
-});

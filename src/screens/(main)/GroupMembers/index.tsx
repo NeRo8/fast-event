@@ -1,30 +1,28 @@
-import { colors } from "@/src/constants/colors";
+import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
+import { MemberItem } from "@/src/components/items/MemberItem";
 import { GroupMembersScreenProps } from "@/src/navigations/types";
 import { useGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMember } from "@/src/services/api/groups/types";
-import { Ionicons } from "@expo/vector-icons";
-import { ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
-import { MemberItem } from "./widgets/MemberItem";
+import { useSelectedGroupIdSelector } from "@/src/store/AppStore";
+import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
-  <MemberItem {...item} />
+  <MemberItem user={item.user} joined_at={item.joined_at} role={item.role} />
 );
 
 const keyExtractor = (item: GroupMember) => item.id.toString();
 
 const EmptyState = () => (
-  <View style={styles.emptyRoot}>
-    <Ionicons name="people-outline" size={52} color={colors.tertiaryLabel} />
-    <Text style={styles.emptyTitle}>No Members</Text>
-    <Text style={styles.emptySubtitle}>
-      Members of this group will appear here once they are added.
-    </Text>
-  </View>
+  <EmptyList
+    icon="people-outline"
+    title="No Members"
+    description="Members of this group will appear here once they are added."
+  />
 );
 
-export const GroupMembersScreen = ({ route }: GroupMembersScreenProps) => {
-  const { groupId } = route.params;
+export const GroupMembersScreen = (_: GroupMembersScreenProps) => {
+  const groupId = useSelectedGroupIdSelector();
   const { data: members } = useGroupMembers(groupId);
 
   return (
@@ -36,24 +34,3 @@ export const GroupMembersScreen = ({ route }: GroupMembersScreenProps) => {
     />
   );
 };
-
-const styles = StyleSheet.create({
-  emptyRoot: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 12,
-    paddingTop: 80,
-  },
-  emptyTitle: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: colors.secondaryLabel,
-  },
-  emptySubtitle: {
-    fontSize: 15,
-    color: colors.tertiaryLabel,
-    textAlign: "center",
-    paddingHorizontal: 32,
-  },
-});

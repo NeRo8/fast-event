@@ -1,5 +1,6 @@
 import { colors } from "@/src/constants/colors";
 import { GlobalNativeStackNavigationProp } from "@/src/navigations/types";
+import { useSetSelectedGroup } from "@/src/store/AppStore";
 import { Group } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
@@ -8,12 +9,12 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export const GroupItem = ({ id, name, description }: Group) => {
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Group">>();
+  const setSelectedGroup = useSetSelectedGroup();
 
   const handlePress = () => {
     Haptics.selectionAsync();
-    navigation.navigate("Group", {
-      groupId: id,
-    });
+    setSelectedGroup(id);
+    navigation.navigate("Group");
   };
   return (
     <TouchableOpacity onPress={handlePress}>

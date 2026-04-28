@@ -8,10 +8,28 @@ export interface MemberItemProps {
     username: string;
   };
   joined_at: string;
-  roleBadge: { label: string; bg: string; color: string };
+  role: "manager" | "worker" | "org_admin" | undefined;
 }
 
-export const MemberItem = ({ user, joined_at, roleBadge }: MemberItemProps) => {
+const ROLE_CONFIG = {
+  manager: {
+    label: "Manager",
+    bg: "rgba(0, 122, 255, 0.1)",
+    color: colors.tint,
+  },
+  worker: {
+    label: "Worker",
+    bg: colors.tertiarySystemBackground,
+    color: colors.secondaryLabel,
+  },
+  org_admin: {
+    label: "Admin",
+    bg: "rgba(0, 122, 255, 0.1)",
+    color: colors.tint,
+  },
+} as const;
+
+export const MemberItem = ({ user, joined_at, role }: MemberItemProps) => {
   const fullName =
     user.first_name && user.last_name
       ? `${user.first_name} ${user.last_name}`
@@ -26,6 +44,8 @@ export const MemberItem = ({ user, joined_at, roleBadge }: MemberItemProps) => {
     day: "numeric",
     year: "numeric",
   });
+
+  const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
 
   return (
     <View style={styles.card}>

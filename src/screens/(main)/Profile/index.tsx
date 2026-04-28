@@ -7,7 +7,6 @@ import { useResetAuthStore } from "@/src/store/AuthStore";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const InfoRow = ({
   icon,
@@ -44,7 +43,6 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
   const { data: organization } = useOrganization(selectedOrganizationId);
 
   const resetAuth = useResetAuthStore();
-  const insets = useSafeAreaInsets();
 
   const fullName =
     profile?.first_name && profile?.last_name

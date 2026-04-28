@@ -48,7 +48,7 @@ export const ChooseOrganizationScreen = ({
 
   const handlePressContinue = useCallback(() => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    navigation.navigate("Main");
+    navigation.reset({ index: 0, routes: [{ name: "Main" }] });
   }, [navigation]);
 
   return (

@@ -17,22 +17,22 @@ export const useGroups = () => {
   });
 };
 
-export const useGroup = (groupId: number) => {
+export const useGroup = (groupId: number | null) => {
   const organizationId = useSelectedOrganizationIdSelector();
 
   return useQuery({
     queryKey: ["group", organizationId, groupId],
     queryFn: () => {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
+      if (!organizationId || !groupId) {
+        throw new Error("Organization ID and group ID are required");
       }
       return getGroup(organizationId, groupId);
     },
-    enabled: !!organizationId,
+    enabled: !!organizationId && !!groupId,
   });
 };
 
-export const useGroupEvents = (groupId: number) => {
+export const useGroupEvents = (groupId: number | null) => {
   const organizationId = useSelectedOrganizationIdSelector();
 
   return useQuery({
@@ -41,13 +41,16 @@ export const useGroupEvents = (groupId: number) => {
       if (!organizationId) {
         throw new Error("Organization ID is required");
       }
+      if (!groupId) {
+        throw new Error("Group ID is required");
+      }
       return getGroupEvents(organizationId, groupId);
     },
-    enabled: !!organizationId,
+    enabled: !!organizationId && !!groupId,
   });
 };
 
-export const useGroupMembers = (groupId: number) => {
+export const useGroupMembers = (groupId: number | null) => {
   const organizationId = useSelectedOrganizationIdSelector();
 
   return useQuery({
@@ -56,8 +59,11 @@ export const useGroupMembers = (groupId: number) => {
       if (!organizationId) {
         throw new Error("Organization ID is required");
       }
+      if (!groupId) {
+        throw new Error("Group ID is required");
+      }
       return getGroupMembers(organizationId, groupId);
     },
-    enabled: !!organizationId,
+    enabled: !!organizationId && !!groupId,
   });
 };
