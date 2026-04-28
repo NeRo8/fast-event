@@ -2,7 +2,7 @@ import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { EventItem } from "@/src/components/items";
-import { GroupEventsScreenProps } from "@/src/navigations/types";
+import { GroupEventsCompositeScreenProps } from "@/src/navigations/types";
 import { useGroupEvents } from "@/src/services/api/groups/queries";
 import { GroupEvent } from "@/src/services/api/groups/types";
 import { useGroupPermissionsSelector } from "@/src/store/AppStore";
@@ -22,13 +22,15 @@ const EmptyState = () => (
   />
 );
 
-export const GroupEventsScreen = (_: GroupEventsScreenProps) => {
+export const GroupEventsScreen = ({
+  navigation,
+}: GroupEventsCompositeScreenProps) => {
   const permissions = useGroupPermissionsSelector();
 
   const { data: events } = useGroupEvents();
 
   const handleAddEvent = () => {
-    console.log("add event");
+    navigation.navigate("CreateEventModal");
   };
 
   return (

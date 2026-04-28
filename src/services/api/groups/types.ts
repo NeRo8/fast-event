@@ -1,4 +1,12 @@
-import type { RequestBody, ResponseBody, ResponseItem } from "../types";
+import type {
+  RequestBody,
+  ResponseBody,
+  ResponseItem,
+  components,
+} from "../types";
+
+export type GroupMembershipRoleEnum =
+  components["schemas"]["GroupMembershipRoleEnum"];
 
 export type GroupsListResponse = ResponseBody<"organizations_groups_list">;
 export type Group = ResponseItem<"organizations_groups_list">;
@@ -17,8 +25,13 @@ export type GroupMember = ResponseItem<"organizations_groups_members_list">;
 export type CreateGroupBody = RequestBody<"organizations_groups_create">;
 export type CreateGroupResponse = ResponseBody<"organizations_groups_create">;
 
+export type CreateEventBody = RequestBody<"organizations_groups_events_create">;
+export type CreateEventResponse =
+  ResponseBody<"organizations_groups_events_create">;
+
 export type InviteGroupMemberBody =
   RequestBody<"organizations_groups_members_create">;
+
 export type InviteGroupMemberResponse =
   ResponseBody<"organizations_groups_members_create">;
 

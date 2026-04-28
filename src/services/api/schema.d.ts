@@ -562,6 +562,7 @@ export interface components {
         GroupMembership: {
             readonly id: number;
             readonly user: components["schemas"]["User"];
+            user_id: number;
             role?: components["schemas"]["GroupMembershipRoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;
@@ -645,6 +646,7 @@ export interface components {
         OrganizationMembership: {
             readonly id: number;
             readonly user: components["schemas"]["User"];
+            user_id: number;
             role?: components["schemas"]["OrganizationMembershipRoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;

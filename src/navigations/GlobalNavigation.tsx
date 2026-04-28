@@ -6,6 +6,8 @@ import { useSelectedOrganizationIdSelector } from "../store/AppStore";
 
 import { colors } from "../constants/colors";
 import { EventScreen } from "../screens/(main)/Event";
+import { AddMemeberToGroupModalScreen } from "../screens/(modals)/AddMemeberToGroupModal";
+import { CreateEventModalScreen } from "../screens/(modals)/CreateEventModal";
 import { CreateGroupModalScreen } from "../screens/(modals)/CreateGroupModal";
 import {
   useGroupPermissions,
@@ -57,11 +59,29 @@ export const GlobalNavigation = () => {
         }}
       />
       <GlobalNativeStack.Screen
+        name="AddMemeberToGroupModal"
+        component={AddMemeberToGroupModalScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Add Member to Group",
+          presentation: "modal",
+        }}
+      />
+      <GlobalNativeStack.Screen
         name="CreateGroupModal"
         component={CreateGroupModalScreen}
         options={{
           headerShown: true,
           headerTitle: "Create Group",
+          presentation: "modal",
+        }}
+      />
+      <GlobalNativeStack.Screen
+        name="CreateEventModal"
+        component={CreateEventModalScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Create Event",
           presentation: "modal",
         }}
       />

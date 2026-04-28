@@ -55,8 +55,9 @@ export const useGroupEvents = () => {
   });
 };
 
-export const useGroupMembers = (groupId: number | null) => {
+export const useGroupMembers = () => {
   const organizationId = useSelectedOrganizationIdSelector();
+  const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
     queryKey: ["groupMembers", organizationId, groupId],

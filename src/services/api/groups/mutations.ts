@@ -3,8 +3,14 @@ import {
   useSelectedOrganizationIdSelector,
 } from "@/src/store/AppStore";
 import { useMutation } from "@tanstack/react-query";
-import { createGroup, inviteGroupMember, removeGroupMember } from "./api";
 import {
+  createEvent,
+  createGroup,
+  inviteGroupMember,
+  removeGroupMember,
+} from "./api";
+import {
+  CreateEventBody,
   CreateGroupBody,
   InviteGroupMemberBody,
   RemoveGroupMemberBody,
@@ -19,6 +25,24 @@ export const useCreateGroup = () => {
         throw new Error("Organization ID is required");
       }
       return createGroup(organizationId, body);
+    },
+  });
+};
+
+export const useCreateEvent = () => {
+  const organizationId = useSelectedOrganizationIdSelector();
+  const groupId = useSelectedGroupIdSelector();
+
+  return useMutation({
+    mutationFn: (body: CreateEventBody) => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+      if (!groupId) {
+        throw new Error("Group ID is required");
+      }
+
+      return createEvent(organizationId, groupId, body);
     },
   });
 };

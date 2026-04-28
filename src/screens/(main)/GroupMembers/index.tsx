@@ -2,13 +2,10 @@ import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { MemberItem } from "@/src/components/items/MemberItem";
-import { GroupMembersScreenProps } from "@/src/navigations/types";
+import { GroupMembersCompositeScreenProps } from "@/src/navigations/types";
 import { useGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMember } from "@/src/services/api/groups/types";
-import {
-  useGroupPermissionsSelector,
-  useSelectedGroupIdSelector,
-} from "@/src/store/AppStore";
+import { useGroupPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
@@ -30,14 +27,15 @@ const EmptyState = () => (
   />
 );
 
-export const GroupMembersScreen = (_: GroupMembersScreenProps) => {
-  const groupId = useSelectedGroupIdSelector();
+export const GroupMembersScreen = ({
+  navigation,
+}: GroupMembersCompositeScreenProps) => {
   const permissions = useGroupPermissionsSelector();
 
-  const { data: members } = useGroupMembers(groupId);
+  const { data: members } = useGroupMembers();
 
   const handleAddMember = () => {
-    console.log("add member");
+    navigation.navigate("AddMemeberToGroupModal");
   };
 
   return (

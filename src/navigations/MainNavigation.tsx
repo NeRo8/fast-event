@@ -47,7 +47,7 @@ export const MainNavigation = () => {
         name="Members"
         component={MembersScreen}
         options={{
-          headerTitle: "Members",
+          headerTitle: "Organization members",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="person-add" color={color} size={size} />
           ),

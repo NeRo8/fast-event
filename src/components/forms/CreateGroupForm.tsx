@@ -1,6 +1,5 @@
 import { Button } from "@/src/components/buttons/Button";
 import { useCreateGroup } from "@/src/services/api/groups/mutations";
-import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
@@ -8,15 +7,31 @@ import { StyleSheet, View } from "react-native";
 import * as yup from "yup";
 import { Input } from "../inputs/Input";
 
-export const CreateGroupForm = () => {
-  const organizationId = useSelectedOrganizationIdSelector();
+type CreateGroupFormValues = {
+  name: string;
+  description?: string;
+};
 
+const schema: yup.ObjectSchema<CreateGroupFormValues> = yup
+  .object({
+    name: yup.string().required("Name is required"),
+    description: yup.string(),
+  })
+  .required();
+
+const defaultValues: CreateGroupFormValues = {
+  name: "",
+};
+
+const resolver = yupResolver(schema);
+
+export const CreateGroupForm = () => {
   const { mutateAsync: createGroup, isPending } = useCreateGroup();
   const {
     control,
     handleSubmit,
     formState: { isValid },
-  } = useForm({
+  } = useForm<CreateGroupFormValues>({
     defaultValues,
     resolver,
   });
@@ -24,10 +39,6 @@ export const CreateGroupForm = () => {
   const onSubmit = async (data: CreateGroupFormValues) => {
     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
-      }
-
       await createGroup({
         name: data.name,
         description: data.description,
@@ -96,23 +107,3 @@ const styles = StyleSheet.create({
     textAlign: "left",
   },
 });
-
-type CreateGroupFormValues = {
-  name: string;
-  description?: string;
-};
-
-const defaultValues: CreateGroupFormValues = {
-  name: "",
-  description: undefined,
-};
-
-const schema: yup.ObjectSchema<CreateGroupFormValues> = yup
-  .object()
-  .shape({
-    name: yup.string().required("Name is required"),
-    description: yup.string().optional(),
-  })
-  .required();
-
-const resolver = yupResolver(schema);

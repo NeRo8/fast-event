@@ -1,5 +1,7 @@
 import api from "../client";
 import type {
+  CreateEventBody,
+  CreateEventResponse,
   CreateGroupBody,
   GroupEventsListResponse,
   GroupMembersListResponse,
@@ -49,6 +51,19 @@ export const createGroup = async (
 ) => {
   const { data } = await api.post<GroupResponse>(
     `/organizations/${organizationId}/groups/`,
+    body,
+  );
+
+  return data;
+};
+
+export const createEvent = async (
+  organizationId: number,
+  groupId: number,
+  body: CreateEventBody,
+) => {
+  const { data } = await api.post<CreateEventResponse>(
+    `/organizations/${organizationId}/groups/${groupId}/events/`,
     body,
   );
 

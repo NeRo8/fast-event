@@ -10,6 +10,25 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
 import * as yup from "yup";
 
+type SignInFormValues = {
+  username: string;
+  password: string;
+};
+
+const schema: yup.ObjectSchema<SignInFormValues> = yup
+  .object({
+    username: yup.string().required("Username is required"),
+    password: yup.string().min(8).max(32).required("Password is required"),
+  })
+  .required();
+
+const defaultValues: SignInFormValues = {
+  username: "",
+  password: "",
+};
+
+const resolver = yupResolver(schema);
+
 export const SignInForm = () => {
   const setCredentials = useSetCredentials();
 
@@ -19,7 +38,7 @@ export const SignInForm = () => {
     control,
     handleSubmit,
     formState: { isValid },
-  } = useForm({
+  } = useForm<SignInFormValues>({
     defaultValues,
     resolver,
   });
@@ -77,26 +96,6 @@ export const SignInForm = () => {
     </View>
   );
 };
-
-type SignInFormValues = {
-  username: string;
-  password: string;
-};
-
-const defaultValues: SignInFormValues = {
-  username: "artur.duchenko@gmail.com",
-  password: "adminadmin",
-};
-
-const schema: yup.ObjectSchema<SignInFormValues> = yup
-  .object()
-  .shape({
-    username: yup.string().email().required("Username is required"),
-    password: yup.string().min(8).max(32).required("Password is required"),
-  })
-  .required();
-
-const resolver = yupResolver(schema);
 
 const styles = StyleSheet.create({
   formWrapper: {

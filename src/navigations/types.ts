@@ -55,10 +55,15 @@ type GroupMaterialTopTabNavigationScreenProps<
   T extends keyof GroupTabsParamList,
 > = MaterialTopTabScreenProps<GroupTabsParamList, T>;
 
-export type GroupEventsScreenProps =
-  GroupMaterialTopTabNavigationScreenProps<"GroupEvents">;
-export type GroupMembersScreenProps =
-  GroupMaterialTopTabNavigationScreenProps<"GroupMembers">;
+export type GroupEventsCompositeScreenProps = CompositeScreenProps<
+  GroupMaterialTopTabNavigationScreenProps<"GroupEvents">,
+  GlobalNativeStackNavigationScreenProps
+>;
+
+export type GroupMembersCompositeScreenProps = CompositeScreenProps<
+  GroupMaterialTopTabNavigationScreenProps<"GroupMembers">,
+  GlobalNativeStackNavigationScreenProps
+>;
 
 // ============================== Global Stack ==============================
 
@@ -67,7 +72,9 @@ export type GlobalStackParamList = {
   Group: undefined;
   CreateGroupModal: undefined;
   Event: { eventId: number };
+  CreateEventModal: undefined;
   ChooseOrganization: undefined;
+  AddMemeberToGroupModal: undefined;
 };
 
 type GlobalNativeStackNavigationScreenProps<
@@ -79,9 +86,12 @@ export type GroupScreenProps = GlobalNativeStackNavigationScreenProps<"Group">;
 export type CreateGroupModalScreenProps =
   GlobalNativeStackNavigationScreenProps<"CreateGroupModal">;
 export type EventScreenProps = GlobalNativeStackNavigationScreenProps<"Event">;
+export type CreateEventModalScreenProps =
+  GlobalNativeStackNavigationScreenProps<"CreateEventModal">;
 export type ChooseOrganizationScreenProps =
   GlobalNativeStackNavigationScreenProps<"ChooseOrganization">;
-
+export type AddMemeberToGroupModalScreenProps =
+  GlobalNativeStackNavigationScreenProps<"AddMemeberToGroupModal">;
 export type GlobalNativeStackNavigationProp<
   T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
 > = NativeStackNavigationProp<GlobalStackParamList, T>;

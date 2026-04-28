@@ -2,6 +2,7 @@ import { Pressable, StyleSheet } from "react-native";
 
 import { colors } from "@/src/constants/colors";
 import { Ionicons } from "@expo/vector-icons";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 interface FloatActionButtonProps {
   onPress: () => void;
@@ -12,13 +13,19 @@ export const FloatActionButton = ({
   onPress,
   icon = "add-outline",
 }: FloatActionButtonProps) => {
+  const insets = useSafeAreaInsets();
+
   return (
     <Pressable
       key="add-member-button"
       accessibilityRole="button"
       accessibilityLabel="Add Member"
       onPress={onPress}
-      style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+      style={({ pressed }) => [
+        styles.button,
+        { bottom: insets.bottom + 10, right: 10 },
+        pressed && styles.buttonPressed,
+      ]}
     >
       <Ionicons name={icon} size={32} color={colors.onTint} />
     </Pressable>
