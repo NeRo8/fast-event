@@ -1,7 +1,4 @@
-import {
-  BottomTabNavigationProp,
-  BottomTabScreenProps,
-} from "@react-navigation/bottom-tabs";
+import { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { MaterialTopTabScreenProps } from "@react-navigation/material-top-tabs";
 import {
   CompositeScreenProps,
@@ -12,6 +9,7 @@ import {
   NativeStackScreenProps,
 } from "@react-navigation/native-stack";
 
+// ============================== Auth Stack ==============================
 export type AuthStackParamList = {
   SignIn: undefined;
 };
@@ -20,6 +18,8 @@ type AuthNativeStackNavigationScreenProps<T extends keyof AuthStackParamList> =
   NativeStackScreenProps<AuthStackParamList, T>;
 
 export type SignInScreenProps = AuthNativeStackNavigationScreenProps<"SignIn">;
+
+// ============================== Main Stack ==============================
 
 export type MainTabsParamList = {
   Events: undefined;
@@ -32,9 +32,19 @@ type MainBottomTabNavigationScreenProps<T extends keyof MainTabsParamList> =
   BottomTabScreenProps<MainTabsParamList, T>;
 
 export type EventsScreenProps = MainBottomTabNavigationScreenProps<"Events">;
-export type ProfileScreenProps = MainBottomTabNavigationScreenProps<"Profile">;
-export type GroupsScreenProps = MainBottomTabNavigationScreenProps<"Groups">;
 export type MembersScreenProps = MainBottomTabNavigationScreenProps<"Members">;
+
+export type ProfileCompositeScreenProps = CompositeScreenProps<
+  MainBottomTabNavigationScreenProps<"Profile">,
+  GlobalNativeStackNavigationScreenProps
+>;
+
+export type GroupsCompositeScreenProps = CompositeScreenProps<
+  MainBottomTabNavigationScreenProps<"Groups">,
+  GlobalNativeStackNavigationScreenProps
+>;
+
+// ============================== Group Stack ==============================
 
 export type GroupTabsParamList = {
   GroupEvents: { groupId: number };
@@ -50,9 +60,12 @@ export type GroupEventsScreenProps =
 export type GroupMembersScreenProps =
   GroupMaterialTopTabNavigationScreenProps<"GroupMembers">;
 
+// ============================== Global Stack ==============================
+
 export type GlobalStackParamList = {
   Main: NavigatorScreenParams<MainTabsParamList> | undefined;
   Group: undefined;
+  CreateGroupModal: undefined;
   Event: { eventId: number };
   ChooseOrganization: undefined;
 };
@@ -61,22 +74,17 @@ type GlobalNativeStackNavigationScreenProps<
   T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
 > = NativeStackScreenProps<GlobalStackParamList, T>;
 
-export type GlobalNativeStackNavigationProp<
-  T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
-> = NativeStackNavigationProp<GlobalStackParamList, T>;
-export type MainBottomTabNavigationProp<
-  T extends keyof MainTabsParamList = keyof MainTabsParamList,
-> = BottomTabNavigationProp<MainTabsParamList, T>;
-export type ProfileCompositeScreenProps = CompositeScreenProps<
-  MainBottomTabNavigationScreenProps<"Profile">,
-  GlobalNativeStackNavigationScreenProps
->;
-
 export type MainScreenProps = GlobalNativeStackNavigationScreenProps<"Main">;
 export type GroupScreenProps = GlobalNativeStackNavigationScreenProps<"Group">;
+export type CreateGroupModalScreenProps =
+  GlobalNativeStackNavigationScreenProps<"CreateGroupModal">;
 export type EventScreenProps = GlobalNativeStackNavigationScreenProps<"Event">;
 export type ChooseOrganizationScreenProps =
   GlobalNativeStackNavigationScreenProps<"ChooseOrganization">;
+
+export type GlobalNativeStackNavigationProp<
+  T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
+> = NativeStackNavigationProp<GlobalStackParamList, T>;
 
 declare global {
   namespace ReactNavigation {

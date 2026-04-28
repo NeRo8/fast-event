@@ -5,10 +5,7 @@ import { EventItem } from "@/src/components/items";
 import { GroupEventsScreenProps } from "@/src/navigations/types";
 import { useGroupEvents } from "@/src/services/api/groups/queries";
 import { GroupEvent } from "@/src/services/api/groups/types";
-import {
-  useGroupPermissionsSelector,
-  useSelectedGroupIdSelector,
-} from "@/src/store/AppStore";
+import { useGroupPermissionsSelector } from "@/src/store/AppStore";
 import { ListRenderItemInfo } from "react-native";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupEvent>) => (
@@ -26,10 +23,9 @@ const EmptyState = () => (
 );
 
 export const GroupEventsScreen = (_: GroupEventsScreenProps) => {
-  const groupId = useSelectedGroupIdSelector();
   const permissions = useGroupPermissionsSelector();
 
-  const { data: events } = useGroupEvents(groupId);
+  const { data: events } = useGroupEvents();
 
   const handleAddEvent = () => {
     console.log("add event");

@@ -2,7 +2,7 @@ import { FloatActionButton } from "@/src/components/buttons/FloatActionButton";
 import { EmptyList } from "@/src/components/EmptyList";
 import { ItemList } from "@/src/components/ItemList";
 import { GroupItem } from "@/src/components/items";
-import { GroupsScreenProps } from "@/src/navigations/types";
+import { GroupsCompositeScreenProps } from "@/src/navigations/types";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
 import { useOrganizationPermissionsSelector } from "@/src/store/AppStore";
@@ -22,14 +22,12 @@ const EmptyState = () => (
   />
 );
 
-export const GroupsScreen = (_: GroupsScreenProps) => {
+export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
 
   const { data: groups } = useGroups();
 
-  const handleAddGroup = () => {
-    console.log("add group");
-  };
+  const handleAddGroup = () => navigation.navigate("CreateGroupModal");
 
   return (
     <>

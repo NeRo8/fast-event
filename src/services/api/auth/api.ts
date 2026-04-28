@@ -1,10 +1,7 @@
 import api from "../client";
-import type { SignInResponse } from "./types";
+import type { SignInParams, SignInResponse } from "./types";
 
-export const signIn = async (params: {
-  username: string;
-  password: string;
-}): Promise<SignInResponse> => {
+export const signIn = async (params: SignInParams) => {
   const { data } = await api.post<SignInResponse>("/auth/token/", params);
   return data;
 };

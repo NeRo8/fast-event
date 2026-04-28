@@ -1,9 +1,12 @@
 import api from "../client";
 import type {
+  CreateGroupBody,
   GroupEventsListResponse,
   GroupMembersListResponse,
   GroupResponse,
   GroupsListResponse,
+  InviteGroupMemberBody,
+  RemoveGroupMemberResponse,
 } from "./types";
 
 export const getGroups = async (organizationId: number) => {
@@ -37,5 +40,41 @@ export const getGroupMembers = async (
   const { data } = await api.get<GroupMembersListResponse>(
     `/organizations/${organizationId}/groups/${groupId}/members/`,
   );
+  return data;
+};
+
+export const createGroup = async (
+  organizationId: number,
+  body: CreateGroupBody,
+) => {
+  const { data } = await api.post<GroupResponse>(
+    `/organizations/${organizationId}/groups/`,
+    body,
+  );
+
+  return data;
+};
+
+export const inviteGroupMember = async (
+  organizationId: number,
+  groupId: number,
+  body: InviteGroupMemberBody,
+) => {
+  const { data } = await api.post<GroupMembersListResponse>(
+    `/organizations/${organizationId}/groups/${groupId}/members/`,
+    body,
+  );
+  return data;
+};
+
+export const removeGroupMember = async (
+  organizationId: number,
+  groupId: number,
+  userId: number,
+) => {
+  const { data } = await api.delete<RemoveGroupMemberResponse>(
+    `/organizations/${organizationId}/groups/${groupId}/members/${userId}/`,
+  );
+
   return data;
 };

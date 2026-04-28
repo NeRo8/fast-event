@@ -1,14 +1,12 @@
+import { Button } from "@/src/components/buttons/Button";
 import { colors } from "@/src/constants/colors";
 import { ChooseOrganizationScreenProps } from "@/src/navigations/types";
 import { useOrganizations } from "@/src/services/api/organizations/queries";
 import { Organization } from "@/src/services/api/organizations/types";
 import {
-  useRememberOrganizationIdSelector,
-  useSelectedOrganizationIdSelector,
   useSetRememberOrganizationId,
   useSetSelectedOrganization,
 } from "@/src/store/AppStore";
-import { Ionicons } from "@expo/vector-icons";
 import { Checkbox } from "expo-checkbox";
 import * as Haptics from "expo-haptics";
 import { useCallback } from "react";
@@ -23,42 +21,62 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { OrganizationItem } from "./widgets/OrganizationItem";
 
+import { yupResolver } from "@hookform/resolvers/yup";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import * as yup from "yup";
+
 const keyExtractor = (item: Organization) => item.id.toString();
 
 export const ChooseOrganizationScreen = ({
   navigation,
 }: ChooseOrganizationScreenProps) => {
-  const { data: organizations } = useOrganizations();
   const insets = useSafeAreaInsets();
 
-  const rememberOrganizationId = useRememberOrganizationIdSelector();
-  const selectedOrganizationId = useSelectedOrganizationIdSelector();
+  const {
+    control,
+    handleSubmit,
+    setValue,
+    formState: { isValid },
+  } = useForm<ChooseOrganizationFormValues>({
+    defaultValues,
+    resolver,
+  });
+
+  const { data: organizations } = useOrganizations();
 
   const setRememberOrganizationId = useSetRememberOrganizationId();
   const setSelectedOrganization = useSetSelectedOrganization();
 
-  const handlePressOrganization = useCallback(
-    (organizationId: number) => setSelectedOrganization(organizationId),
-    [setSelectedOrganization],
+  const selectedOrganizationId = useWatch({ control, name: "organizationId" });
+
+  const onSubmit = useCallback(
+    (data: ChooseOrganizationFormValues) => {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+
+      setRememberOrganizationId(data.rememberOrganizationId);
+      setSelectedOrganization(data.organizationId);
+
+      navigation.reset({ index: 0, routes: [{ name: "Main" }] });
+    },
+    [navigation, setRememberOrganizationId, setSelectedOrganization],
   );
 
-  const renderItem = ({ item }: ListRenderItemInfo<Organization>) => (
-    <OrganizationItem
-      {...item}
-      isSelected={selectedOrganizationId === item.id}
-      onPress={() => handlePressOrganization(item.id)}
-    />
-  );
+  const renderItem = ({ item }: ListRenderItemInfo<Organization>) => {
+    const isSelected = selectedOrganizationId === item.id;
 
-  const handlePressContinue = useCallback(() => {
-    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    navigation.reset({ index: 0, routes: [{ name: "Main" }] });
-  }, [navigation]);
+    const handlePress = () => {
+      Haptics.selectionAsync();
+      setValue("organizationId", item.id, { shouldValidate: true });
+    };
 
-  const handlePressRemember = useCallback(() => {
-    Haptics.selectionAsync();
-    setRememberOrganizationId(!rememberOrganizationId);
-  }, [rememberOrganizationId, setRememberOrganizationId]);
+    return (
+      <OrganizationItem
+        {...item}
+        isSelected={isSelected}
+        onPress={handlePress}
+      />
+    );
+  };
 
   return (
     <View style={styles.screen}>
@@ -71,42 +89,63 @@ export const ChooseOrganizationScreen = ({
         contentContainerStyle={styles.listContent}
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
-        <Pressable onPress={handlePressRemember} style={styles.rememberRow}>
-          <Checkbox
-            value={rememberOrganizationId}
-            onValueChange={handlePressRemember}
-            color={rememberOrganizationId ? colors.tint : undefined}
-          />
-          <Text style={styles.rememberLabel}>
-            Remember and skip this step next time
-          </Text>
-        </Pressable>
+        <Controller
+          control={control}
+          name="rememberOrganizationId"
+          render={({ field: { value, onChange } }) => {
+            const handlePress = () => {
+              Haptics.selectionAsync();
+              onChange(!value);
+            };
+            return (
+              <Pressable onPress={handlePress} style={styles.rememberRow}>
+                <Checkbox
+                  value={value}
+                  onValueChange={onChange}
+                  color={value ? colors.tint : undefined}
+                />
+                <Text style={styles.rememberLabel}>
+                  Remember and skip this step next time
+                </Text>
+              </Pressable>
+            );
+          }}
+        />
 
-        <Pressable
-          onPress={handlePressContinue}
-          disabled={!selectedOrganizationId}
-          style={({ pressed }) => [
-            styles.continueButton,
-            !selectedOrganizationId && styles.continueButtonDisabled,
-            pressed && !!selectedOrganizationId && styles.continueButtonPressed,
-          ]}
-        >
-          <Text
-            style={[
-              styles.continueText,
-              !selectedOrganizationId && styles.continueTextDisabled,
-            ]}
-          >
-            Continue
-          </Text>
-          {!!selectedOrganizationId && (
-            <Ionicons name="arrow-forward" size={18} color={colors.onTint} />
-          )}
-        </Pressable>
+        <Button
+          disabled={!isValid}
+          title="Continue"
+          onPress={handleSubmit(onSubmit)}
+        />
       </View>
     </View>
   );
 };
+
+type ChooseOrganizationFormValues = {
+  organizationId: number | null;
+  rememberOrganizationId: boolean;
+};
+
+const defaultValues: ChooseOrganizationFormValues = {
+  organizationId: null,
+  rememberOrganizationId: false,
+};
+
+const schema: yup.ObjectSchema<ChooseOrganizationFormValues> = yup
+  .object()
+  .shape({
+    organizationId: yup
+      .number()
+      .nullable()
+      .required("Organization is required"),
+    rememberOrganizationId: yup
+      .boolean()
+      .required("Remember organization is required"),
+  })
+  .required();
+
+const resolver = yupResolver(schema);
 
 const styles = StyleSheet.create({
   screen: {

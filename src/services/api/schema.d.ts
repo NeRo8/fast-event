@@ -520,7 +520,7 @@ export interface components {
     schemas: {
         Event: {
             readonly id: number;
-            group: number;
+            readonly group: number;
             title: string;
             description?: string;
             readonly status: components["schemas"]["EventStatusEnum"];
@@ -531,12 +531,19 @@ export interface components {
             readonly closed_at: string | null;
             readonly responses: components["schemas"]["EventResponse"][];
         };
+        EventRequest: {
+            title: string;
+            description?: string;
+        };
         EventResponse: {
             readonly id: number;
             readonly user: components["schemas"]["User"];
             response: components["schemas"]["ResponseEnum"];
             /** Format: date-time */
             readonly responded_at: string;
+        };
+        EventResponseRequest: {
+            response: components["schemas"]["ResponseEnum"];
         };
         /**
          * @description * `active` - Active
@@ -547,7 +554,7 @@ export interface components {
         Group: {
             readonly id: number;
             name: string;
-            organization: number;
+            readonly organization: number;
             description?: string;
             /** Format: date-time */
             readonly created_at: string;
@@ -555,10 +562,13 @@ export interface components {
         GroupMembership: {
             readonly id: number;
             readonly user: components["schemas"]["User"];
-            user_id: number;
             role?: components["schemas"]["GroupMembershipRoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;
+        };
+        GroupMembershipRequest: {
+            user_id: number;
+            role?: components["schemas"]["GroupMembershipRoleEnum"];
         };
         /**
          * @description * `manager` - Manager
@@ -587,10 +597,14 @@ export interface components {
          * @enum {string}
          */
         GroupPermissionsRoleEnum: "manager" | "worker" | "superuser";
+        GroupRequest: {
+            name: string;
+            description?: string;
+        };
         Invitation: {
             readonly id: number;
-            organization?: number | null;
-            group?: number | null;
+            readonly organization: number | null;
+            readonly group: number | null;
             readonly invited_by: number | null;
             /** Format: email */
             email: string;
@@ -600,6 +614,11 @@ export interface components {
             readonly created_at: string;
             /** Format: date-time */
             readonly accepted_at: string | null;
+        };
+        InvitationRequest: {
+            /** Format: email */
+            email: string;
+            role?: components["schemas"]["InvitationRoleEnum"];
         };
         /**
          * @description * `org_admin` - Organization Administrator
@@ -626,10 +645,13 @@ export interface components {
         OrganizationMembership: {
             readonly id: number;
             readonly user: components["schemas"]["User"];
-            user_id: number;
             role?: components["schemas"]["OrganizationMembershipRoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;
+        };
+        OrganizationMembershipRequest: {
+            user_id: number;
+            role?: components["schemas"]["OrganizationMembershipRoleEnum"];
         };
         /**
          * @description * `org_admin` - Organization Administrator
@@ -657,37 +679,23 @@ export interface components {
          * @enum {string}
          */
         OrganizationPermissionsRoleEnum: "org_admin" | "worker" | "superuser";
-        PatchedEvent: {
-            readonly id?: number;
-            group?: number;
+        OrganizationRequest: {
+            name: string;
+            description?: string;
+        };
+        PatchedEventRequest: {
             title?: string;
             description?: string;
-            readonly status?: components["schemas"]["EventStatusEnum"];
-            readonly created_by?: number | null;
-            /** Format: date-time */
-            readonly created_at?: string;
-            /** Format: date-time */
-            readonly closed_at?: string | null;
-            readonly responses?: components["schemas"]["EventResponse"][];
         };
-        PatchedGroup: {
-            readonly id?: number;
-            name?: string;
-            organization?: number;
-            description?: string;
-            /** Format: date-time */
-            readonly created_at?: string;
-        };
-        PatchedOrganization: {
-            readonly id?: number;
+        PatchedGroupRequest: {
             name?: string;
             description?: string;
-            readonly created_by?: number | null;
-            /** Format: date-time */
-            readonly created_at?: string;
         };
-        PatchedUser: {
-            readonly id?: number;
+        PatchedOrganizationRequest: {
+            name?: string;
+            description?: string;
+        };
+        PatchedUserRequest: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             username?: string;
             /**
@@ -698,7 +706,7 @@ export interface components {
             first_name?: string;
             last_name?: string;
             phone_number?: string;
-            /** Format: uri */
+            /** Format: binary */
             avatar?: string;
         };
         Register: {
@@ -715,6 +723,20 @@ export interface components {
             phone_number?: string;
             /** Format: uri */
             avatar?: string;
+        };
+        RegisterRequest: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+            /**
+             * Email address
+             * Format: email
+             */
+            email?: string;
+            first_name?: string;
+            last_name?: string;
+            phone_number?: string;
+            /** Format: binary */
+            avatar?: string;
             password: string;
         };
         /**
@@ -727,13 +749,17 @@ export interface components {
          */
         ResponseEnum: "arrivingNow" | "onMyWay" | "willArriveInAHour" | "willArriveInALongTime" | "reject";
         TokenObtainPair: {
-            username: string;
-            password: string;
             readonly access: string;
             readonly refresh: string;
         };
+        TokenObtainPairRequest: {
+            username: string;
+            password: string;
+        };
         TokenRefresh: {
             readonly access: string;
+        };
+        TokenRefreshRequest: {
             refresh: string;
         };
         User: {
@@ -749,6 +775,20 @@ export interface components {
             last_name?: string;
             phone_number?: string;
             /** Format: uri */
+            avatar?: string;
+        };
+        UserRequest: {
+            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
+            username: string;
+            /**
+             * Email address
+             * Format: email
+             */
+            email?: string;
+            first_name?: string;
+            last_name?: string;
+            phone_number?: string;
+            /** Format: binary */
             avatar?: string;
         };
     };
@@ -788,9 +828,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["User"];
-                "application/x-www-form-urlencoded": components["schemas"]["User"];
-                "multipart/form-data": components["schemas"]["User"];
+                "application/json": components["schemas"]["UserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["UserRequest"];
+                "multipart/form-data": components["schemas"]["UserRequest"];
             };
         };
         responses: {
@@ -813,9 +853,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedUser"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedUser"];
-                "multipart/form-data": components["schemas"]["PatchedUser"];
+                "application/json": components["schemas"]["PatchedUserRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserRequest"];
+                "multipart/form-data": components["schemas"]["PatchedUserRequest"];
             };
         };
         responses: {
@@ -838,9 +878,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Register"];
-                "application/x-www-form-urlencoded": components["schemas"]["Register"];
-                "multipart/form-data": components["schemas"]["Register"];
+                "application/json": components["schemas"]["RegisterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["RegisterRequest"];
+                "multipart/form-data": components["schemas"]["RegisterRequest"];
             };
         };
         responses: {
@@ -863,9 +903,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TokenObtainPair"];
-                "application/x-www-form-urlencoded": components["schemas"]["TokenObtainPair"];
-                "multipart/form-data": components["schemas"]["TokenObtainPair"];
+                "application/json": components["schemas"]["TokenObtainPairRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TokenObtainPairRequest"];
+                "multipart/form-data": components["schemas"]["TokenObtainPairRequest"];
             };
         };
         responses: {
@@ -888,9 +928,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TokenRefresh"];
-                "application/x-www-form-urlencoded": components["schemas"]["TokenRefresh"];
-                "multipart/form-data": components["schemas"]["TokenRefresh"];
+                "application/json": components["schemas"]["TokenRefreshRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["TokenRefreshRequest"];
+                "multipart/form-data": components["schemas"]["TokenRefreshRequest"];
             };
         };
         responses: {
@@ -932,9 +972,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Organization"];
-                "application/x-www-form-urlencoded": components["schemas"]["Organization"];
-                "multipart/form-data": components["schemas"]["Organization"];
+                "application/json": components["schemas"]["OrganizationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationRequest"];
+                "multipart/form-data": components["schemas"]["OrganizationRequest"];
             };
         };
         responses: {
@@ -980,9 +1020,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1030,9 +1070,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1079,9 +1119,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedEvent"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedEvent"];
-                "multipart/form-data": components["schemas"]["PatchedEvent"];
+                "application/json": components["schemas"]["PatchedEventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventRequest"];
+                "multipart/form-data": components["schemas"]["PatchedEventRequest"];
             };
         };
         responses: {
@@ -1107,9 +1147,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1135,9 +1175,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1183,9 +1223,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Group"];
-                "application/x-www-form-urlencoded": components["schemas"]["Group"];
-                "multipart/form-data": components["schemas"]["Group"];
+                "application/json": components["schemas"]["GroupRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupRequest"];
+                "multipart/form-data": components["schemas"]["GroupRequest"];
             };
         };
         responses: {
@@ -1233,9 +1273,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1285,9 +1325,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1336,9 +1376,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedEvent"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedEvent"];
-                "multipart/form-data": components["schemas"]["PatchedEvent"];
+                "application/json": components["schemas"]["PatchedEventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventRequest"];
+                "multipart/form-data": components["schemas"]["PatchedEventRequest"];
             };
         };
         responses: {
@@ -1365,9 +1405,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1394,9 +1434,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Event"];
-                "application/x-www-form-urlencoded": components["schemas"]["Event"];
-                "multipart/form-data": components["schemas"]["Event"];
+                "application/json": components["schemas"]["EventRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
+                "multipart/form-data": components["schemas"]["EventRequest"];
             };
         };
         responses: {
@@ -1444,9 +1484,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1518,9 +1558,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1547,9 +1587,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1597,9 +1637,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["GroupMembership"];
-                "application/x-www-form-urlencoded": components["schemas"]["GroupMembership"];
-                "multipart/form-data": components["schemas"]["GroupMembership"];
+                "application/json": components["schemas"]["GroupMembershipRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupMembershipRequest"];
+                "multipart/form-data": components["schemas"]["GroupMembershipRequest"];
             };
         };
         responses: {
@@ -1691,9 +1731,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Group"];
-                "application/x-www-form-urlencoded": components["schemas"]["Group"];
-                "multipart/form-data": components["schemas"]["Group"];
+                "application/json": components["schemas"]["GroupRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["GroupRequest"];
+                "multipart/form-data": components["schemas"]["GroupRequest"];
             };
         };
         responses: {
@@ -1740,9 +1780,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedGroup"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedGroup"];
-                "multipart/form-data": components["schemas"]["PatchedGroup"];
+                "application/json": components["schemas"]["PatchedGroupRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGroupRequest"];
+                "multipart/form-data": components["schemas"]["PatchedGroupRequest"];
             };
         };
         responses: {
@@ -1788,9 +1828,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1859,9 +1899,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1887,9 +1927,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Invitation"];
-                "application/x-www-form-urlencoded": components["schemas"]["Invitation"];
-                "multipart/form-data": components["schemas"]["Invitation"];
+                "application/json": components["schemas"]["InvitationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
+                "multipart/form-data": components["schemas"]["InvitationRequest"];
             };
         };
         responses: {
@@ -1935,9 +1975,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OrganizationMembership"];
-                "application/x-www-form-urlencoded": components["schemas"]["OrganizationMembership"];
-                "multipart/form-data": components["schemas"]["OrganizationMembership"];
+                "application/json": components["schemas"]["OrganizationMembershipRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationMembershipRequest"];
+                "multipart/form-data": components["schemas"]["OrganizationMembershipRequest"];
             };
         };
         responses: {
@@ -2025,9 +2065,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["Organization"];
-                "application/x-www-form-urlencoded": components["schemas"]["Organization"];
-                "multipart/form-data": components["schemas"]["Organization"];
+                "application/json": components["schemas"]["OrganizationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OrganizationRequest"];
+                "multipart/form-data": components["schemas"]["OrganizationRequest"];
             };
         };
         responses: {
@@ -2072,9 +2112,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedOrganization"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganization"];
-                "multipart/form-data": components["schemas"]["PatchedOrganization"];
+                "application/json": components["schemas"]["PatchedOrganizationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganizationRequest"];
+                "multipart/form-data": components["schemas"]["PatchedOrganizationRequest"];
             };
         };
         responses: {

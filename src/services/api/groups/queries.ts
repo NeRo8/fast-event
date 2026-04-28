@@ -1,4 +1,7 @@
-import { useSelectedOrganizationIdSelector } from "@/src/store/AppStore";
+import {
+  useSelectedGroupIdSelector,
+  useSelectedOrganizationIdSelector,
+} from "@/src/store/AppStore";
 import { useQuery } from "@tanstack/react-query";
 import { getGroup, getGroupEvents, getGroupMembers, getGroups } from "./api";
 
@@ -17,8 +20,9 @@ export const useGroups = () => {
   });
 };
 
-export const useGroup = (groupId: number | null) => {
+export const useGroup = () => {
   const organizationId = useSelectedOrganizationIdSelector();
+  const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
     queryKey: ["group", organizationId, groupId],
@@ -32,8 +36,9 @@ export const useGroup = (groupId: number | null) => {
   });
 };
 
-export const useGroupEvents = (groupId: number | null) => {
+export const useGroupEvents = () => {
   const organizationId = useSelectedOrganizationIdSelector();
+  const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
     queryKey: ["groupEvents", organizationId, groupId],

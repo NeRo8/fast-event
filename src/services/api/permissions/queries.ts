@@ -1,14 +1,18 @@
 import {
   useSelectedGroupIdSelector,
   useSelectedOrganizationIdSelector,
+  useSetGroupPermissions,
+  useSetOrganizationPermissions,
 } from "@/src/store/AppStore";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { getGroupPermissions, getOrganizationPermissions } from "./api";
 
 export const useOrganizationPermissions = () => {
   const organizationId = useSelectedOrganizationIdSelector();
+  const setOrganizationPermissions = useSetOrganizationPermissions();
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ["organizationPermissions", organizationId],
     queryFn: () => {
       if (!organizationId) {
@@ -18,13 +22,22 @@ export const useOrganizationPermissions = () => {
     },
     enabled: !!organizationId,
   });
+
+  useEffect(() => {
+    if (!query.data) return;
+
+    setOrganizationPermissions(query.data.permissions);
+  }, [query.data]);
+
+  return query;
 };
 
 export const useGroupPermissions = () => {
   const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
+  const setGroupPermissions = useSetGroupPermissions();
 
-  return useQuery({
+  const query = useQuery({
     queryKey: ["groupPermissions", organizationId, groupId],
     queryFn: () => {
       if (!organizationId) {
@@ -37,4 +50,12 @@ export const useGroupPermissions = () => {
     },
     enabled: !!organizationId && !!groupId,
   });
+
+  useEffect(() => {
+    if (!query.data) return;
+
+    setGroupPermissions(query.data.permissions);
+  }, [query.data]);
+
+  return query;
 };

@@ -4,7 +4,6 @@ import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/src/constants/colors";
 import { useGroup } from "@/src/services/api/groups/queries";
-import { useSelectedGroupIdSelector } from "@/src/store/AppStore";
 
 export const GroupTabBar = ({
   state,
@@ -13,9 +12,8 @@ export const GroupTabBar = ({
   position,
 }: MaterialTopTabBarProps) => {
   const [containerWidth, setContainerWidth] = useState(0);
-  const groupId = useSelectedGroupIdSelector();
 
-  const { data: group } = useGroup(groupId);
+  const { data: group } = useGroup();
 
   const tabWidth =
     state.routes.length > 0 ? containerWidth / state.routes.length : 0;
