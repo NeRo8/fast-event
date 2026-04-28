@@ -1,5 +1,6 @@
 import api from "../client";
 import type {
+  AvailableGroupMembersListResponse,
   CreateEventBody,
   CreateEventResponse,
   CreateGroupBody,
@@ -91,5 +92,15 @@ export const removeGroupMember = async (
     `/organizations/${organizationId}/groups/${groupId}/members/${userId}/`,
   );
 
+  return data;
+};
+
+export const availableGroupMembers = async (
+  organizationId: number,
+  groupId: number,
+) => {
+  const { data } = await api.get<AvailableGroupMembersListResponse>(
+    `/organizations/${organizationId}/groups/${groupId}/members/available/`,
+  );
   return data;
 };

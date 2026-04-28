@@ -2,8 +2,8 @@ import { Button } from "@/src/components/buttons/Button";
 import { Picker } from "@/src/components/pickers/Picker";
 import { colors } from "@/src/constants/colors";
 import { useInviteGroupMember } from "@/src/services/api/groups/mutations";
+import { useAvailableGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMembershipRoleEnum } from "@/src/services/api/groups/types";
-import { useOrgMembers } from "@/src/services/api/organizations/queries";
 import { OrgMember } from "@/src/services/api/organizations/types";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
@@ -44,7 +44,7 @@ const resolver = yupResolver(schema);
 export const AddMemberToGroupForm = () => {
   const insets = useSafeAreaInsets();
   const { mutateAsync: inviteGroupMember, isPending } = useInviteGroupMember();
-  const { data: organizationMembers } = useOrgMembers();
+  const { data: availableGroupMembers } = useAvailableGroupMembers();
 
   const {
     control,
@@ -93,7 +93,7 @@ export const AddMemberToGroupForm = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={organizationMembers}
+        data={availableGroupMembers}
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}

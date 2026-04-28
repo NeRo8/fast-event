@@ -3,7 +3,13 @@ import {
   useSelectedOrganizationIdSelector,
 } from "@/src/store/AppStore";
 import { useQuery } from "@tanstack/react-query";
-import { getGroup, getGroupEvents, getGroupMembers, getGroups } from "./api";
+import {
+  availableGroupMembers,
+  getGroup,
+  getGroupEvents,
+  getGroupMembers,
+  getGroups,
+} from "./api";
 
 export const useGroups = () => {
   const organizationId = useSelectedOrganizationIdSelector();
@@ -69,6 +75,27 @@ export const useGroupMembers = () => {
         throw new Error("Group ID is required");
       }
       return getGroupMembers(organizationId, groupId);
+    },
+    enabled: !!organizationId && !!groupId,
+  });
+};
+
+export const useAvailableGroupMembers = () => {
+  const organizationId = useSelectedOrganizationIdSelector();
+  const groupId = useSelectedGroupIdSelector();
+
+  return useQuery({
+    queryKey: ["availableGroupMembers", organizationId, groupId],
+    queryFn: () => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+
+      if (!groupId) {
+        throw new Error("Group ID is required");
+      }
+
+      return availableGroupMembers(organizationId, groupId);
     },
     enabled: !!organizationId && !!groupId,
   });

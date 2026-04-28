@@ -39,3 +39,8 @@ export type RemoveGroupMemberBody =
   RequestBody<"organizations_groups_members_destroy">;
 export type RemoveGroupMemberResponse =
   ResponseBody<"organizations_groups_members_destroy">;
+
+export type AvailableGroupMembersListResponse =
+  ResponseBody<"organizations_groups_members_available_list">;
+export type AvailableGroupMember =
+  ResponseItem<"organizations_groups_members_available_list">;
