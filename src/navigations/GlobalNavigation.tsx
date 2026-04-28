@@ -1,18 +1,26 @@
+import { useEffect } from "react";
+
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
+import { ChooseOrganizationScreen } from "@screens/(main)/ChooseOrganization";
+import { EventScreen } from "@screens/(main)/Event";
+import { AddMemeberToGroupModalScreen } from "@screens/(modals)/AddMemeberToGroupModal";
+import { CreateEventModalScreen } from "@screens/(modals)/CreateEventModal";
+import { CreateGroupModalScreen } from "@screens/(modals)/CreateGroupModal";
 
-
-import { colors } from "../constants/colors";
-import { ChooseOrganizationScreen } from "../screens/(main)/ChooseOrganization";
-import { EventScreen } from "../screens/(main)/Event";
-import { AddMemeberToGroupModalScreen } from "../screens/(modals)/AddMemeberToGroupModal";
-import { CreateEventModalScreen } from "../screens/(modals)/CreateEventModal";
-import { CreateGroupModalScreen } from "../screens/(modals)/CreateGroupModal";
+import { useRegisterDevice } from "@services/api/auth/mutations";
 import {
   useGroupPermissions,
   useOrganizationPermissions,
-} from "../services/api/permissions/queries";
-import { useSelectedOrganizationIdSelector } from "../store/AppStore";
+} from "@services/api/permissions/queries";
+import {
+  getFCMToken,
+  requestUserPermission,
+} from "@services/firebase/messaging";
+
+import { useSelectedOrganizationIdSelector } from "@store/AppStore";
+
+import { colors } from "@constants/colors";
 
 import { GroupNavigation } from "./GroupNavigation";
 import { MainNavigation } from "./MainNavigation";
@@ -23,8 +31,25 @@ const GlobalNativeStack = createNativeStackNavigator<GlobalStackParamList>();
 export const GlobalNavigation = () => {
   const selectedOrganizationId = useSelectedOrganizationIdSelector();
 
+  const { mutateAsync: registerDevice } = useRegisterDevice();
+
   useOrganizationPermissions();
   useGroupPermissions();
+
+  useEffect(() => {
+    async function prepare() {
+      const granted = await requestUserPermission();
+
+      if (!granted) return;
+
+      const token = await getFCMToken();
+
+      if (!token) return;
+
+      await registerDevice({ token });
+    }
+    prepare();
+  }, []);
 
   return (
     <GlobalNativeStack.Navigator

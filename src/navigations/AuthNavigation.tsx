@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { SignInScreen } from "../screens/(auth)/SignIn";
+import { SignInScreen } from "@screens/(auth)/SignIn";
 
 import { AuthStackParamList } from "./types";
 

@@ -7,10 +7,9 @@ import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
+import { Input } from "@components/inputs/Input";
 
 import { useCreateEvent } from "@services/api/groups/mutations";
-
-import { Input } from "../inputs/Input";
 
 type CreateEventFormValues = {
   title: string;
