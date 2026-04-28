@@ -1,16 +1,11 @@
 import { colors } from "@/src/constants/colors";
+import { ItemList } from "@/src/components/ItemList";
 import { GroupsScreenProps } from "@/src/navigations/types";
 import { useGroups } from "@/src/services/api/groups/queries";
 import { Group } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  FlatList,
-  ListRenderItemInfo,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { GroupItem } from "./widgets/GroupItem";
+import { ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
+import { GroupItem } from "@/src/components/items";
 
 const keyExtractor = (item: Group) => item.id.toString();
 
@@ -32,28 +27,16 @@ export const GroupsScreen = (_: GroupsScreenProps) => {
   const { data: groups } = useGroups();
 
   return (
-    <View style={styles.screen}>
-      <FlatList
-        data={groups}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={styles.listContent}
-        ListEmptyComponent={EmptyState}
-      />
-    </View>
+    <ItemList
+      data={groups}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      ListEmptyComponent={EmptyState}
+    />
   );
 };
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.systemBackground,
-  },
-  listContent: {
-    padding: 16,
-    gap: 10,
-  },
   emptyRoot: {
     flex: 1,
     alignItems: "center",

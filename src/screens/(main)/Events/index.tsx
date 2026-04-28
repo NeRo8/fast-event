@@ -1,16 +1,11 @@
 import { colors } from "@/src/constants/colors";
+import { ItemList } from "@/src/components/ItemList";
 import { EventsScreenProps } from "@/src/navigations/types";
 import { useEvents } from "@/src/services/api/events/queries";
 import { Event } from "@/src/services/api/events/types";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  FlatList,
-  ListRenderItemInfo,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { EventItem } from "./widgets/EventItem";
+import { ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
+import { EventItem } from "@/src/components/items";
 
 const keyExtractor = (item: Event) => item.id.toString();
 
@@ -32,28 +27,16 @@ export const EventsScreen = (_: EventsScreenProps) => {
   const { data: events } = useEvents();
 
   return (
-    <View style={styles.screen}>
-      <FlatList
-        data={events}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={styles.listContent}
-        ListEmptyComponent={EmptyState}
-      />
-    </View>
+    <ItemList
+      data={events}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      ListEmptyComponent={EmptyState}
+    />
   );
 };
 
 const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    backgroundColor: colors.systemBackground,
-  },
-  listContent: {
-    padding: 16,
-    gap: 10,
-  },
   emptyRoot: {
     flex: 1,
     alignItems: "center",

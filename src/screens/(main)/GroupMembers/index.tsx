@@ -1,15 +1,10 @@
 import { colors } from "@/src/constants/colors";
+import { ItemList } from "@/src/components/ItemList";
 import { GroupMembersScreenProps } from "@/src/navigations/types";
 import { useGroupMembers } from "@/src/services/api/groups/queries";
 import { GroupMember } from "@/src/services/api/groups/types";
 import { Ionicons } from "@expo/vector-icons";
-import {
-  FlatList,
-  ListRenderItemInfo,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ListRenderItemInfo, StyleSheet, Text, View } from "react-native";
 import { MemberItem } from "./widgets/MemberItem";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
@@ -33,28 +28,16 @@ export const GroupMembersScreen = ({ route }: GroupMembersScreenProps) => {
   const { data: members } = useGroupMembers(groupId);
 
   return (
-    <FlatList
+    <ItemList
       data={members}
       renderItem={renderItem}
       keyExtractor={keyExtractor}
-      contentInsetAdjustmentBehavior="automatic"
-      style={styles.list}
-      contentContainerStyle={styles.listContent}
       ListEmptyComponent={EmptyState}
     />
   );
 };
 
 const styles = StyleSheet.create({
-  list: {
-    flex: 1,
-    backgroundColor: colors.tertiarySystemBackground,
-  },
-  listContent: {
-    padding: 16,
-    gap: 10,
-    flexGrow: 1,
-  },
   emptyRoot: {
     flex: 1,
     alignItems: "center",
