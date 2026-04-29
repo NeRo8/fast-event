@@ -50,6 +50,13 @@
         }
       ],
       "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "icon": "./src/assets/images/icon.png",
+          "color": "#007AFF"
+        }
+      ],
       "@react-native-firebase/app",
       "@react-native-firebase/messaging",
       [

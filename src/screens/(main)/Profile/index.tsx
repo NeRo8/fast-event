@@ -9,7 +9,8 @@ import { useOrganization } from "@services/api/organizations/queries";
 import { useProfile } from "@services/api/profile/queries";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
-import { useResetAuthStore } from "@store/AuthStore";
+
+import { logout } from "@utils/logout";
 
 import { colors } from "@constants/colors";
 
@@ -47,8 +48,6 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
   const { data: profile } = useProfile();
   const { data: organization } = useOrganization(selectedOrganizationId);
 
-  const resetAuth = useResetAuthStore();
-
   const fullName =
     profile?.first_name && profile?.last_name
       ? `${profile.first_name} ${profile.last_name}`
@@ -60,7 +59,7 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
 
   const handleSignOut = () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
-    resetAuth();
+    logout();
   };
 
   const handleChangeOrganization = () => {

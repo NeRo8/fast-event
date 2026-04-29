@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { ChooseOrganizationScreen } from "@screens/(main)/ChooseOrganization";
@@ -8,52 +6,32 @@ import { AddMemeberToGroupModalScreen } from "@screens/(modals)/AddMemeberToGrou
 import { CreateEventModalScreen } from "@screens/(modals)/CreateEventModal";
 import { CreateGroupModalScreen } from "@screens/(modals)/CreateGroupModal";
 
-import { useRegisterDevice } from "@services/api/auth/mutations";
 import {
   useGroupPermissions,
   useOrganizationPermissions,
 } from "@services/api/permissions/queries";
-import {
-  getFCMToken,
-  requestUserPermission,
-} from "@services/firebase/messaging";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
 import { colors } from "@constants/colors";
 
 import { GroupNavigation } from "./GroupNavigation";
+import { useDeviceRegistration } from "./hooks/useDeviceRegistration";
 import { MainNavigation } from "./MainNavigation";
 import { GlobalStackParamList } from "./types";
 
 const GlobalNativeStack = createNativeStackNavigator<GlobalStackParamList>();
 
 export const GlobalNavigation = () => {
-  const selectedOrganizationId = useSelectedOrganizationIdSelector();
+  const hasDefaultOrganization = useSelectedOrganizationIdSelector();
 
-  const { mutateAsync: registerDevice } = useRegisterDevice();
-
+  useDeviceRegistration();
   useOrganizationPermissions();
   useGroupPermissions();
 
-  useEffect(() => {
-    async function prepare() {
-      const granted = await requestUserPermission();
-
-      if (!granted) return;
-
-      const token = await getFCMToken();
-
-      if (!token) return;
-
-      await registerDevice({ token });
-    }
-    prepare();
-  }, []);
-
   return (
     <GlobalNativeStack.Navigator
-      initialRouteName={selectedOrganizationId ? "Main" : "ChooseOrganization"}
+      initialRouteName={hasDefaultOrganization ? "Main" : "ChooseOrganization"}
       screenOptions={{
         headerShown: false,
         headerBackButtonDisplayMode: "minimal",
