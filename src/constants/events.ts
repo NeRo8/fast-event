@@ -39,11 +39,3 @@ export const RESPONSE_OPTIONS: ResponseOption[] = [
   },
 ];
 
-export const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });

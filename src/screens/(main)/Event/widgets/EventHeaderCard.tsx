@@ -4,8 +4,9 @@ import { Ionicons } from "@expo/vector-icons";
 
 import type { EventResponse } from "@services/api/events/types";
 
+import { formatDate } from "@utils/format";
+
 import { colors } from "@constants/colors";
-import { formatDate } from "@constants/events";
 
 type EventHeaderCardProps = {
   event: EventResponse;

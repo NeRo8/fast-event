@@ -1,3 +1,5 @@
+import { formatDateShort } from "@utils/format";
+
 export type MemberUser = {
   first_name?: string | null;
   last_name?: string | null;
@@ -16,11 +18,7 @@ export const getMemberDisplayData = (user: MemberUser, joined_at: string) => {
     ? `${user.first_name![0]}${user.last_name![0]}`.toUpperCase()
     : user.username[0].toUpperCase();
 
-  const joinedDate = new Date(joined_at).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
+  const joinedDate = formatDateShort(joined_at);
 
   return { fullName, initials, joinedDate };
 };

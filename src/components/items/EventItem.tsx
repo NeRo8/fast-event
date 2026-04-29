@@ -7,22 +7,14 @@ import { GlobalNativeStackNavigationProp } from "@navigations/types";
 
 import { Event } from "@services/api/events/types";
 
-import { colors } from "@constants/colors";
+import { formatDate } from "@utils/format";
 
+import { colors } from "@constants/colors";
 
 const STATUS_CONFIG = {
   active: { label: "Active" },
   closed: { label: "Closed" },
 };
-
-const formatDate = (iso: string) =>
-  new Date(iso).toLocaleDateString(undefined, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 
 export const EventItem = ({
   id,
@@ -133,7 +125,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    fontSize: 12,
-    color: colors.secondaryLabel,
+    fontSize: 13,
+    color: colors.tertiaryLabel,
   },
 });

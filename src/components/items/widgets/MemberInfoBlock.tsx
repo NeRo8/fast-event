@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     color: colors.secondaryLabel,
   },
   joined: {
-    fontSize: 12,
+    fontSize: 13,
     color: colors.tertiaryLabel,
   },
 });
