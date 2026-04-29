@@ -9,3 +9,5 @@ export type EventResponse = ResponseBody<"organizations_events_retrieve">;
 export type RespondToEventInput = {
   response: components["schemas"]["ResponseEnum"];
 };
+
+export type EventResponseItem = EventResponse["responses"][number];
