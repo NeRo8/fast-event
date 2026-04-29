@@ -1,4 +1,5 @@
 import notifee, { AndroidImportance } from "@notifee/react-native";
+import type { FirebaseMessagingTypes } from "@react-native-firebase/messaging";
 import {
   AuthorizationStatus,
   getMessaging,
@@ -8,14 +9,13 @@ import {
   requestPermission,
   setBackgroundMessageHandler,
 } from "@react-native-firebase/messaging";
-import type { FirebaseMessagingTypes } from "@react-native-firebase/messaging";
 
 const messaging = getMessaging();
 
 const ANDROID_CHANNEL_ID = "default";
 
 async function displayNotification(
-  remoteMessage: FirebaseMessagingTypes.RemoteMessage
+  remoteMessage: FirebaseMessagingTypes.RemoteMessage,
 ) {
   await notifee.createChannel({
     id: ANDROID_CHANNEL_ID,

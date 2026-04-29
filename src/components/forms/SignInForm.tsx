@@ -29,8 +29,8 @@ const schema: yup.ObjectSchema<SignInFormValues> = yup
   .required();
 
 const defaultValues: SignInFormValues = {
-  username: "",
-  password: "",
+  username: "artur.duchenko@gmail.com",
+  password: "adminadmin",
 };
 
 const resolver = yupResolver(schema);
