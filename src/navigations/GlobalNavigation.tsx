@@ -3,7 +3,7 @@ import { useUnistyles } from "react-native-unistyles";
 
 import { ChooseOrganizationScreen } from "@screens/(main)/ChooseOrganization";
 import { EventScreen } from "@screens/(main)/Event";
-import { AddMemeberToGroupModalScreen } from "@screens/(modals)/AddMemeberToGroupModal";
+import { AddMemberToGroupModalScreen } from "@screens/(modals)/AddMemberToGroupModal";
 import { CreateEventModalScreen } from "@screens/(modals)/CreateEventModal";
 import { CreateGroupModalScreen } from "@screens/(modals)/CreateGroupModal";
 
@@ -66,8 +66,8 @@ export const GlobalNavigation = () => {
         }}
       />
       <GlobalNativeStack.Screen
-        name="AddMemeberToGroupModal"
-        component={AddMemeberToGroupModalScreen}
+        name="AddMemberToGroupModal"
+        component={AddMemberToGroupModalScreen}
         options={{
           headerShown: true,
           headerTitle: "Add Member to Group",

@@ -39,7 +39,7 @@ export const GroupMembersScreen = ({
   const { data: members, refetch, isRefetching } = useGroupMembers();
 
   const handleAddMember = () => {
-    navigation.navigate("AddMemeberToGroupModal");
+    navigation.navigate("AddMemberToGroupModal");
   };
 
   return (

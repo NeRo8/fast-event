@@ -81,7 +81,7 @@ export type GlobalStackParamList = {
       }
     | undefined;
   ChooseOrganization: undefined;
-  AddMemeberToGroupModal: undefined;
+  AddMemberToGroupModal: undefined;
 };
 
 type GlobalNativeStackNavigationScreenProps<
@@ -97,8 +97,8 @@ export type CreateEventModalScreenProps =
   GlobalNativeStackNavigationScreenProps<"CreateEventModal">;
 export type ChooseOrganizationScreenProps =
   GlobalNativeStackNavigationScreenProps<"ChooseOrganization">;
-export type AddMemeberToGroupModalScreenProps =
-  GlobalNativeStackNavigationScreenProps<"AddMemeberToGroupModal">;
+export type AddMemberToGroupModalScreenProps =
+  GlobalNativeStackNavigationScreenProps<"AddMemberToGroupModal">;
 export type GlobalNativeStackNavigationProp<
   T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
 > = NativeStackNavigationProp<GlobalStackParamList, T>;

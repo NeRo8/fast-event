@@ -11,7 +11,8 @@
       "@constants/*": ["src/constants/*"],
       "@services/*": ["src/services/*"],
       "@store/*": ["src/store/*"],
-      "@utils/*": ["src/utils/*"]
+      "@utils/*": ["src/utils/*"],
+      "@themes/*": ["src/themes/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

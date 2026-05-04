@@ -1,5 +1,5 @@
 import { AddMemberToGroupForm } from "@components/forms/AddMemberToGroupForm";
 
-export const AddMemeberToGroupModalScreen = () => {
+export const AddMemberToGroupModalScreen = () => {
   return <AddMemberToGroupForm />;
 };
