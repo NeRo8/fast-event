@@ -25,7 +25,7 @@ const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
 );
 
 export const EventsScreen = ({ navigation }: EventsScreenProps) => {
-  const { data: events } = useEvents();
+  const { data: events, refetch, isRefetching } = useEvents();
 
   const handleAddEvent = () =>
     navigation.navigate("CreateEventModal", { showGroupSelector: true });
@@ -37,6 +37,8 @@ export const EventsScreen = ({ navigation }: EventsScreenProps) => {
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
+        refreshing={isRefetching}
+        onRefresh={refetch}
       />
       <FloatActionButton onPress={handleAddEvent} />
     </>

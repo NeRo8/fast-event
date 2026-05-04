@@ -1,7 +1,9 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 interface PickerTriggerProps {
   label: string;
@@ -25,6 +27,7 @@ export const PickerTrigger = ({
   rightIcon = "chevron-down",
 }: PickerTriggerProps) => {
   const { theme } = useUnistyles();
+  const triggerTextStyle = value ? styles.triggerText : styles.triggerPlaceholder;
 
   return (
     <View style={styles.fieldGroup}>
@@ -47,7 +50,7 @@ export const PickerTrigger = ({
           />
         )}
         <Text
-          style={[styles.triggerText, !value && styles.triggerPlaceholder]}
+          style={triggerTextStyle}
           numberOfLines={1}
         >
           {disabled ? placeholder : (value ?? placeholder)}
@@ -98,6 +101,8 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   triggerPlaceholder: {
+    flex: 1,
+    fontSize: 16,
     color: theme.colors.placeholderText,
   },
   errorText: {

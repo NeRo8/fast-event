@@ -1,7 +1,10 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
+
 
 import * as Haptics from "expo-haptics";
 import { StyleSheet } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 type PickerData = {
   label: string;
@@ -27,6 +30,9 @@ export const Picker = ({
       <View style={styles.container}>
         {data.map((item) => {
           const isSelected = selectedValue === item.value;
+          const optionTextStyle = isSelected
+            ? styles.optionSelected
+            : styles.option;
 
           const handlePress = () => {
             Haptics.selectionAsync();
@@ -42,9 +48,7 @@ export const Picker = ({
                 isSelected && styles.optionWrapperSelected,
               ]}
             >
-              <Text
-                style={[styles.option, isSelected && styles.optionSelected]}
-              >
+              <Text style={optionTextStyle}>
                 {item.label}
               </Text>
             </Pressable>
@@ -88,6 +92,8 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   optionSelected: {
+    fontSize: 14,
+    fontWeight: "500",
     color: theme.colors.onTint,
   },
 }));

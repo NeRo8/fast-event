@@ -29,7 +29,7 @@ const EmptyState = () => (
 export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
 
-  const { data: groups } = useGroups();
+  const { data: groups, refetch, isRefetching } = useGroups();
 
   const handleAddGroup = () => navigation.navigate("CreateGroupModal");
 
@@ -40,6 +40,8 @@ export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
+        refreshing={isRefetching}
+        onRefresh={refetch}
       />
       {permissions.create_group && (
         <FloatActionButton onPress={handleAddGroup} />

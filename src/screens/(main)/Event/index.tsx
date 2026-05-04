@@ -29,7 +29,7 @@ const renderItem = ({ item }: ListRenderItemInfo<EventResponseItemType>) => (
 
 export const EventScreen = ({ route }: EventScreenProps) => {
   const { eventId } = route.params;
-  const { data: event } = useEvent(eventId);
+  const { data: event, refetch, isRefetching } = useEvent(eventId);
   const { data: profile } = useProfile();
 
   const isActive = event?.status === "active";
@@ -42,6 +42,8 @@ export const EventScreen = ({ route }: EventScreenProps) => {
       data={event.responses}
       keyExtractor={(item) => String(item.id)}
       renderItem={renderItem}
+      refreshing={isRefetching}
+      onRefresh={refetch}
       ListHeaderComponent={
         <View style={styles.header}>
           <EventHeaderCard event={event} isActive={isActive} />

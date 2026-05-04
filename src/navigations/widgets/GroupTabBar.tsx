@@ -1,9 +1,11 @@
 import { useState } from "react";
 
-import { Animated, Pressable, Text, View } from "react-native";
+import { Animated, Pressable, View } from "react-native";
 
 import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 import { useGroup } from "@services/api/groups/queries";
 
@@ -90,6 +92,10 @@ export const GroupTabBar = ({
               navigation.emit({ type: "tabLongPress", target: route.key });
             };
 
+            const tabLabelStyle = isFocused
+              ? styles.tabLabelFocused
+              : styles.tabLabelDefault;
+
             return (
               <Pressable
                 key={route.key}
@@ -104,11 +110,7 @@ export const GroupTabBar = ({
               >
                 {typeof label === "string" ? (
                   <Animated.Text
-                    style={[
-                      styles.tabLabel,
-                      isFocused && styles.tabLabelFocused,
-                      { opacity: labelOpacity },
-                    ]}
+                    style={[tabLabelStyle, { opacity: labelOpacity }]}
                   >
                     {label}
                   </Animated.Text>
@@ -193,12 +195,14 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: 14,
     alignItems: "center",
   },
-  tabLabel: {
+  tabLabelDefault: {
     fontSize: 14,
     fontWeight: "600",
     color: theme.colors.tertiaryLabel,
   },
   tabLabelFocused: {
+    fontSize: 14,
+    fontWeight: "600",
     color: theme.colors.tint,
   },
   indicator: {

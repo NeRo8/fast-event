@@ -2,13 +2,31 @@ import { FlatList, FlatListProps } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
 
-export const ItemList = <T,>(props: FlatListProps<T>) => (
-  <FlatList
-    {...props}
-    style={styles.list}
-    contentContainerStyle={styles.listContent}
-  />
-);
+import { RefreshControl } from "@components/RefreshControl";
+
+const noop = () => {};
+
+export const ItemList = <T,>({
+  style,
+  contentContainerStyle,
+  refreshing,
+  onRefresh,
+  ...rest
+}: FlatListProps<T>) => {
+  return (
+    <FlatList
+      {...rest}
+      style={[styles.list, style]}
+      contentContainerStyle={[styles.listContent, contentContainerStyle]}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing || false}
+          onRefresh={onRefresh || noop}
+        />
+      }
+    />
+  );
+};
 
 const styles = StyleSheet.create((theme) => ({
   list: {

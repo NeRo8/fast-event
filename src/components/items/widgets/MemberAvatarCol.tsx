@@ -1,6 +1,8 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 import { ROLE_CONFIG } from "@constants/role";
 

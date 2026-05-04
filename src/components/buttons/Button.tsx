@@ -19,6 +19,7 @@ export const Button = ({
   isPending,
 }: ButtonProps) => {
   const { theme } = useUnistyles();
+  const titleStyle = disabled ? styles.titleDisabled : styles.title;
 
   return (
     <Pressable
@@ -33,7 +34,7 @@ export const Button = ({
       {isPending ? (
         <ActivityIndicator color={theme.colors.onTint} />
       ) : (
-        <Text style={[styles.title, disabled && styles.titleDisabled]}>
+        <Text style={titleStyle}>
           {title}
         </Text>
       )}
@@ -70,6 +71,8 @@ const styles = StyleSheet.create((theme) => ({
     fontWeight: "600",
   },
   titleDisabled: {
+    fontSize: 17,
+    fontWeight: "600",
     color: theme.colors.secondaryLabel,
   },
 }));

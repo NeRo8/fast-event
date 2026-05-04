@@ -31,7 +31,7 @@ export const GroupEventsScreen = ({
 }: GroupEventsCompositeScreenProps) => {
   const permissions = useGroupPermissionsSelector();
 
-  const { data: events } = useGroupEvents();
+  const { data: events, refetch, isRefetching } = useGroupEvents();
 
   const handleAddEvent = () => {
     navigation.navigate("CreateEventModal");
@@ -44,6 +44,8 @@ export const GroupEventsScreen = ({
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
+        refreshing={isRefetching}
+        onRefresh={refetch}
       />
       {permissions.create_event && (
         <FloatActionButton onPress={handleAddEvent} />

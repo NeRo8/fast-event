@@ -34,7 +34,7 @@ const EmptyState = () => (
 export const MembersScreen = (_: MembersScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
 
-  const { data: members } = useOrgMembers();
+  const { data: members, refetch, isRefetching } = useOrgMembers();
 
   const handleAddMember = () => {
     console.log("add member");
@@ -47,6 +47,8 @@ export const MembersScreen = (_: MembersScreenProps) => {
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
+        refreshing={isRefetching}
+        onRefresh={refetch}
       />
       {permissions.invite_members && (
         <FloatActionButton onPress={handleAddMember} />

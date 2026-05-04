@@ -1,7 +1,9 @@
-import { Pressable, Text } from "react-native";
+import { Pressable } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 interface DropdownPickerOptionProps {
   label: string;
@@ -15,6 +17,9 @@ export const DropdownPickerOption = ({
   onPress,
 }: DropdownPickerOptionProps) => {
   const { theme } = useUnistyles();
+  const optionLabelStyle = isSelected
+    ? styles.optionLabelSelected
+    : styles.optionLabel;
 
   return (
     <Pressable
@@ -28,7 +33,7 @@ export const DropdownPickerOption = ({
       ]}
     >
       <Text
-        style={[styles.optionLabel, isSelected && styles.optionLabelSelected]}
+        style={optionLabelStyle}
         numberOfLines={2}
       >
         {label}
@@ -63,6 +68,9 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   optionLabelSelected: {
+    flex: 1,
+    fontSize: 16,
+    fontWeight: "500",
     color: theme.colors.label,
   },
 }));

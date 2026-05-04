@@ -36,7 +36,7 @@ export const GroupMembersScreen = ({
 }: GroupMembersCompositeScreenProps) => {
   const permissions = useGroupPermissionsSelector();
 
-  const { data: members } = useGroupMembers();
+  const { data: members, refetch, isRefetching } = useGroupMembers();
 
   const handleAddMember = () => {
     navigation.navigate("AddMemeberToGroupModal");
@@ -49,6 +49,8 @@ export const GroupMembersScreen = ({
         renderItem={renderItem}
         keyExtractor={keyExtractor}
         ListEmptyComponent={EmptyState}
+        refreshing={isRefetching}
+        onRefresh={refetch}
       />
       {permissions.invite_members && (
         <FloatActionButton onPress={handleAddMember} />

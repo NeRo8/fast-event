@@ -1,9 +1,10 @@
-import { ScrollView, Text, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { SignInForm } from "@components/forms/SignInForm";
+import { Text } from "@components/Text";
 
 import { SignInScreenProps } from "@navigations/types";
 

@@ -1,7 +1,9 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 interface EmptyListProps {
   icon: React.ComponentProps<typeof Ionicons>["name"];

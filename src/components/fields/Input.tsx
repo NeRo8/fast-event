@@ -1,7 +1,9 @@
-import { Text, TextInput, TextInputProps, View } from "react-native";
+import { TextInput, TextInputProps, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 interface InputProps extends TextInputProps {
   icon?: keyof typeof Ionicons.glyphMap;

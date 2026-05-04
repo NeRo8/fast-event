@@ -1,7 +1,9 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 import type { EventResponseItem as EventResponseItemType } from "@services/api/events/types";
 

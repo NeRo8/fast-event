@@ -1,8 +1,10 @@
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { StyleSheet } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 import { GlobalNativeStackNavigationProp } from "@navigations/types";
 
@@ -44,7 +46,7 @@ export const EventItem = ({
               {title}
             </Text>
             <View style={[styles.badge, badgeStyle]}>
-              <Text style={[styles.badgeText, badgeTextStyle]}>
+              <Text style={badgeTextStyle}>
                 {statusConfig.label}
               </Text>
             </View>
@@ -100,14 +102,14 @@ const styles = StyleSheet.create((theme) => ({
   badgeClosed: {
     backgroundColor: theme.colors.tertiarySystemFill,
   },
-  badgeText: {
+  badgeTextActive: {
     fontSize: 12,
     fontWeight: "600",
-  },
-  badgeTextActive: {
     color: theme.colors.success,
   },
   badgeTextClosed: {
+    fontSize: 12,
+    fontWeight: "600",
     color: theme.colors.secondaryLabel,
   },
   description: {
