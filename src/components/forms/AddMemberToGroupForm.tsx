@@ -2,7 +2,6 @@ import {
   FlatList,
   ListRenderItemInfo,
   Pressable,
-  Text,
   View,
 } from "react-native";
 
@@ -17,6 +16,7 @@ import * as yup from "yup";
 import { Button } from "@components/buttons/Button";
 import { SelectableMemberItem } from "@components/items/SelectableMemberItem";
 import { Picker } from "@components/pickers/Picker";
+import { Text } from "@components/Text";
 
 import { useInviteGroupMember } from "@services/api/groups/mutations";
 import { useAvailableGroupMembers } from "@services/api/groups/queries";
@@ -104,7 +104,11 @@ export const AddMemberToGroupForm = () => {
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.listContent}
-        ListHeaderComponent={<Text style={styles.label}>Select a member</Text>}
+        ListHeaderComponent={
+          <Text variant="labelMedium" style={styles.label}>
+            Select a member
+          </Text>
+        }
       />
       <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
         <Controller
@@ -142,8 +146,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 10,
   },
   label: {
-    fontSize: 14,
-    fontWeight: "500",
     color: theme.colors.secondaryLabel,
     marginBottom: 4,
   },

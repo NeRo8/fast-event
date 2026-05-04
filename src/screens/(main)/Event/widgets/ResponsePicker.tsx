@@ -1,13 +1,14 @@
 import {
   ActivityIndicator,
   Pressable,
-  Text,
   View,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { StyleSheet } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 import { useRespondToEvent } from "@services/api/events/mutations";
 import type { components } from "@services/api/schema.d";
@@ -37,7 +38,9 @@ export const ResponsePicker = ({
 
   return (
     <View style={styles.section}>
-      <Text style={styles.sectionTitle}>Your Response</Text>
+      <Text variant="labelSmall" style={styles.sectionTitle}>
+        Your Response
+      </Text>
       <View style={styles.responseGrid}>
         {RESPONSE_OPTIONS.map((option) => {
           const isSelected = myResponse?.response === option.value;
@@ -67,6 +70,7 @@ export const ResponsePicker = ({
                 />
               )}
               <Text
+                variant={isSelected ? "labelMedium" : "body"}
                 style={[
                   styles.responseOptionLabel,
                   isSelected && { color: option.color, fontWeight: "600" },
@@ -87,8 +91,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 10,
   },
   sectionTitle: {
-    fontSize: 13,
-    fontWeight: "600",
     color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
@@ -116,7 +118,6 @@ const styles = StyleSheet.create((theme) => ({
     opacity: 0.7,
   },
   responseOptionLabel: {
-    fontSize: 14,
     color: theme.colors.secondaryLabel,
   },
 }));

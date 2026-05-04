@@ -1,10 +1,11 @@
-import { Pressable, View } from "react-native";
-
+import { View } from "react-native";
 
 import * as Haptics from "expo-haptics";
 import { StyleSheet } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
+
+import { PickerOption } from "./widgets/PickerOption";
 
 type PickerData = {
   label: string;
@@ -26,13 +27,10 @@ export const Picker = ({
 }: PickerProps) => {
   return (
     <View style={styles.wrapper}>
-      <Text style={styles.label}>{label}</Text>
+      <Text variant="labelMedium">{label}</Text>
       <View style={styles.container}>
         {data.map((item) => {
           const isSelected = selectedValue === item.value;
-          const optionTextStyle = isSelected
-            ? styles.optionSelected
-            : styles.option;
 
           const handlePress = () => {
             Haptics.selectionAsync();
@@ -40,18 +38,13 @@ export const Picker = ({
           };
 
           return (
-            <Pressable
+            <PickerOption
               key={item.value}
+              label={item.label}
+              value={item.value}
+              isSelected={isSelected}
               onPress={handlePress}
-              style={[
-                styles.optionWrapper,
-                isSelected && styles.optionWrapperSelected,
-              ]}
-            >
-              <Text style={optionTextStyle}>
-                {item.label}
-              </Text>
-            </Pressable>
+            />
           );
         })}
       </View>
@@ -63,11 +56,6 @@ const styles = StyleSheet.create((theme) => ({
   wrapper: {
     gap: 6,
   },
-  label: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: theme.colors.secondaryLabel,
-  },
   container: {
     flexDirection: "row",
     borderWidth: 1,
@@ -75,25 +63,5 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: 20,
     height: 40,
     backgroundColor: theme.colors.secondarySystemBackground,
-  },
-  optionWrapper: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    borderRadius: 20,
-  },
-  optionWrapperSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tint,
-  },
-  option: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: theme.colors.label,
-  },
-  optionSelected: {
-    fontSize: 14,
-    fontWeight: "500",
-    color: theme.colors.onTint,
   },
 }));

@@ -34,15 +34,21 @@ const InfoRow = ({
         <Ionicons name={icon} size={16} color={theme.colors.tint} />
       </View>
       <View style={styles.infoText}>
-        <Text style={styles.infoLabel}>{label}</Text>
-        <Text style={styles.infoValue}>{value}</Text>
+        <Text variant="labelSmall" style={styles.infoLabel}>
+          {label}
+        </Text>
+        <Text variant="body" style={styles.infoValue}>
+          {value}
+        </Text>
       </View>
     </View>
   );
 };
 
 const SectionHeader = ({ title }: { title: string }) => (
-  <Text style={styles.sectionHeader}>{title}</Text>
+  <Text variant="labelSmall" style={styles.sectionHeader}>
+    {title}
+  </Text>
 );
 
 export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
@@ -76,10 +82,18 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
     <ScrollView style={styles.scroll}>
       <View style={styles.hero}>
         <View style={styles.avatarCircle}>
-          <Text style={styles.avatarText}>{initials}</Text>
+          <Text variant="headerLarge" style={styles.avatarText}>
+            {initials}
+          </Text>
         </View>
-        {!!fullName && <Text style={styles.fullName}>{fullName}</Text>}
-        <Text style={styles.username}>@{profile?.username}</Text>
+        {!!fullName && (
+          <Text variant="subHeaderLarge" style={styles.fullName}>
+            {fullName}
+          </Text>
+        )}
+        <Text variant="labelMedium" style={styles.username}>
+          @{profile?.username}
+        </Text>
       </View>
 
       <View style={styles.body}>
@@ -113,9 +127,11 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
               />
             </View>
             <View style={styles.orgText}>
-              <Text style={styles.orgName}>{organization?.name ?? "—"}</Text>
+              <Text variant="body" style={styles.orgName}>
+                {organization?.name ?? "—"}
+              </Text>
               {!!organization?.description && (
-                <Text style={styles.orgDescription} numberOfLines={2}>
+                <Text variant="labelSmall" style={styles.orgDescription} numberOfLines={2}>
                   {organization.description}
                 </Text>
               )}
@@ -129,7 +145,9 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
               pressed && styles.pressed,
             ]}
           >
-            <Text style={styles.changeOrgText}>Switch organization</Text>
+            <Text variant="body" style={styles.changeOrgText}>
+              Switch organization
+            </Text>
             <Ionicons
               name="chevron-forward"
               size={16}
@@ -151,7 +169,9 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
             size={18}
             color={theme.colors.error}
           />
-          <Text style={styles.signOutText}>Sign Out</Text>
+          <Text variant="subHeaderSmall" style={styles.signOutText}>
+            Sign Out
+          </Text>
         </Pressable>
       </View>
     </ScrollView>
@@ -183,17 +203,12 @@ const styles = StyleSheet.create((theme) => ({
     marginBottom: 10,
   },
   avatarText: {
-    fontSize: 34,
-    fontWeight: "700",
     color: theme.colors.onTint,
   },
   fullName: {
-    fontSize: 22,
-    fontWeight: "700",
     color: theme.colors.onTint,
   },
   username: {
-    fontSize: 14,
     color: theme.colors.onTintAlpha75,
   },
 
@@ -207,8 +222,6 @@ const styles = StyleSheet.create((theme) => ({
   },
 
   sectionHeader: {
-    fontSize: 12,
-    fontWeight: "600",
     color: theme.colors.tertiaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.5,
@@ -256,14 +269,11 @@ const styles = StyleSheet.create((theme) => ({
     gap: 1,
   },
   infoLabel: {
-    fontSize: 11,
-    fontWeight: "600",
     color: theme.colors.tertiaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.3,
   },
   infoValue: {
-    fontSize: 15,
     color: theme.colors.label,
   },
 
@@ -288,12 +298,9 @@ const styles = StyleSheet.create((theme) => ({
     gap: 2,
   },
   orgName: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: theme.colors.label,
+    color: theme.colors.secondaryLabel,
   },
   orgDescription: {
-    fontSize: 13,
     color: theme.colors.secondaryLabel,
     lineHeight: 18,
   },
@@ -305,7 +312,6 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: 13,
   },
   changeOrgText: {
-    fontSize: 15,
     color: theme.colors.tint,
   },
 
@@ -322,8 +328,6 @@ const styles = StyleSheet.create((theme) => ({
     marginTop: 4,
   },
   signOutText: {
-    fontSize: 16,
-    fontWeight: "600",
     color: theme.colors.error,
   },
 

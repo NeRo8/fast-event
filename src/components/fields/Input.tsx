@@ -16,7 +16,9 @@ export const Input = ({ label, icon, error, ...props }: InputProps) => {
 
   return (
     <View style={styles.fieldGroup}>
-      <Text style={styles.fieldLabel}>{label}</Text>
+      <Text variant="labelSmall" style={styles.fieldLabel}>
+        {label}
+      </Text>
       <View style={styles.inputRow}>
         {!!icon && (
           <Ionicons name={icon} size={20} color={theme.colors.tertiaryLabel} />
@@ -28,7 +30,11 @@ export const Input = ({ label, icon, error, ...props }: InputProps) => {
           style={[styles.input, props.style]}
         />
       </View>
-      {!!error && <Text style={styles.errorText}>{error}</Text>}
+      {!!error && (
+        <Text variant="error" style={styles.errorText}>
+          {error}
+        </Text>
+      )}
     </View>
   );
 };
@@ -38,8 +44,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 6,
   },
   fieldLabel: {
-    fontSize: 13,
-    fontWeight: "600",
     color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
@@ -62,7 +66,6 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.label,
   },
   errorText: {
-    fontSize: 14,
     color: theme.colors.error,
     textAlign: "center",
   },

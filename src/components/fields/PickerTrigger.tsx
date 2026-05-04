@@ -27,11 +27,12 @@ export const PickerTrigger = ({
   rightIcon = "chevron-down",
 }: PickerTriggerProps) => {
   const { theme } = useUnistyles();
-  const triggerTextStyle = value ? styles.triggerText : styles.triggerPlaceholder;
 
   return (
     <View style={styles.fieldGroup}>
-      <Text style={styles.fieldLabel}>{label}</Text>
+      <Text variant="labelSmall" style={styles.fieldLabel}>
+        {label}
+      </Text>
       <Pressable
         accessibilityRole="button"
         disabled={disabled}
@@ -50,7 +51,8 @@ export const PickerTrigger = ({
           />
         )}
         <Text
-          style={triggerTextStyle}
+          variant={value ? "body" : "placeholder"}
+          style={styles.triggerText}
           numberOfLines={1}
         >
           {disabled ? placeholder : (value ?? placeholder)}
@@ -61,7 +63,11 @@ export const PickerTrigger = ({
           color={theme.colors.tertiaryLabel}
         />
       </Pressable>
-      {!!error && <Text style={styles.errorText}>{error}</Text>}
+      {!!error && (
+        <Text variant="error" style={styles.errorText}>
+          {error}
+        </Text>
+      )}
     </View>
   );
 };
@@ -71,8 +77,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 6,
   },
   fieldLabel: {
-    fontSize: 13,
-    fontWeight: "600",
     color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
@@ -97,16 +101,8 @@ const styles = StyleSheet.create((theme) => ({
   },
   triggerText: {
     flex: 1,
-    fontSize: 16,
-    color: theme.colors.label,
-  },
-  triggerPlaceholder: {
-    flex: 1,
-    fontSize: 16,
-    color: theme.colors.placeholderText,
   },
   errorText: {
-    fontSize: 14,
     color: theme.colors.error,
     textAlign: "center",
   },

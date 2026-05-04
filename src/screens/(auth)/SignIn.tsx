@@ -21,8 +21,12 @@ export const SignInScreen = (_: SignInScreenProps) => {
         <View style={styles.logo}>
           <Ionicons name="flash" size={32} color={theme.colors.onTint} />
         </View>
-        <Text style={styles.appTitle}>FastEvent</Text>
-        <Text style={styles.appSubtitle}>Sign in to continue</Text>
+        <Text variant="headerLarge" style={styles.appTitle}>
+          FastEvent
+        </Text>
+        <Text variant="subHeaderSmall" style={styles.appSubtitle}>
+          Sign in to continue
+        </Text>
       </View>
 
       <SignInForm />
@@ -56,13 +60,9 @@ const styles = StyleSheet.create((theme, rt) => ({
     boxShadow: theme.colors.shadowLogo,
   },
   appTitle: {
-    fontSize: 34,
-    fontWeight: "700",
-    color: theme.colors.label,
     marginBottom: 6,
   },
   appSubtitle: {
-    fontSize: 17,
     color: theme.colors.secondaryLabel,
   },
 }));

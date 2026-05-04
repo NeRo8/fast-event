@@ -25,10 +25,12 @@ export const MemberAvatarCol = ({
   return (
     <View style={styles.avatarCol}>
       <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{initials}</Text>
+        <Text variant="subHeaderSmall" style={styles.avatarText}>
+          {initials}
+        </Text>
       </View>
       <View style={[styles.roleBadge, { backgroundColor: roleBadge.bg }]}>
-        <Text style={[styles.roleText, { color: roleBadge.color }]}>
+        <Text variant="labelSmall" style={{ color: roleBadge.color }}>
           {roleBadge.label}
         </Text>
       </View>
@@ -51,8 +53,6 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   avatarText: {
-    fontSize: 17,
-    fontWeight: "700",
     color: theme.colors.tint,
   },
   roleBadge: {
@@ -60,9 +60,5 @@ const styles = StyleSheet.create((theme) => ({
     paddingVertical: 2,
     borderRadius: 5,
     borderCurve: "continuous",
-  },
-  roleText: {
-    fontSize: 10,
-    fontWeight: "600",
   },
 }));

@@ -17,8 +17,10 @@ export const EmptyList = ({ icon, title, description }: EmptyListProps) => {
   return (
     <View style={styles.root}>
       <Ionicons name={icon} size={52} color={theme.colors.tertiaryLabel} />
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.description}>{description}</Text>
+      <Text variant="labelLarge">{title}</Text>
+      <Text variant="body" style={styles.description}>
+        {description}
+      </Text>
     </View>
   );
 };
@@ -32,14 +34,8 @@ const styles = StyleSheet.create((theme) => ({
     paddingTop: 80,
     paddingHorizontal: 32,
   },
-  title: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: theme.colors.secondaryLabel,
-  },
   description: {
-    fontSize: 15,
-    color: theme.colors.tertiaryLabel,
+    color: theme.colors.secondaryLabel,
     textAlign: "center",
   },
 }));

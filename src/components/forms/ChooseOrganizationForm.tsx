@@ -4,7 +4,6 @@ import {
   FlatList,
   ListRenderItemInfo,
   Pressable,
-  Text,
   View,
 } from "react-native";
 
@@ -18,6 +17,7 @@ import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
 import { OrganizationItem } from "@components/items/OrganizationItem";
+import { Text } from "@components/Text";
 
 import { useOrganizations } from "@services/api/organizations/queries";
 import { Organization } from "@services/api/organizations/types";
@@ -103,7 +103,7 @@ export const ChooseOrganizationForm = ({
                   onValueChange={onChange}
                   color={value ? theme.colors.tint : undefined}
                 />
-                <Text style={styles.rememberLabel}>
+                <Text variant="body" style={styles.rememberLabel}>
                   Remember and skip this step next time
                 </Text>
               </Pressable>
@@ -169,7 +169,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 10,
   },
   rememberLabel: {
-    fontSize: 15,
     color: theme.colors.secondaryLabel,
     flex: 1,
   },

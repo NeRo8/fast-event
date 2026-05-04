@@ -2,10 +2,11 @@ import {
   ActivityIndicator,
   Pressable,
   PressableProps,
-  Text,
 } from "react-native";
 
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
+
+import { Text } from "@components/Text";
 
 interface ButtonProps extends PressableProps {
   isPending?: boolean;
@@ -34,7 +35,7 @@ export const Button = ({
       {isPending ? (
         <ActivityIndicator color={theme.colors.onTint} />
       ) : (
-        <Text style={titleStyle}>
+        <Text variant="subHeaderSmall" style={titleStyle}>
           {title}
         </Text>
       )}
@@ -67,12 +68,8 @@ const styles = StyleSheet.create((theme) => ({
   },
   title: {
     color: theme.colors.onTint,
-    fontSize: 17,
-    fontWeight: "600",
   },
   titleDisabled: {
-    fontSize: 17,
-    fontWeight: "600",
     color: theme.colors.secondaryLabel,
   },
 }));

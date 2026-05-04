@@ -42,24 +42,26 @@ export const EventItem = ({
       {({ pressed }) => (
         <View style={[styles.card, pressed && styles.cardPressed]}>
           <View style={styles.headerRow}>
-            <Text style={styles.title} numberOfLines={1}>
+            <Text variant="subHeaderSmall" style={styles.title} numberOfLines={1}>
               {title}
             </Text>
             <View style={[styles.badge, badgeStyle]}>
-              <Text style={badgeTextStyle}>
+              <Text variant="labelSmall" style={badgeTextStyle}>
                 {statusConfig.label}
               </Text>
             </View>
           </View>
 
           {!!description && (
-            <Text style={styles.description} numberOfLines={2}>
+            <Text variant="labelMedium" style={styles.description} numberOfLines={2}>
               {description}
             </Text>
           )}
 
           <View style={styles.metaRow}>
-            <Text style={styles.metaText}>Created {formatDate(created_at)}</Text>
+            <Text variant="labelSmall" style={styles.metaText}>
+              Created {formatDate(created_at)}
+            </Text>
           </View>
         </View>
       )}
@@ -86,9 +88,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 12,
   },
   title: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: theme.colors.label,
     flex: 1,
   },
   badge: {
@@ -113,7 +112,6 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.secondaryLabel,
   },
   description: {
-    fontSize: 14,
     color: theme.colors.secondaryLabel,
     lineHeight: 20,
   },
@@ -124,7 +122,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 4,
   },
   metaText: {
-    fontSize: 13,
     color: theme.colors.tertiaryLabel,
   },
 }));

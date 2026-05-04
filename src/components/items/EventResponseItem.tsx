@@ -34,7 +34,7 @@ export const EventResponseItem = ({
   return (
     <View style={styles.responseRow}>
       <View style={styles.avatar}>
-        <Text style={styles.avatarText}>
+        <Text variant="subHeaderSmall" style={styles.avatarText}>
           {getUserInitials({
             firstName: user.first_name,
             lastName: user.last_name,
@@ -43,14 +43,14 @@ export const EventResponseItem = ({
         </Text>
       </View>
       <View style={styles.responseInfo}>
-        <Text style={styles.responseName}>
+        <Text variant="subHeaderSmall" style={styles.responseName}>
           {user.first_name && user.last_name
             ? `${user.first_name} ${user.last_name}`
             : user.username}
         </Text>
         <View style={styles.responseStatusRow}>
           <Ionicons name={cfg.icon} size={13} color={cfg.color} />
-          <Text style={[styles.responseStatus, { color: cfg.color }]}>
+          <Text variant="labelMedium" style={[styles.responseStatus, { color: cfg.color }]}>
             {cfg.label}
           </Text>
         </View>
@@ -84,8 +84,6 @@ const styles = StyleSheet.create((theme) => ({
     justifyContent: "center",
   },
   avatarText: {
-    fontSize: 15,
-    fontWeight: "600",
     color: theme.colors.onTint,
   },
   responseInfo: {
@@ -93,9 +91,7 @@ const styles = StyleSheet.create((theme) => ({
     gap: 3,
   },
   responseName: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: theme.colors.label,
+    color: theme.colors.secondaryLabel,
   },
   responseStatusRow: {
     flexDirection: "row",
@@ -103,7 +99,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 4,
   },
   responseStatus: {
-    fontSize: 13,
     fontWeight: "500",
   },
 }));

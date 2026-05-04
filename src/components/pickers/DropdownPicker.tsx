@@ -5,7 +5,6 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  Text,
   View,
 } from "react-native";
 
@@ -15,6 +14,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { PickerTrigger } from "@components/fields/PickerTrigger";
 import { DropdownPickerOption } from "@components/pickers/widgets/DropdownPickerOption";
+import { Text } from "@components/Text";
 
 export type DropdownOption<T extends string | number> = {
   label: string;
@@ -95,7 +95,9 @@ export function DropdownPicker<T extends string | number>({
             ]}
           >
             <View style={styles.sheetHandle} />
-            <Text style={styles.sheetTitle}>{label}</Text>
+            <Text variant="labelSmall" style={styles.sheetTitle}>
+              {label}
+            </Text>
             <ScrollView
               keyboardShouldPersistTaps="handled"
               bounces={false}
@@ -151,8 +153,6 @@ const styles = StyleSheet.create((theme) => ({
     marginBottom: 12,
   },
   sheetTitle: {
-    fontSize: 13,
-    fontWeight: "600",
     color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,

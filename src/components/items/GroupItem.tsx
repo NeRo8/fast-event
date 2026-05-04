@@ -31,9 +31,9 @@ export const GroupItem = ({ id, name, description }: Group) => {
           <Ionicons name="people" size={20} color={theme.colors.tint} />
         </View>
         <View style={styles.textBlock}>
-          <Text style={styles.name}>{name}</Text>
+          <Text variant="subHeaderSmall">{name}</Text>
           {!!description && (
-            <Text style={styles.description} numberOfLines={2}>
+            <Text variant="labelMedium" style={styles.description} numberOfLines={2}>
               {description}
             </Text>
           )}
@@ -67,13 +67,7 @@ const styles = StyleSheet.create((theme) => ({
     flex: 1,
     gap: 3,
   },
-  name: {
-    fontSize: 16,
-    fontWeight: "600",
-    color: theme.colors.label,
-  },
   description: {
-    fontSize: 14,
     color: theme.colors.secondaryLabel,
     lineHeight: 19,
   },

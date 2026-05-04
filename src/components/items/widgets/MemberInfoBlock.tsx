@@ -23,10 +23,14 @@ export const MemberInfoBlock = ({
 
   return (
     <View style={styles.info}>
-      <Text style={styles.name} numberOfLines={1}>
+      <Text variant="subHeaderSmall" style={styles.name} numberOfLines={1}>
         {fullName ?? user.username}
       </Text>
-      {!!fullName && <Text style={styles.username}>@{user.username}</Text>}
+      {!!fullName && (
+        <Text variant="labelMedium" style={styles.username}>
+          @{user.username}
+        </Text>
+      )}
       {!!phoneNumber && (
         <View style={styles.phoneRow}>
           <Ionicons
@@ -34,10 +38,14 @@ export const MemberInfoBlock = ({
             size={12}
             color={theme.colors.tertiaryLabel}
           />
-          <Text style={styles.phoneNumber}>{phoneNumber}</Text>
+          <Text variant="labelMedium" style={styles.phoneNumber}>
+            {phoneNumber}
+          </Text>
         </View>
       )}
-      <Text style={styles.joined}>Joined {joinedDate}</Text>
+      <Text variant="labelSmall" style={styles.joined}>
+        Joined {joinedDate}
+      </Text>
     </View>
   );
 };
@@ -48,12 +56,9 @@ const styles = StyleSheet.create((theme) => ({
     gap: 3,
   },
   name: {
-    fontSize: 15,
-    fontWeight: "600",
-    color: theme.colors.label,
+    color: theme.colors.secondaryLabel,
   },
   username: {
-    fontSize: 13,
     color: theme.colors.secondaryLabel,
   },
   phoneRow: {
@@ -62,11 +67,9 @@ const styles = StyleSheet.create((theme) => ({
     gap: 4,
   },
   phoneNumber: {
-    fontSize: 13,
     color: theme.colors.secondaryLabel,
   },
   joined: {
-    fontSize: 13,
     color: theme.colors.tertiaryLabel,
   },
 }));

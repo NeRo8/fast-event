@@ -20,7 +20,9 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
   return (
     <View style={styles.headerCard}>
       <View style={styles.titleRow}>
-        <Text style={styles.title}>{event.title}</Text>
+        <Text variant="headerSmall" style={styles.title}>
+          {event.title}
+        </Text>
         <View
           style={[
             styles.badge,
@@ -28,8 +30,8 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
           ]}
         >
           <Text
+            variant="labelSmall"
             style={[
-              styles.badgeText,
               isActive ? styles.badgeTextActive : styles.badgeTextClosed,
             ]}
           >
@@ -39,7 +41,9 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
       </View>
 
       {!!event.description && (
-        <Text style={styles.description}>{event.description}</Text>
+        <Text variant="body" style={styles.description}>
+          {event.description}
+        </Text>
       )}
 
       <View style={styles.metaRow}>
@@ -48,7 +52,7 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
           size={15}
           color={theme.colors.tertiaryLabel}
         />
-        <Text style={styles.metaText}>
+        <Text variant="labelSmall" style={styles.metaText}>
           Created {formatDate(event.created_at)}
         </Text>
       </View>
@@ -60,7 +64,7 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
             size={15}
             color={theme.colors.tertiaryLabel}
           />
-          <Text style={styles.metaText}>
+          <Text variant="labelSmall" style={styles.metaText}>
             Closed {formatDate(event.closed_at)}
           </Text>
         </View>
@@ -85,9 +89,6 @@ const styles = StyleSheet.create((theme) => ({
   },
   title: {
     flex: 1,
-    fontSize: 20,
-    fontWeight: "700",
-    color: theme.colors.label,
     lineHeight: 26,
   },
   badge: {
@@ -102,10 +103,6 @@ const styles = StyleSheet.create((theme) => ({
   badgeClosed: {
     backgroundColor: theme.colors.tertiarySystemFill,
   },
-  badgeText: {
-    fontSize: 12,
-    fontWeight: "600",
-  },
   badgeTextActive: {
     color: theme.colors.success,
   },
@@ -113,7 +110,6 @@ const styles = StyleSheet.create((theme) => ({
     color: theme.colors.secondaryLabel,
   },
   description: {
-    fontSize: 15,
     color: theme.colors.secondaryLabel,
     lineHeight: 22,
   },
@@ -123,7 +119,6 @@ const styles = StyleSheet.create((theme) => ({
     gap: 6,
   },
   metaText: {
-    fontSize: 13,
     color: theme.colors.tertiaryLabel,
   },
 }));
