@@ -9,6 +9,7 @@ import { EventsScreenProps } from "@navigations/types";
 
 import { useEvents } from "@services/api/events/queries";
 import { Event } from "@services/api/events/types";
+import { useGroups } from "@services/api/groups/queries";
 
 const keyExtractor = (item: Event) => item.id.toString();
 
@@ -26,6 +27,9 @@ const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
 
 export const EventsScreen = ({ navigation }: EventsScreenProps) => {
   const { data: events, refetch, isRefetching } = useEvents();
+  const { data: groups, isLoading: isLoadingGroups } = useGroups();
+
+  const hasGroups = isLoadingGroups || (groups?.length ?? 0) > 0;
 
   const handleAddEvent = () =>
     navigation.navigate("CreateEventModal", { showGroupSelector: true });
@@ -40,7 +44,7 @@ export const EventsScreen = ({ navigation }: EventsScreenProps) => {
         refreshing={isRefetching}
         onRefresh={refetch}
       />
-      <FloatActionButton onPress={handleAddEvent} />
+      {hasGroups && <FloatActionButton onPress={handleAddEvent} />}
     </>
   );
 };
