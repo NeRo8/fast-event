@@ -28,7 +28,7 @@ export const Button = ({
       disabled={disabled}
       style={({ pressed }) => [
         styles.button,
-        disabled && styles.buttonDisabled,
+        disabled && !isPending && styles.buttonDisabled,
         pressed && styles.buttonPressed,
       ]}
     >

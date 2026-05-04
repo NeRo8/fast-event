@@ -74,6 +74,7 @@ export const SignInForm = () => {
               value={value}
               onChangeText={onChange}
               error={error?.message}
+              editable={!isPending}
             />
           )}
         />
@@ -89,6 +90,7 @@ export const SignInForm = () => {
               value={value}
               onChangeText={onChange}
               error={error?.message}
+              editable={!isPending}
             />
           )}
         />

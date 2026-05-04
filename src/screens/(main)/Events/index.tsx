@@ -3,7 +3,8 @@ import { ListRenderItemInfo } from "react-native";
 import { FloatActionButton } from "@components/buttons/FloatActionButton";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
-import { EventItem } from "@components/items";
+import { EventItem, EventItemSkeleton } from "@components/items";
+import { SkeletonList } from "@components/SkeletonList";
 
 import { EventsScreenProps } from "@navigations/types";
 
@@ -26,13 +27,15 @@ const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
 );
 
 export const EventsScreen = ({ navigation }: EventsScreenProps) => {
-  const { data: events, refetch, isRefetching } = useEvents();
+  const { data: events, isLoading, refetch, isRefetching } = useEvents();
   const { data: groups, isLoading: isLoadingGroups } = useGroups();
 
   const hasGroups = isLoadingGroups || (groups?.length ?? 0) > 0;
 
   const handleAddEvent = () =>
     navigation.navigate("CreateEventModal", { showGroupSelector: true });
+
+  if (isLoading) return <SkeletonList renderItem={EventItemSkeleton} />;
 
   return (
     <>

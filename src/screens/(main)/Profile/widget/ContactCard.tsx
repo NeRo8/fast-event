@@ -3,6 +3,10 @@ import { View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import {
+  SKELETON_STAGGER_MS,
+  SkeletonPulse,
+} from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { useProfile } from "@services/api/profile/queries";
@@ -36,32 +40,38 @@ const InfoRow = ({ icon, label, value, isLast }: InfoRowProps) => {
   );
 };
 
-const SkeletonRow = ({ isLast }: { isLast?: boolean }) => (
-  <View style={[styles.infoRow, isLast && styles.infoRowLast]}>
-    <View style={[styles.infoIconWrap, styles.skeleton]} />
-    <View style={styles.infoText}>
-      <View style={[styles.skeletonLine, { width: 48 }]} />
-      <View style={[styles.skeletonLine, { width: 160, marginTop: 6 }]} />
+const ContactCardSkeleton = () => (
+  <>
+    <Text variant="labelSmall" style={styles.sectionHeader}>
+      CONTACT
+    </Text>
+    <View style={styles.card}>
+      <SkeletonPulse>
+        <View style={styles.infoRow}>
+          <View style={[styles.infoIconWrap, styles.skeleton]} />
+          <View style={styles.infoText}>
+            <View style={[styles.skeletonLine, { width: 48 }]} />
+            <View style={[styles.skeletonLine, { width: 160, marginTop: 6 }]} />
+          </View>
+        </View>
+      </SkeletonPulse>
+      <SkeletonPulse delayMs={SKELETON_STAGGER_MS}>
+        <View style={[styles.infoRow, styles.infoRowLast]}>
+          <View style={[styles.infoIconWrap, styles.skeleton]} />
+          <View style={styles.infoText}>
+            <View style={[styles.skeletonLine, { width: 40 }]} />
+            <View style={[styles.skeletonLine, { width: 140, marginTop: 6 }]} />
+          </View>
+        </View>
+      </SkeletonPulse>
     </View>
-  </View>
+  </>
 );
 
 export const ContactCard = () => {
   const { data: profile, isLoading } = useProfile();
 
-  if (isLoading) {
-    return (
-      <>
-        <Text variant="labelSmall" style={styles.sectionHeader}>
-          CONTACT
-        </Text>
-        <View style={styles.card}>
-          <SkeletonRow />
-          <SkeletonRow isLast />
-        </View>
-      </>
-    );
-  }
+  if (isLoading) return <ContactCardSkeleton />;
 
   if (!profile?.email && !profile?.phone_number) return null;
 

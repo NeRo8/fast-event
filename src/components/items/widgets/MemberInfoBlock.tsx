@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -5,32 +7,36 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import { MemberUser, getMemberDisplayData } from "./memberTypes";
+import { getMemberDisplayData } from "./memberTypes";
 
 interface MemberInfoBlockProps {
-  user: MemberUser;
-  joined_at: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  username: string;
+  joinedAt: string;
   phoneNumber?: string;
 }
 
-export const MemberInfoBlock = ({
-  user,
-  joined_at,
+export const MemberInfoBlock = memo(function MemberInfoBlock({
+  firstName,
+  lastName,
+  joinedAt,
+  username,
   phoneNumber,
-}: MemberInfoBlockProps) => {
+}: MemberInfoBlockProps) {
   const { theme } = useUnistyles();
-  const { fullName, joinedDate } = getMemberDisplayData(user, joined_at);
+  const { fullName, joinedDate } = getMemberDisplayData(
+    firstName,
+    lastName,
+    username,
+    joinedAt,
+  );
 
   return (
     <View style={styles.info}>
       <Text variant="subHeaderSmall" style={styles.name} numberOfLines={1}>
-        {fullName ?? user.username}
+        {fullName ?? username}
       </Text>
-      {!!fullName && (
-        <Text variant="labelMedium" style={styles.username}>
-          @{user.username}
-        </Text>
-      )}
       {!!phoneNumber && (
         <View style={styles.phoneRow}>
           <Ionicons
@@ -48,7 +54,7 @@ export const MemberInfoBlock = ({
       </Text>
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create((theme) => ({
   info: {

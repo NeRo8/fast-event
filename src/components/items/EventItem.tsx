@@ -77,6 +77,52 @@ export const EventItem = ({
   );
 };
 
+export const EventItemSkeleton = () => (
+  <View style={skeletonStyles.card}>
+    <View style={skeletonStyles.headerRow}>
+      <View style={[skeletonStyles.line, { width: "60%" }]} />
+      <View style={skeletonStyles.badge} />
+    </View>
+    <View style={[skeletonStyles.line, { width: "85%" }]} />
+    <View style={[skeletonStyles.line, { width: "55%" }]} />
+    <View style={skeletonStyles.metaRow}>
+      <View style={[skeletonStyles.line, { width: 140 }]} />
+    </View>
+  </View>
+);
+
+const skeletonStyles = StyleSheet.create((theme) => ({
+  card: {
+    backgroundColor: theme.colors.cardBackground,
+    borderRadius: 14,
+    borderCurve: "continuous",
+    padding: 16,
+    gap: 10,
+    boxShadow: theme.colors.shadowCard,
+  },
+  headerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  line: {
+    height: 14,
+    borderRadius: 4,
+    backgroundColor: theme.colors.separator,
+  },
+  badge: {
+    width: 58,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: theme.colors.separator,
+  },
+  metaRow: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+  },
+}));
+
 const styles = StyleSheet.create((theme) => ({
   card: {
     backgroundColor: theme.colors.cardBackground,

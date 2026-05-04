@@ -12,6 +12,7 @@ import { useEvent } from "@services/api/events/queries";
 import type { EventResponseItem as EventResponseItemType } from "@services/api/events/types";
 import { useProfile } from "@services/api/profile/queries";
 
+import { EventDetailSkeleton } from "./widgets/EventDetailSkeleton";
 import { EventHeaderCard } from "./widgets/EventHeaderCard";
 import { ResponsePicker } from "./widgets/ResponsePicker";
 
@@ -35,7 +36,7 @@ export const EventScreen = ({ route }: EventScreenProps) => {
   const isActive = event?.status === "active";
   const myResponse = event?.responses?.find((r) => r.user.id === profile?.id);
 
-  if (!event) return null;
+  if (!event) return <EventDetailSkeleton />;
 
   return (
     <ItemList

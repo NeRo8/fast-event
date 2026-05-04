@@ -3,7 +3,8 @@ import { ListRenderItemInfo } from "react-native";
 import { FloatActionButton } from "@components/buttons/FloatActionButton";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
-import { GroupItem } from "@components/items";
+import { GroupItem, GroupItemSkeleton } from "@components/items";
+import { SkeletonList } from "@components/SkeletonList";
 
 import { GroupsCompositeScreenProps } from "@navigations/types";
 
@@ -28,10 +29,11 @@ const EmptyState = () => (
 
 export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
-
-  const { data: groups, refetch, isRefetching } = useGroups();
+  const { data: groups, isLoading, refetch, isRefetching } = useGroups();
 
   const handleAddGroup = () => navigation.navigate("CreateGroupModal");
+
+  if (isLoading) return <SkeletonList renderItem={GroupItemSkeleton} />;
 
   return (
     <>

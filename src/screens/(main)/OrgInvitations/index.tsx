@@ -5,6 +5,7 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
+import { SkeletonList } from "@components/SkeletonList";
 import { Text } from "@components/Text";
 
 import { useOrganizationInvitations } from "@services/api/organizations/queries";
@@ -64,7 +65,7 @@ const InvitationItem = ({ item }: { item: OrganizationInvitation }) => {
   );
 };
 
-const SkeletonItem = () => (
+const InvitationItemSkeleton = () => (
   <View style={styles.card}>
     <View style={[styles.iconWrap, styles.skeleton]} />
     <View style={styles.content}>
@@ -109,11 +110,7 @@ export const OrganizationInvitationsScreen = () => {
 
   if (isLoading) {
     return (
-      <View style={styles.skeletonContainer}>
-        <SkeletonItem />
-        <SkeletonItem />
-        <SkeletonItem />
-      </View>
+      <SkeletonList count={3} renderItem={InvitationItemSkeleton} />
     );
   }
 
@@ -130,13 +127,6 @@ export const OrganizationInvitationsScreen = () => {
 };
 
 const styles = StyleSheet.create((theme) => ({
-  skeletonContainer: {
-    flex: 1,
-    padding: 16,
-    gap: 10,
-    backgroundColor: theme.colors.tertiarySystemBackground,
-  },
-
   card: {
     flexDirection: "row",
     alignItems: "center",

@@ -3,7 +3,8 @@ import { ListRenderItemInfo } from "react-native";
 import { FloatActionButton } from "@components/buttons/FloatActionButton";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
-import { MemberItem } from "@components/items/MemberItem";
+import { MemberItem, MemberItemSkeleton } from "@components/items";
+import { SkeletonList } from "@components/SkeletonList";
 
 import { MembersScreenProps } from "@navigations/types";
 
@@ -14,7 +15,9 @@ import { useOrganizationPermissionsSelector } from "@store/AppStore";
 
 const renderItem = ({ item }: ListRenderItemInfo<OrgMember>) => (
   <MemberItem
-    user={item.user}
+    firstName={item.user.first_name}
+    lastName={item.user.last_name}
+    username={item.user.username}
     joined_at={item.joined_at}
     role={item.role}
     phoneNumber={item.user.phone_number}
@@ -33,10 +36,11 @@ const EmptyState = () => (
 
 export const MembersScreen = ({ navigation }: MembersScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
-
-  const { data: members, refetch, isRefetching } = useOrgMembers();
+  const { data: members, isLoading, refetch, isRefetching } = useOrgMembers();
 
   const handleAddMember = () => navigation.navigate("CreateInvitationModal");
+
+  if (isLoading) return <SkeletonList renderItem={MemberItemSkeleton} />;
 
   return (
     <>

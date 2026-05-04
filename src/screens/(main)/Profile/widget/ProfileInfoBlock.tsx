@@ -2,22 +2,31 @@ import { View } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
 
+import {
+  SKELETON_STAGGER_MS,
+  SkeletonPulse,
+} from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { useProfile } from "@services/api/profile/queries";
 
+const ProfileHeroSkeleton = () => (
+  <View style={styles.hero}>
+    <SkeletonPulse>
+      <View style={[styles.avatarCircle, styles.avatarSkeleton]} />
+    </SkeletonPulse>
+    <SkeletonPulse delayMs={SKELETON_STAGGER_MS} style={styles.nameSkeleton} />
+    <SkeletonPulse
+      delayMs={SKELETON_STAGGER_MS * 2}
+      style={styles.usernameSkeleton}
+    />
+  </View>
+);
+
 export const ProfileInfoBlock = () => {
   const { data: profile, isLoading } = useProfile();
 
-  if (isLoading) {
-    return (
-      <View style={styles.hero}>
-        <View style={[styles.avatarCircle, styles.avatarSkeleton]} />
-        <View style={styles.nameSkeleton} />
-        <View style={styles.usernameSkeleton} />
-      </View>
-    );
-  }
+  if (isLoading) return <ProfileHeroSkeleton />;
 
   const fullName =
     profile?.first_name && profile?.last_name

@@ -82,7 +82,9 @@ export const AddMemberToGroupForm = () => {
     return (
       <Pressable onPress={handlePress}>
         <SelectableMemberItem
-          user={item.user}
+          firstName={item.user.first_name}
+          lastName={item.user.last_name}
+          username={item.user.username}
           joined_at={item.joined_at}
           role={item.role}
           isSelected={isSelected}

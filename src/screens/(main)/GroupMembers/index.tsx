@@ -3,7 +3,8 @@ import { ListRenderItemInfo } from "react-native";
 import { FloatActionButton } from "@components/buttons/FloatActionButton";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
-import { MemberItem } from "@components/items/MemberItem";
+import { MemberItem, MemberItemSkeleton } from "@components/items";
+import { SkeletonList } from "@components/SkeletonList";
 
 import { GroupMembersCompositeScreenProps } from "@navigations/types";
 
@@ -14,7 +15,9 @@ import { useGroupPermissionsSelector } from "@store/AppStore";
 
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
   <MemberItem
-    user={item.user}
+    firstName={item.user.first_name}
+    lastName={item.user.last_name}
+    username={item.user.username}
     joined_at={item.joined_at}
     role={item.role}
     phoneNumber={item.user.phone_number}
@@ -35,12 +38,11 @@ export const GroupMembersScreen = ({
   navigation,
 }: GroupMembersCompositeScreenProps) => {
   const permissions = useGroupPermissionsSelector();
+  const { data: members, isLoading, refetch, isRefetching } = useGroupMembers();
 
-  const { data: members, refetch, isRefetching } = useGroupMembers();
+  const handleAddMember = () => navigation.navigate("AddMemberToGroupModal");
 
-  const handleAddMember = () => {
-    navigation.navigate("AddMemberToGroupModal");
-  };
+  if (isLoading) return <SkeletonList renderItem={MemberItemSkeleton} />;
 
   return (
     <>

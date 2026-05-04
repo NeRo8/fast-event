@@ -1,11 +1,6 @@
 import { useCallback } from "react";
 
-import {
-  FlatList,
-  ListRenderItemInfo,
-  Pressable,
-  View,
-} from "react-native";
+import { FlatList, ListRenderItemInfo, Pressable, View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import { Checkbox } from "expo-checkbox";
@@ -16,7 +11,12 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
-import { OrganizationItem } from "@components/items/OrganizationItem";
+import { EmptyList } from "@components/EmptyList";
+import {
+  OrganizationItem,
+  OrganizationItemSkeleton,
+} from "@components/items/OrganizationItem";
+import { SkeletonList } from "@components/SkeletonList";
 import { Text } from "@components/Text";
 
 import { useOrganizations } from "@services/api/organizations/queries";
@@ -27,6 +27,14 @@ interface ChooseOrganizationFormProps {
 }
 
 const keyExtractor = (item: Organization) => item.id.toString();
+
+const EmptyState = () => (
+  <EmptyList
+    icon="people-outline"
+    title="No Organizations"
+    description="Organizations for this organization will appear here once they are created."
+  />
+);
 
 export const ChooseOrganizationForm = ({
   onSuccess,
@@ -44,7 +52,7 @@ export const ChooseOrganizationForm = ({
     resolver,
   });
 
-  const { data: organizations } = useOrganizations();
+  const { data: organizations, isLoading, refetch } = useOrganizations();
 
   const selectedOrganizationId = useWatch({ control, name: "organizationId" });
 
@@ -80,13 +88,20 @@ export const ChooseOrganizationForm = ({
 
   return (
     <>
-      <FlatList
-        data={organizations}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        style={styles.list}
-        contentContainerStyle={styles.listContent}
-      />
+      {isLoading ? (
+        <SkeletonList count={4} renderItem={OrganizationItemSkeleton} />
+      ) : (
+        <FlatList
+          data={organizations}
+          renderItem={renderItem}
+          keyExtractor={keyExtractor}
+          style={styles.list}
+          contentContainerStyle={styles.listContent}
+          ListEmptyComponent={EmptyState}
+          refreshing={isLoading}
+          onRefresh={refetch}
+        />
+      )}
       <View style={[styles.footer, { paddingBottom: insets.bottom }]}>
         <Controller
           control={control}

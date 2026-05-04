@@ -47,6 +47,44 @@ export const GroupItem = ({ id, name, description }: Group) => {
   );
 };
 
+export const GroupItemSkeleton = () => (
+  <View style={skeletonStyles.card}>
+    <View style={skeletonStyles.iconWrap} />
+    <View style={skeletonStyles.textBlock}>
+      <View style={[skeletonStyles.line, { width: "55%" }]} />
+      <View style={[skeletonStyles.line, { width: "35%", marginTop: 2 }]} />
+    </View>
+  </View>
+);
+
+const skeletonStyles = StyleSheet.create((theme) => ({
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: theme.colors.cardBackground,
+    borderRadius: 14,
+    borderCurve: "continuous",
+    padding: 14,
+    gap: 12,
+    boxShadow: theme.colors.shadowCard,
+  },
+  iconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 11,
+    backgroundColor: theme.colors.separator,
+  },
+  textBlock: {
+    flex: 1,
+    gap: 3,
+  },
+  line: {
+    height: 14,
+    borderRadius: 4,
+    backgroundColor: theme.colors.separator,
+  },
+}));
+
 const styles = StyleSheet.create((theme) => ({
   card: {
     flexDirection: "row",

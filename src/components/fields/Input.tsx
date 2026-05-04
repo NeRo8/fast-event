@@ -19,7 +19,12 @@ export const Input = ({ label, icon, error, ...props }: InputProps) => {
       <Text variant="labelSmall" style={styles.fieldLabel}>
         {label}
       </Text>
-      <View style={styles.inputRow}>
+      <View
+        style={[
+          styles.inputRow,
+          props.editable === false && styles.inputRowDisabled,
+        ]}
+      >
         {!!icon && (
           <Ionicons name={icon} size={20} color={theme.colors.tertiaryLabel} />
         )}
@@ -59,6 +64,9 @@ const styles = StyleSheet.create((theme) => ({
     borderCurve: "continuous",
     paddingHorizontal: 14,
     gap: 10,
+  },
+  inputRowDisabled: {
+    opacity: 0.5,
   },
   input: {
     flex: 1,

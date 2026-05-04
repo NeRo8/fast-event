@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
@@ -5,33 +7,48 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
 import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
-import { MemberRole, MemberUser } from "./widgets/memberTypes";
+import { MemberRole } from "./widgets/memberTypes";
 
 export interface SelectableMemberItemProps {
-  user: MemberUser;
+  firstName?: string | null;
+  lastName?: string | null;
+  username: string;
   joined_at: string;
   role: MemberRole;
   isSelected: boolean;
 }
 
-export const SelectableMemberItem = ({
-  user,
+export const SelectableMemberItem = memo(function SelectableMemberItem({
+  firstName,
+  lastName,
+  username,
   joined_at,
   role,
   isSelected,
-}: SelectableMemberItemProps) => {
+}: SelectableMemberItemProps) {
   const { theme } = useUnistyles();
 
   return (
     <View style={[styles.card, isSelected && styles.cardSelected]}>
-      <MemberAvatarCol user={user} joined_at={joined_at} role={role} />
-      <MemberInfoBlock user={user} joined_at={joined_at} />
+      <MemberAvatarCol
+        firstName={firstName}
+        lastName={lastName}
+        username={username}
+        joinedAt={joined_at}
+        role={role}
+      />
+      <MemberInfoBlock
+        firstName={firstName}
+        lastName={lastName}
+        username={username}
+        joinedAt={joined_at}
+      />
       {isSelected && (
         <Ionicons name="checkmark-circle" size={22} color={theme.colors.tint} />
       )}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create((theme) => ({
   card: {

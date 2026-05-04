@@ -1,3 +1,5 @@
+import { memo } from "react";
+
 import { View } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
@@ -6,20 +8,24 @@ import { Text } from "@components/Text";
 
 import { ROLE_CONFIG } from "@constants/role";
 
-import { MemberRole, MemberUser, getMemberDisplayData } from "./memberTypes";
+import { MemberRole, getMemberDisplayData } from "./memberTypes";
 
 interface MemberAvatarColProps {
-  user: MemberUser;
-  joined_at: string;
+  firstName?: string | null;
+  lastName?: string | null;
+  username: string;
+  joinedAt: string;
   role: MemberRole;
 }
 
-export const MemberAvatarCol = ({
-  user,
-  joined_at,
+export const MemberAvatarCol = memo(function MemberAvatarCol({
+  firstName,
+  lastName,
+  username,
+  joinedAt,
   role,
-}: MemberAvatarColProps) => {
-  const { initials } = getMemberDisplayData(user, joined_at);
+}: MemberAvatarColProps) {
+  const { initials } = getMemberDisplayData(firstName, lastName, username, joinedAt);
   const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
 
   return (
@@ -36,7 +42,7 @@ export const MemberAvatarCol = ({
       </View>
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create((theme) => ({
   avatarCol: {
