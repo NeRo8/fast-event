@@ -13,7 +13,7 @@
       "googleServicesFile": "./src/services/firebase/GoogleService-Info.plist",
       "bundleIdentifier": "com.nero.mobile.dev.fast-event",
       "entitlements": {
-        "aps-environment": "production"
+        "aps-environment": "development"
       },
       "infoPlist": {
         "UIBackgroundModes": ["remote-notification"],

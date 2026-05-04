@@ -1,19 +1,13 @@
 import { useEffect } from "react";
 
 import { QueryClientProvider } from "@tanstack/react-query";
-import { registerRootComponent } from "expo";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { RootNavigation } from "./navigations";
 import { queryClient } from "./services/api/client";
-import {
-  registerBackgroundHandler,
-  setupForegroundHandler,
-} from "./services/firebase/messaging";
+import { setupForegroundHandler } from "./services/firebase/messaging";
 
-registerBackgroundHandler();
-
-const App = () => {
+export default function App() {
   useEffect(() => {
     return setupForegroundHandler();
   }, []);
@@ -25,6 +19,4 @@ const App = () => {
       </QueryClientProvider>
     </SafeAreaProvider>
   );
-};
-
-registerRootComponent(App);
+}
