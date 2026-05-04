@@ -1,14 +1,7 @@
-import {
-  StyleSheet,
-  Text,
-  TextInput,
-  TextInputProps,
-  View,
-} from "react-native";
+import { Text, TextInput, TextInputProps, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface InputProps extends TextInputProps {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -17,17 +10,19 @@ interface InputProps extends TextInputProps {
 }
 
 export const Input = ({ label, icon, error, ...props }: InputProps) => {
+  const { theme } = useUnistyles();
+
   return (
     <View style={styles.fieldGroup}>
       <Text style={styles.fieldLabel}>{label}</Text>
       <View style={styles.inputRow}>
         {!!icon && (
-          <Ionicons name={icon} size={20} color={colors.tertiaryLabel} />
+          <Ionicons name={icon} size={20} color={theme.colors.tertiaryLabel} />
         )}
         <TextInput
           {...props}
           autoCapitalize="none"
-          placeholderTextColor={colors.placeholderText}
+          placeholderTextColor={theme.colors.placeholderText}
           style={[styles.input, props.style]}
         />
       </View>
@@ -36,24 +31,24 @@ export const Input = ({ label, icon, error, ...props }: InputProps) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   fieldGroup: {
     gap: 6,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
   },
   inputRow: {
     borderWidth: 1,
-    borderColor: colors.separator,
+    borderColor: theme.colors.separator,
     flexDirection: "row",
     alignItems: "center",
     minHeight: 52,
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
     borderRadius: 12,
     borderCurve: "continuous",
     paddingHorizontal: 14,
@@ -62,11 +57,11 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    color: colors.label,
+    color: theme.colors.label,
   },
   errorText: {
     fontSize: 14,
-    color: colors.error,
+    color: theme.colors.error,
     textAlign: "center",
   },
-});
+}));

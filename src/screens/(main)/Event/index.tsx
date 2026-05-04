@@ -1,4 +1,6 @@
-import { ListRenderItemInfo, StyleSheet, View } from "react-native";
+import { ListRenderItemInfo, View } from "react-native";
+
+import { StyleSheet } from "react-native-unistyles";
 
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";

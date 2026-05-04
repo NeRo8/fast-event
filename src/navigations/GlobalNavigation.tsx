@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useUnistyles } from "react-native-unistyles";
 
 import { ChooseOrganizationScreen } from "@screens/(main)/ChooseOrganization";
 import { EventScreen } from "@screens/(main)/Event";
@@ -13,8 +14,6 @@ import {
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
-import { colors } from "@constants/colors";
-
 import { GroupNavigation } from "./GroupNavigation";
 import { useDeviceRegistration } from "./hooks/useDeviceRegistration";
 import { MainNavigation } from "./MainNavigation";
@@ -24,6 +23,7 @@ const GlobalNativeStack = createNativeStackNavigator<GlobalStackParamList>();
 
 export const GlobalNavigation = () => {
   const hasDefaultOrganization = useSelectedOrganizationIdSelector();
+  const { theme } = useUnistyles();
 
   useDeviceRegistration();
   useOrganizationPermissions();
@@ -36,14 +36,14 @@ export const GlobalNavigation = () => {
         headerShown: false,
         headerBackButtonDisplayMode: "minimal",
         headerStyle: {
-          backgroundColor: colors.tint,
+          backgroundColor: theme.colors.tint,
         },
         headerTitleStyle: {
-          color: colors.onTint,
+          color: theme.colors.onTint,
         },
-        headerTintColor: colors.onTint,
+        headerTintColor: theme.colors.onTint,
         contentStyle: {
-          backgroundColor: colors.tertiarySystemBackground,
+          backgroundColor: theme.colors.tertiarySystemBackground,
         },
       }}
     >

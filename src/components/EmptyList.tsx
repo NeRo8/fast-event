@@ -1,8 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface EmptyListProps {
   icon: React.ComponentProps<typeof Ionicons>["name"];
@@ -10,15 +9,19 @@ interface EmptyListProps {
   description: string;
 }
 
-export const EmptyList = ({ icon, title, description }: EmptyListProps) => (
-  <View style={styles.root}>
-    <Ionicons name={icon} size={52} color={colors.tertiaryLabel} />
-    <Text style={styles.title}>{title}</Text>
-    <Text style={styles.description}>{description}</Text>
-  </View>
-);
+export const EmptyList = ({ icon, title, description }: EmptyListProps) => {
+  const { theme } = useUnistyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={styles.root}>
+      <Ionicons name={icon} size={52} color={theme.colors.tertiaryLabel} />
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.description}>{description}</Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create((theme) => ({
   root: {
     flex: 1,
     alignItems: "center",
@@ -30,11 +33,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 17,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
   description: {
     fontSize: 15,
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
     textAlign: "center",
   },
-});
+}));

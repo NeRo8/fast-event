@@ -1,8 +1,8 @@
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+
+import { StyleSheet } from "react-native-unistyles";
 
 import { CallButton } from "@components/buttons/CallButton";
-
-import { colors } from "@constants/colors";
 
 import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
 import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
@@ -32,15 +32,15 @@ export const MemberItem = ({
   </View>
 );
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.cardBackground,
+    backgroundColor: theme.colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 14,
     gap: 12,
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
   },
-});
+}));

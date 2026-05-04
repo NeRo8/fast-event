@@ -1,4 +1,6 @@
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
+
+import { StyleSheet } from "react-native-unistyles";
 
 import {
   ChooseOrganizationForm,
@@ -11,8 +13,6 @@ import {
   useSetRememberOrganizationId,
   useSetSelectedOrganization,
 } from "@store/AppStore";
-
-import { colors } from "@constants/colors";
 
 export const ChooseOrganizationScreen = ({
   navigation,
@@ -38,9 +38,9 @@ export const ChooseOrganizationScreen = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   screen: {
     flex: 1,
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
   },
-});
+}));

@@ -2,11 +2,10 @@ import {
   ActivityIndicator,
   Pressable,
   PressableProps,
-  StyleSheet,
   Text,
 } from "react-native";
 
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface ButtonProps extends PressableProps {
   isPending?: boolean;
@@ -19,6 +18,8 @@ export const Button = ({
   title,
   isPending,
 }: ButtonProps) => {
+  const { theme } = useUnistyles();
+
   return (
     <Pressable
       onPress={onPress}
@@ -30,7 +31,7 @@ export const Button = ({
       ]}
     >
       {isPending ? (
-        <ActivityIndicator color={colors.onTint} />
+        <ActivityIndicator color={theme.colors.onTint} />
       ) : (
         <Text style={[styles.title, disabled && styles.titleDisabled]}>
           {title}
@@ -40,35 +41,35 @@ export const Button = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   button: {
     height: 52,
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
     borderRadius: 12,
     borderCurve: "continuous",
     alignItems: "center",
     justifyContent: "center",
     marginTop: 8,
-    boxShadow: colors.shadowPrimaryButton,
-    shadowColor: colors.shadowPrimaryButton,
+    boxShadow: theme.colors.shadowPrimaryButton,
+    shadowColor: theme.colors.shadowPrimaryButton,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
   },
   buttonDisabled: {
-    backgroundColor: colors.secondarySystemBackground,
-    boxShadow: colors.shadowCard,
-    shadowColor: colors.shadowCard,
+    backgroundColor: theme.colors.secondarySystemBackground,
+    boxShadow: theme.colors.shadowCard,
+    shadowColor: theme.colors.shadowCard,
   },
   buttonPressed: {
     opacity: 0.75,
   },
   title: {
-    color: colors.onTint,
+    color: theme.colors.onTint,
     fontSize: 17,
     fontWeight: "600",
   },
   titleDisabled: {
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
-});
+}));

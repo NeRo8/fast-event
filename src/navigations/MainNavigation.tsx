@@ -1,28 +1,29 @@
 import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { useUnistyles } from "react-native-unistyles";
 
 import { EventsScreen } from "@screens/(main)/Events";
 import { GroupsScreen } from "@screens/(main)/Groups";
 import { MembersScreen } from "@screens/(main)/Members";
 import { ProfileScreen } from "@screens/(main)/Profile";
 
-import { colors } from "@constants/colors";
-
 import { MainTabsParamList } from "./types";
 
 const MainBottomTabNavigator = createBottomTabNavigator<MainTabsParamList>();
 
 export const MainNavigation = () => {
+  const { theme } = useUnistyles();
+
   return (
     <MainBottomTabNavigator.Navigator
       screenOptions={{
         headerStyle: {
-          backgroundColor: colors.tint,
+          backgroundColor: theme.colors.tint,
         },
         headerTitleStyle: {
-          color: colors.onTint,
+          color: theme.colors.onTint,
         },
-        headerTintColor: colors.onTint,
+        headerTintColor: theme.colors.onTint,
       }}
     >
       <MainBottomTabNavigator.Screen

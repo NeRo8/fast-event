@@ -1,8 +1,9 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { GlobalNativeStackNavigationProp } from "@navigations/types";
 
@@ -10,22 +11,22 @@ import { Group } from "@services/api/groups/types";
 
 import { useSetSelectedGroup } from "@store/AppStore";
 
-import { colors } from "@constants/colors";
-
 export const GroupItem = ({ id, name, description }: Group) => {
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Group">>();
   const setSelectedGroup = useSetSelectedGroup();
+  const { theme } = useUnistyles();
 
   const handlePress = () => {
     Haptics.selectionAsync();
     setSelectedGroup(id);
     navigation.navigate("Group");
   };
+
   return (
     <TouchableOpacity onPress={handlePress}>
       <View style={styles.card}>
         <View style={styles.iconWrap}>
-          <Ionicons name="people" size={20} color={colors.tint} />
+          <Ionicons name="people" size={20} color={theme.colors.tint} />
         </View>
         <View style={styles.textBlock}>
           <Text style={styles.name}>{name}</Text>
@@ -40,23 +41,23 @@ export const GroupItem = ({ id, name, description }: Group) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.cardBackground,
+    backgroundColor: theme.colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 14,
     gap: 12,
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
   },
   iconWrap: {
     width: 44,
     height: 44,
     borderRadius: 11,
     borderCurve: "continuous",
-    backgroundColor: "rgba(0, 122, 255, 0.1)",
+    backgroundColor: theme.colors.tintAlpha10,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -67,11 +68,11 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
   },
   description: {
     fontSize: 14,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     lineHeight: 19,
   },
-});
+}));

@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface PickerTriggerProps {
   label: string;
@@ -25,6 +24,8 @@ export const PickerTrigger = ({
   leftIcon = "list-outline",
   rightIcon = "chevron-down",
 }: PickerTriggerProps) => {
+  const { theme } = useUnistyles();
+
   return (
     <View style={styles.fieldGroup}>
       <Text style={styles.fieldLabel}>{label}</Text>
@@ -39,7 +40,11 @@ export const PickerTrigger = ({
         ]}
       >
         {!!leftIcon && (
-          <Ionicons name={leftIcon} size={20} color={colors.tertiaryLabel} />
+          <Ionicons
+            name={leftIcon}
+            size={20}
+            color={theme.colors.tertiaryLabel}
+          />
         )}
         <Text
           style={[styles.triggerText, !value && styles.triggerPlaceholder]}
@@ -47,31 +52,35 @@ export const PickerTrigger = ({
         >
           {disabled ? placeholder : (value ?? placeholder)}
         </Text>
-        <Ionicons name={rightIcon} size={20} color={colors.tertiaryLabel} />
+        <Ionicons
+          name={rightIcon}
+          size={20}
+          color={theme.colors.tertiaryLabel}
+        />
       </Pressable>
       {!!error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   fieldGroup: {
     gap: 6,
   },
   fieldLabel: {
     fontSize: 13,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
   },
   triggerRow: {
     borderWidth: 1,
-    borderColor: colors.separator,
+    borderColor: theme.colors.separator,
     flexDirection: "row",
     alignItems: "center",
     minHeight: 52,
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
     borderRadius: 12,
     borderCurve: "continuous",
     paddingHorizontal: 14,
@@ -86,14 +95,14 @@ const styles = StyleSheet.create({
   triggerText: {
     flex: 1,
     fontSize: 16,
-    color: colors.label,
+    color: theme.colors.label,
   },
   triggerPlaceholder: {
-    color: colors.placeholderText,
+    color: theme.colors.placeholderText,
   },
   errorText: {
     fontSize: 14,
-    color: colors.error,
+    color: theme.colors.error,
     textAlign: "center",
   },
-});
+}));

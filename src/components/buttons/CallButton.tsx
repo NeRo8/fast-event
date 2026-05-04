@@ -1,15 +1,16 @@
-import { Linking, Pressable, StyleSheet } from "react-native";
+import { Linking, Pressable } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface CallButtonProps {
   phoneNumber: string;
 }
 
 export const CallButton = ({ phoneNumber }: CallButtonProps) => {
+  const { theme } = useUnistyles();
+
   const handlePress = async () => {
     try {
       await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -29,22 +30,22 @@ export const CallButton = ({ phoneNumber }: CallButtonProps) => {
       accessibilityRole="button"
       accessibilityLabel={`Call ${phoneNumber}`}
     >
-      <Ionicons name="call" size={16} color={colors.onTint} />
+      <Ionicons name="call" size={16} color={theme.colors.onTint} />
     </Pressable>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   callButton: {
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: colors.callButton,
+    backgroundColor: theme.colors.callButton,
     alignItems: "center",
     justifyContent: "center",
     flexShrink: 0,
-    boxShadow: colors.callButton,
-    shadowColor: colors.callButton,
+    boxShadow: theme.colors.callButton,
+    shadowColor: theme.colors.callButton,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
@@ -52,4 +53,4 @@ const styles = StyleSheet.create({
   callButtonPressed: {
     opacity: 0.7,
   },
-});
+}));

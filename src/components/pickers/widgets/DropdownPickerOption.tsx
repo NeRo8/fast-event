@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, Text } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface DropdownPickerOptionProps {
   label: string;
@@ -15,6 +14,8 @@ export const DropdownPickerOption = ({
   isSelected,
   onPress,
 }: DropdownPickerOptionProps) => {
+  const { theme } = useUnistyles();
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -32,12 +33,14 @@ export const DropdownPickerOption = ({
       >
         {label}
       </Text>
-      {isSelected && <Ionicons name="checkmark" size={22} color={colors.tint} />}
+      {isSelected && (
+        <Ionicons name="checkmark" size={22} color={theme.colors.tint} />
+      )}
     </Pressable>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   optionRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -48,18 +51,18 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   optionRowPressed: {
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
   },
   optionRowSelected: {
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
   },
   optionLabel: {
     flex: 1,
     fontSize: 16,
     fontWeight: "500",
-    color: colors.label,
+    color: theme.colors.label,
   },
   optionLabelSelected: {
-    color: colors.label,
+    color: theme.colors.label,
   },
-});
+}));

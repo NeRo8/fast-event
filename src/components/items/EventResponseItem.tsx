@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+import { StyleSheet } from "react-native-unistyles";
 
 import type { EventResponseItem as EventResponseItemType } from "@services/api/events/types";
 
-import { colors } from "@constants/colors";
 import { RESPONSE_OPTIONS } from "@constants/events";
 
 type getUserInitialsParams = {
@@ -28,6 +28,7 @@ export const EventResponseItem = ({
   user,
 }: EventResponseItemType) => {
   const cfg = RESPONSE_OPTIONS.find((o) => o.value === response)!;
+
   return (
     <View style={styles.responseRow}>
       <View style={styles.avatar}>
@@ -56,11 +57,11 @@ export const EventResponseItem = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   sectionTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
     paddingHorizontal: 2,
@@ -70,20 +71,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
     padding: 14,
     gap: 12,
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
   },
   avatar: {
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarText: {
     fontSize: 15,
     fontWeight: "600",
-    color: colors.onTint,
+    color: theme.colors.onTint,
   },
   responseInfo: {
     flex: 1,
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
   responseName: {
     fontSize: 15,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
   },
   responseStatusRow: {
     flexDirection: "row",
@@ -103,4 +104,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontWeight: "500",
   },
-});
+}));

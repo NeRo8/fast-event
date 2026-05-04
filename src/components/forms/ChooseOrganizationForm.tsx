@@ -4,7 +4,6 @@ import {
   FlatList,
   ListRenderItemInfo,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
@@ -14,6 +13,7 @@ import { Checkbox } from "expo-checkbox";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm, useWatch } from "react-hook-form";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
@@ -21,8 +21,6 @@ import { OrganizationItem } from "@components/items/OrganizationItem";
 
 import { useOrganizations } from "@services/api/organizations/queries";
 import { Organization } from "@services/api/organizations/types";
-
-import { colors } from "@constants/colors";
 
 interface ChooseOrganizationFormProps {
   onSuccess: (data: ChooseOrganizationFormValues) => void;
@@ -34,6 +32,7 @@ export const ChooseOrganizationForm = ({
   onSuccess,
 }: ChooseOrganizationFormProps) => {
   const insets = useSafeAreaInsets();
+  const { theme } = useUnistyles();
 
   const {
     control,
@@ -78,6 +77,7 @@ export const ChooseOrganizationForm = ({
       />
     );
   };
+
   return (
     <>
       <FlatList
@@ -101,7 +101,7 @@ export const ChooseOrganizationForm = ({
                 <Checkbox
                   value={value}
                   onValueChange={onChange}
-                  color={value ? colors.tint : undefined}
+                  color={value ? theme.colors.tint : undefined}
                 />
                 <Text style={styles.rememberLabel}>
                   Remember and skip this step next time
@@ -146,10 +146,10 @@ const schema: yup.ObjectSchema<ChooseOrganizationFormValues> = yup
 
 const resolver = yupResolver(schema);
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   list: {
     flex: 1,
-    backgroundColor: colors.tertiarySystemBackground,
+    backgroundColor: theme.colors.tertiarySystemBackground,
   },
   listContent: {
     flexGrow: 1,
@@ -160,8 +160,8 @@ const styles = StyleSheet.create({
     padding: 16,
     gap: 12,
     borderTopWidth: 0.5,
-    borderTopColor: colors.separator,
-    backgroundColor: colors.systemBackground,
+    borderTopColor: theme.colors.separator,
+    backgroundColor: theme.colors.systemBackground,
   },
   rememberRow: {
     flexDirection: "row",
@@ -170,31 +170,7 @@ const styles = StyleSheet.create({
   },
   rememberLabel: {
     fontSize: 15,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     flex: 1,
   },
-  continueButton: {
-    height: 52,
-    backgroundColor: colors.tint,
-    borderRadius: 14,
-    borderCurve: "continuous",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 8,
-  },
-  continueButtonDisabled: {
-    backgroundColor: colors.tertiarySystemFill,
-  },
-  continueButtonPressed: {
-    opacity: 0.75,
-  },
-  continueText: {
-    fontSize: 17,
-    fontWeight: "600",
-    color: colors.onTint,
-  },
-  continueTextDisabled: {
-    color: colors.tertiaryLabel,
-  },
-});
+}));

@@ -33,6 +33,7 @@ module.exports = defineConfig([
               group: "internal",
               position: "before",
             },
+            { pattern: "@themes/**", group: "internal", position: "before" },
             { pattern: "@services/**", group: "internal", position: "after" },
             { pattern: "@store/**", group: "internal", position: "after" },
             { pattern: "@utils/**", group: "internal", position: "after" },

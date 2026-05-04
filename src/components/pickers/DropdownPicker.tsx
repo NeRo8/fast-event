@@ -5,18 +5,16 @@ import {
   Modal,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
 
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet } from "react-native-unistyles";
 
 import { PickerTrigger } from "@components/fields/PickerTrigger";
 import { DropdownPickerOption } from "@components/pickers/widgets/DropdownPickerOption";
-
-import { colors } from "@constants/colors";
 
 export type DropdownOption<T extends string | number> = {
   label: string;
@@ -93,9 +91,7 @@ export function DropdownPicker<T extends string | number>({
           <View
             style={[
               styles.sheet,
-              {
-                paddingBottom: Math.max(insets.bottom, 16),
-              },
+              { paddingBottom: Math.max(insets.bottom, 16) },
             ]}
           >
             <View style={styles.sheetHandle} />
@@ -125,39 +121,39 @@ export function DropdownPicker<T extends string | number>({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   modalRoot: {
     flex: 1,
     justifyContent: "flex-end",
   },
   backdrop: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(17, 24, 39, 0.45)",
+    backgroundColor: theme.colors.backdropOverlay,
   },
   sheet: {
     maxHeight: MAX_SHEET_HEIGHT,
     minHeight: MIN_SHEET_HEIGHT,
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     borderCurve: "continuous",
     paddingHorizontal: 8,
     paddingTop: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.separator,
+    borderColor: theme.colors.separator,
   },
   sheetHandle: {
     alignSelf: "center",
     width: 36,
     height: 4,
     borderRadius: 2,
-    backgroundColor: colors.tertiarySystemFill,
+    backgroundColor: theme.colors.tertiarySystemFill,
     marginBottom: 12,
   },
   sheetTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
     paddingHorizontal: 8,
@@ -166,4 +162,4 @@ const styles = StyleSheet.create({
   sheetList: {
     flexGrow: 0,
   },
-});
+}));

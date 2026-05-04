@@ -1,4 +1,6 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+
+import { StyleSheet } from "react-native-unistyles";
 
 import { ROLE_CONFIG } from "@constants/role";
 
@@ -32,7 +34,7 @@ export const MemberAvatarCol = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   avatarCol: {
     alignItems: "center",
     gap: 6,
@@ -42,14 +44,14 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 23,
-    backgroundColor: "rgba(0, 122, 255, 0.12)",
+    backgroundColor: theme.colors.tintAlpha12,
     alignItems: "center",
     justifyContent: "center",
   },
   avatarText: {
     fontSize: 17,
     fontWeight: "700",
-    color: "rgba(0, 122, 255, 1)",
+    color: theme.colors.tint,
   },
   roleBadge: {
     paddingHorizontal: 6,
@@ -61,4 +63,4 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: "600",
   },
-});
+}));

@@ -1,18 +1,17 @@
 import {
   ActivityIndicator,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { StyleSheet } from "react-native-unistyles";
 
 import { useRespondToEvent } from "@services/api/events/mutations";
 import type { components } from "@services/api/schema.d";
 
-import { colors } from "@constants/colors";
 import { RESPONSE_OPTIONS } from "@constants/events";
 
 type ResponseEnum = components["schemas"]["ResponseEnum"];
@@ -64,7 +63,7 @@ export const ResponsePicker = ({
                 <Ionicons
                   name={option.icon}
                   size={22}
-                  color={isSelected ? option.color : colors.secondaryLabel}
+                  color={isSelected ? option.color : undefined}
                 />
               )}
               <Text
@@ -83,14 +82,14 @@ export const ResponsePicker = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   section: {
     gap: 10,
   },
   sectionTitle: {
     fontSize: 13,
     fontWeight: "600",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.6,
     paddingHorizontal: 2,
@@ -109,15 +108,15 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderCurve: "continuous",
     borderWidth: 1.5,
-    borderColor: colors.separator,
-    backgroundColor: colors.secondarySystemBackground,
-    boxShadow: colors.shadowCard,
+    borderColor: theme.colors.separator,
+    backgroundColor: theme.colors.secondarySystemBackground,
+    boxShadow: theme.colors.shadowCard,
   },
   responseOptionPressed: {
     opacity: 0.7,
   },
   responseOptionLabel: {
     fontSize: 14,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
-});
+}));

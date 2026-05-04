@@ -1,8 +1,7 @@
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { MemberUser, getMemberDisplayData } from "./memberTypes";
 
@@ -17,6 +16,7 @@ export const MemberInfoBlock = ({
   joined_at,
   phoneNumber,
 }: MemberInfoBlockProps) => {
+  const { theme } = useUnistyles();
   const { fullName, joinedDate } = getMemberDisplayData(user, joined_at);
 
   return (
@@ -30,7 +30,7 @@ export const MemberInfoBlock = ({
           <Ionicons
             name="call-outline"
             size={12}
-            color={colors.tertiaryLabel}
+            color={theme.colors.tertiaryLabel}
           />
           <Text style={styles.phoneNumber}>{phoneNumber}</Text>
         </View>
@@ -40,7 +40,7 @@ export const MemberInfoBlock = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   info: {
     flex: 1,
     gap: 3,
@@ -48,11 +48,11 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 15,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
   },
   username: {
     fontSize: 13,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
   phoneRow: {
     flexDirection: "row",
@@ -61,10 +61,10 @@ const styles = StyleSheet.create({
   },
   phoneNumber: {
     fontSize: 13,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
   joined: {
     fontSize: 13,
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
   },
-});
+}));

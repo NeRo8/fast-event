@@ -1,36 +1,24 @@
-import { useMemo } from "react";
-
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { SignInForm } from "@components/forms/SignInForm";
 
 import { SignInScreenProps } from "@navigations/types";
 
-import { colors } from "@constants/colors";
-
 export const SignInScreen = (_: SignInScreenProps) => {
-  const insets = useSafeAreaInsets();
-
-  const scrollContentStyle = useMemo(
-    () => ({
-      paddingTop: insets.top + 48,
-      paddingBottom: insets.bottom + 24,
-    }),
-    [insets.top, insets.bottom],
-  );
+  const { theme } = useUnistyles();
 
   return (
     <ScrollView
       style={styles.scroll}
-      contentContainerStyle={[styles.scrollContent, scrollContentStyle]}
+      contentContainerStyle={styles.scrollContent}
       keyboardShouldPersistTaps="handled"
     >
       <View style={styles.hero}>
         <View style={styles.logo}>
-          <Ionicons name="flash" size={32} color={colors.onTint} />
+          <Ionicons name="flash" size={32} color={theme.colors.onTint} />
         </View>
         <Text style={styles.appTitle}>FastEvent</Text>
         <Text style={styles.appSubtitle}>Sign in to continue</Text>
@@ -41,14 +29,16 @@ export const SignInScreen = (_: SignInScreenProps) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme, rt) => ({
   scroll: {
     flex: 1,
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
   },
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 24,
+    paddingTop: rt.insets.top + 48,
+    paddingBottom: rt.insets.bottom + 24,
   },
   hero: {
     marginBottom: 48,
@@ -58,20 +48,20 @@ const styles = StyleSheet.create({
     height: 64,
     borderRadius: 16,
     borderCurve: "continuous",
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 20,
-    boxShadow: colors.shadowLogo,
+    boxShadow: theme.colors.shadowLogo,
   },
   appTitle: {
     fontSize: 34,
     fontWeight: "700",
-    color: colors.label,
+    color: theme.colors.label,
     marginBottom: 6,
   },
   appSubtitle: {
     fontSize: 17,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
-});
+}));

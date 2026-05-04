@@ -1,8 +1,7 @@
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
 import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
@@ -20,31 +19,35 @@ export const SelectableMemberItem = ({
   joined_at,
   role,
   isSelected,
-}: SelectableMemberItemProps) => (
-  <View style={[styles.card, isSelected && styles.cardSelected]}>
-    <MemberAvatarCol user={user} joined_at={joined_at} role={role} />
-    <MemberInfoBlock user={user} joined_at={joined_at} />
-    {isSelected && (
-      <Ionicons name="checkmark-circle" size={22} color={colors.tint} />
-    )}
-  </View>
-);
+}: SelectableMemberItemProps) => {
+  const { theme } = useUnistyles();
 
-const styles = StyleSheet.create({
+  return (
+    <View style={[styles.card, isSelected && styles.cardSelected]}>
+      <MemberAvatarCol user={user} joined_at={joined_at} role={role} />
+      <MemberInfoBlock user={user} joined_at={joined_at} />
+      {isSelected && (
+        <Ionicons name="checkmark-circle" size={22} color={theme.colors.tint} />
+      )}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create((theme) => ({
   card: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.cardBackground,
+    backgroundColor: theme.colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 14,
     gap: 12,
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
     borderWidth: 1.5,
     borderColor: "transparent",
   },
   cardSelected: {
-    borderColor: colors.tint,
-    backgroundColor: "rgba(0, 122, 255, 0.04)",
+    borderColor: theme.colors.tint,
+    backgroundColor: theme.colors.tintAlpha04,
   },
-});
+}));

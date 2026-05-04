@@ -1,11 +1,10 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Organization } from "@services/api/organizations/types";
-
-import { colors } from "@constants/colors";
 
 type OrganizationItemProps = Organization & {
   onPress: () => void;
@@ -18,6 +17,8 @@ export const OrganizationItem = ({
   onPress,
   isSelected,
 }: OrganizationItemProps) => {
+  const { theme } = useUnistyles();
+
   const handlePress = () => {
     Haptics.selectionAsync();
     onPress();
@@ -42,7 +43,9 @@ export const OrganizationItem = ({
             <Ionicons
               name="business-outline"
               size={22}
-              color={isSelected ? colors.onTint : colors.secondaryLabel}
+              color={
+                isSelected ? theme.colors.onTint : theme.colors.secondaryLabel
+              }
             />
           </View>
 
@@ -56,7 +59,11 @@ export const OrganizationItem = ({
           </View>
 
           {isSelected && (
-            <Ionicons name="checkmark-circle" size={24} color={colors.tint} />
+            <Ionicons
+              name="checkmark-circle"
+              size={24}
+              color={theme.colors.tint}
+            />
           )}
         </View>
       )}
@@ -64,24 +71,24 @@ export const OrganizationItem = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   row: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.cardBackground,
+    backgroundColor: theme.colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 16,
     gap: 12,
     borderWidth: 2,
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
   },
   rowUnselected: {
-    borderColor: colors.transparent,
+    borderColor: theme.colors.transparent,
   },
   rowSelected: {
-    borderColor: colors.tint,
-    boxShadow: colors.shadowOrgSelected,
+    borderColor: theme.colors.tint,
+    boxShadow: theme.colors.shadowOrgSelected,
   },
   rowPressed: {
     opacity: 0.75,
@@ -95,10 +102,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   iconWrapDefault: {
-    backgroundColor: colors.tertiarySystemBackground,
+    backgroundColor: theme.colors.tertiarySystemBackground,
   },
   iconWrapSelected: {
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
   },
   textBlock: {
     flex: 1,
@@ -107,10 +114,10 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 16,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
   },
   description: {
     fontSize: 14,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
-});
+}));

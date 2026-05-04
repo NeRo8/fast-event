@@ -1,9 +1,7 @@
-import { Pressable, StyleSheet } from "react-native";
+import { Pressable } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-import { colors } from "@constants/colors";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface FloatActionButtonProps {
   onPress: () => void;
@@ -14,7 +12,7 @@ export const FloatActionButton = ({
   onPress,
   icon = "add-outline",
 }: FloatActionButtonProps) => {
-  const insets = useSafeAreaInsets();
+  const { theme } = useUnistyles();
 
   return (
     <Pressable
@@ -22,32 +20,28 @@ export const FloatActionButton = ({
       accessibilityRole="button"
       accessibilityLabel="Add Member"
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.button,
-        { bottom: insets.bottom, right: 10 },
-        pressed && styles.buttonPressed,
-      ]}
+      style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
     >
-      <Ionicons name={icon} size={32} color={colors.onTint} />
+      <Ionicons name={icon} size={32} color={theme.colors.onTint} />
     </Pressable>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme, rt) => ({
   button: {
     height: 60,
     width: 60,
     borderRadius: 30,
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
     alignItems: "center",
     justifyContent: "center",
     position: "absolute",
-    bottom: 10,
+    bottom: Math.max(rt.insets.bottom, 10),
     right: 10,
-    boxShadow: colors.shadowPrimaryButton,
+    boxShadow: theme.colors.shadowPrimaryButton,
     zIndex: 100,
     elevation: 100,
-    shadowColor: colors.shadowPrimaryButton,
+    shadowColor: theme.colors.shadowPrimaryButton,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
@@ -55,4 +49,4 @@ const styles = StyleSheet.create({
   buttonPressed: {
     opacity: 0.75,
   },
-});
+}));

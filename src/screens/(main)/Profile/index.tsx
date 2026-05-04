@@ -1,7 +1,8 @@
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { ProfileCompositeScreenProps } from "@navigations/types";
 
@@ -11,8 +12,6 @@ import { useProfile } from "@services/api/profile/queries";
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
 import { logout } from "@utils/logout";
-
-import { colors } from "@constants/colors";
 
 const InfoRow = ({
   icon,
@@ -25,11 +24,12 @@ const InfoRow = ({
   value: string | undefined | null;
   isLast?: boolean;
 }) => {
+  const { theme } = useUnistyles();
   if (!value) return null;
   return (
     <View style={[styles.infoRow, isLast && styles.infoRowLast]}>
       <View style={styles.infoIconWrap}>
-        <Ionicons name={icon} size={16} color={colors.tint} />
+        <Ionicons name={icon} size={16} color={theme.colors.tint} />
       </View>
       <View style={styles.infoText}>
         <Text style={styles.infoLabel}>{label}</Text>
@@ -47,6 +47,7 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
   const selectedOrganizationId = useSelectedOrganizationIdSelector();
   const { data: profile } = useProfile();
   const { data: organization } = useOrganization(selectedOrganizationId);
+  const { theme } = useUnistyles();
 
   const fullName =
     profile?.first_name && profile?.last_name
@@ -71,7 +72,6 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
 
   return (
     <ScrollView style={styles.scroll}>
-      {/* Hero */}
       <View style={styles.hero}>
         <View style={styles.avatarCircle}>
           <Text style={styles.avatarText}>{initials}</Text>
@@ -81,7 +81,6 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
       </View>
 
       <View style={styles.body}>
-        {/* Contact */}
         {hasContactInfo && (
           <>
             <SectionHeader title="Contact" />
@@ -101,12 +100,15 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
           </>
         )}
 
-        {/* Organization */}
         <SectionHeader title="Organization" />
         <View style={styles.card}>
           <View style={styles.orgRow}>
             <View style={styles.orgIconWrap}>
-              <Ionicons name="business-outline" size={18} color={colors.tint} />
+              <Ionicons
+                name="business-outline"
+                size={18}
+                color={theme.colors.tint}
+              />
             </View>
             <View style={styles.orgText}>
               <Text style={styles.orgName}>{organization?.name ?? "—"}</Text>
@@ -126,11 +128,14 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
             ]}
           >
             <Text style={styles.changeOrgText}>Switch organization</Text>
-            <Ionicons name="chevron-forward" size={16} color={colors.tint} />
+            <Ionicons
+              name="chevron-forward"
+              size={16}
+              color={theme.colors.tint}
+            />
           </Pressable>
         </View>
 
-        {/* Sign out */}
         <SectionHeader title="Account" />
         <Pressable
           onPress={handleSignOut}
@@ -139,7 +144,11 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
             pressed && styles.pressed,
           ]}
         >
-          <Ionicons name="log-out-outline" size={18} color="#FF3B30" />
+          <Ionicons
+            name="log-out-outline"
+            size={18}
+            color={theme.colors.error}
+          />
           <Text style={styles.signOutText}>Sign Out</Text>
         </Pressable>
       </View>
@@ -147,15 +156,14 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   scroll: {
     flex: 1,
-    backgroundColor: colors.tertiarySystemBackground,
+    backgroundColor: theme.colors.tertiarySystemBackground,
   },
 
-  /* ── Hero ── */
   hero: {
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
     alignItems: "center",
     paddingTop: 36,
     paddingBottom: 40,
@@ -165,9 +173,9 @@ const styles = StyleSheet.create({
     width: 88,
     height: 88,
     borderRadius: 44,
-    backgroundColor: "rgba(255,255,255,0.25)",
+    backgroundColor: theme.colors.onTintAlpha25,
     borderWidth: 3,
-    borderColor: "rgba(255,255,255,0.6)",
+    borderColor: theme.colors.onTintAlpha60,
     alignItems: "center",
     justifyContent: "center",
     marginBottom: 10,
@@ -175,32 +183,31 @@ const styles = StyleSheet.create({
   avatarText: {
     fontSize: 34,
     fontWeight: "700",
-    color: "#FFFFFF",
+    color: theme.colors.onTint,
   },
   fullName: {
     fontSize: 22,
     fontWeight: "700",
-    color: "#FFFFFF",
+    color: theme.colors.onTint,
   },
   username: {
     fontSize: 14,
-    color: "rgba(255,255,255,0.75)",
+    color: theme.colors.onTintAlpha75,
   },
 
-  /* ── Body ── */
   body: {
     padding: 16,
     gap: 6,
     marginTop: -16,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    backgroundColor: colors.tertiarySystemBackground,
+    backgroundColor: theme.colors.tertiarySystemBackground,
   },
 
   sectionHeader: {
     fontSize: 12,
     fontWeight: "600",
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.5,
     marginTop: 12,
@@ -208,21 +215,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
 
-  /* ── Card ── */
   card: {
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     overflow: "hidden",
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
   },
   cardDivider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: colors.separator,
+    backgroundColor: theme.colors.separator,
     marginLeft: 16,
   },
 
-  /* ── Info rows ── */
   infoRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -230,7 +235,7 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     gap: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.separator,
+    borderBottomColor: theme.colors.separator,
   },
   infoRowLast: {
     borderBottomWidth: 0,
@@ -240,7 +245,7 @@ const styles = StyleSheet.create({
     height: 32,
     borderRadius: 8,
     borderCurve: "continuous",
-    backgroundColor: "rgba(0, 122, 255, 0.08)",
+    backgroundColor: theme.colors.tintAlpha08,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -251,16 +256,15 @@ const styles = StyleSheet.create({
   infoLabel: {
     fontSize: 11,
     fontWeight: "600",
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
     textTransform: "uppercase",
     letterSpacing: 0.3,
   },
   infoValue: {
     fontSize: 15,
-    color: colors.label,
+    color: theme.colors.label,
   },
 
-  /* ── Organization ── */
   orgRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -273,7 +277,7 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: 10,
     borderCurve: "continuous",
-    backgroundColor: "rgba(0, 122, 255, 0.08)",
+    backgroundColor: theme.colors.tintAlpha08,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -284,11 +288,11 @@ const styles = StyleSheet.create({
   orgName: {
     fontSize: 15,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
   },
   orgDescription: {
     fontSize: 13,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     lineHeight: 18,
   },
   changeOrgRow: {
@@ -300,29 +304,28 @@ const styles = StyleSheet.create({
   },
   changeOrgText: {
     fontSize: 15,
-    color: colors.tint,
+    color: theme.colors.tint,
   },
 
-  /* ── Sign out ── */
   signOutButton: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
     height: 50,
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
     borderRadius: 14,
     borderCurve: "continuous",
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
     marginTop: 4,
   },
   signOutText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#FF3B30",
+    color: theme.colors.error,
   },
 
   pressed: {
     opacity: 0.6,
   },
-});
+}));

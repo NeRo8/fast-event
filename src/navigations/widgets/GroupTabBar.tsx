@@ -1,12 +1,11 @@
 import { useState } from "react";
 
-import { Animated, Pressable, StyleSheet, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 
 import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { useGroup } from "@services/api/groups/queries";
-
-import { colors } from "@constants/colors";
 
 export const GroupTabBar = ({
   state,
@@ -15,6 +14,7 @@ export const GroupTabBar = ({
   position,
 }: MaterialTopTabBarProps) => {
   const [containerWidth, setContainerWidth] = useState(0);
+  const { theme } = useUnistyles();
 
   const { data: group } = useGroup();
 
@@ -29,7 +29,6 @@ export const GroupTabBar = ({
 
   return (
     <View style={styles.container}>
-      {/* Group header */}
       <View style={styles.header}>
         <View style={styles.headerContent}>
           <View style={styles.iconCircle}>
@@ -50,7 +49,6 @@ export const GroupTabBar = ({
         </View>
       </View>
 
-      {/* Tab bar */}
       <View style={styles.tabBarWrapper}>
         <View
           style={styles.tabBar}
@@ -65,7 +63,9 @@ export const GroupTabBar = ({
               typeof tabBarLabel === "function"
                 ? tabBarLabel({
                     focused: isFocused,
-                    color: isFocused ? colors.tint : colors.tertiaryLabel,
+                    color: isFocused
+                      ? theme.colors.tint
+                      : theme.colors.tertiaryLabel,
                     children: route.name,
                   })
                 : (tabBarLabel ?? options.title ?? route.name);
@@ -134,12 +134,11 @@ export const GroupTabBar = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   container: {
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
   },
 
-  /* ── Header ── */
   header: {
     paddingHorizontal: 16,
     paddingTop: 12,
@@ -154,16 +153,16 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: "rgba(255,255,255,0.2)",
+    backgroundColor: theme.colors.onTintAlpha20,
     borderWidth: 2,
-    borderColor: "rgba(255,255,255,0.4)",
+    borderColor: theme.colors.onTintAlpha40,
     alignItems: "center",
     justifyContent: "center",
   },
   iconText: {
     fontSize: 18,
     fontWeight: "700",
-    color: "#FFFFFF",
+    color: theme.colors.onTint,
   },
   headerText: {
     flex: 1,
@@ -172,16 +171,15 @@ const styles = StyleSheet.create({
   groupName: {
     fontSize: 17,
     fontWeight: "700",
-    color: "#FFFFFF",
+    color: theme.colors.onTint,
   },
   groupDescription: {
     fontSize: 13,
-    color: "rgba(255,255,255,0.7)",
+    color: theme.colors.onTintAlpha70,
   },
 
-  /* ── Tab bar ── */
   tabBarWrapper: {
-    backgroundColor: colors.systemBackground,
+    backgroundColor: theme.colors.systemBackground,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     overflow: "hidden",
@@ -198,10 +196,10 @@ const styles = StyleSheet.create({
   tabLabel: {
     fontSize: 14,
     fontWeight: "600",
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
   },
   tabLabelFocused: {
-    color: colors.tint,
+    color: theme.colors.tint,
   },
   indicator: {
     position: "absolute",
@@ -209,6 +207,6 @@ const styles = StyleSheet.create({
     left: 0,
     height: 2,
     borderRadius: 2,
-    backgroundColor: colors.tint,
+    backgroundColor: theme.colors.tint,
   },
-});
+}));

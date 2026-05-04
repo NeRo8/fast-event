@@ -1,8 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import * as Haptics from "expo-haptics";
-
-import { colors } from "@constants/colors";
+import { StyleSheet } from "react-native-unistyles";
 
 type PickerData = {
   label: string;
@@ -56,22 +55,22 @@ export const Picker = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   wrapper: {
     gap: 6,
   },
   label: {
     fontSize: 14,
     fontWeight: "500",
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
   container: {
     flexDirection: "row",
     borderWidth: 1,
-    borderColor: colors.separator,
+    borderColor: theme.colors.separator,
     borderRadius: 20,
     height: 40,
-    backgroundColor: colors.secondarySystemBackground,
+    backgroundColor: theme.colors.secondarySystemBackground,
   },
   optionWrapper: {
     flex: 1,
@@ -80,15 +79,15 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   optionWrapperSelected: {
-    borderColor: colors.tint,
-    backgroundColor: colors.tint,
+    borderColor: theme.colors.tint,
+    backgroundColor: theme.colors.tint,
   },
   option: {
     fontSize: 14,
     fontWeight: "500",
-    color: colors.label,
+    color: theme.colors.label,
   },
   optionSelected: {
-    color: colors.onTint,
+    color: theme.colors.onTint,
   },
-});
+}));

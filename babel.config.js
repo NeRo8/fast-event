@@ -14,9 +14,16 @@ module.exports = function (api) {
             "@screens": "./src/screens",
             "@constants": "./src/constants",
             "@services": "./src/services",
+            "@themes": "./src/themes",
             "@store": "./src/store",
             "@utils": "./src/utils",
           },
+        },
+      ],
+      [
+        "react-native-unistyles/plugin",
+        {
+          root: "./src",
         },
       ],
       ["react-native-worklets/plugin"],

@@ -1,15 +1,14 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
+import { StyleSheet } from "react-native-unistyles";
 
 import { GlobalNativeStackNavigationProp } from "@navigations/types";
 
 import { Event } from "@services/api/events/types";
 
 import { formatDate } from "@utils/format";
-
-import { colors } from "@constants/colors";
 
 const STATUS_CONFIG = {
   active: { label: "Active" },
@@ -58,9 +57,7 @@ export const EventItem = ({
           )}
 
           <View style={styles.metaRow}>
-            <Text style={styles.metaText}>
-              Created {formatDate(created_at)}
-            </Text>
+            <Text style={styles.metaText}>Created {formatDate(created_at)}</Text>
           </View>
         </View>
       )}
@@ -68,14 +65,14 @@ export const EventItem = ({
   );
 };
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create((theme) => ({
   card: {
-    backgroundColor: colors.cardBackground,
+    backgroundColor: theme.colors.cardBackground,
     borderRadius: 14,
     borderCurve: "continuous",
     padding: 16,
     gap: 8,
-    boxShadow: colors.shadowCard,
+    boxShadow: theme.colors.shadowCard,
   },
   cardPressed: {
     opacity: 0.75,
@@ -89,7 +86,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: "600",
-    color: colors.label,
+    color: theme.colors.label,
     flex: 1,
   },
   badge: {
@@ -98,24 +95,24 @@ const styles = StyleSheet.create({
     borderRadius: 20,
   },
   badgeActive: {
-    backgroundColor: colors.successMutedBg,
+    backgroundColor: theme.colors.successMutedBg,
   },
   badgeClosed: {
-    backgroundColor: colors.tertiarySystemFill,
+    backgroundColor: theme.colors.tertiarySystemFill,
   },
   badgeText: {
     fontSize: 12,
     fontWeight: "600",
   },
   badgeTextActive: {
-    color: colors.success,
+    color: theme.colors.success,
   },
   badgeTextClosed: {
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
   },
   description: {
     fontSize: 14,
-    color: colors.secondaryLabel,
+    color: theme.colors.secondaryLabel,
     lineHeight: 20,
   },
   metaRow: {
@@ -126,6 +123,6 @@ const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: 13,
-    color: colors.tertiaryLabel,
+    color: theme.colors.tertiaryLabel,
   },
-});
+}));

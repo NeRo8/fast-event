@@ -1,8 +1,9 @@
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
+import { StyleSheet } from "react-native-unistyles";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
