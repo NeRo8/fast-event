@@ -1,6 +1,7 @@
 import { Pressable } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
+import * as Haptics from "expo-haptics";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 interface FloatActionButtonProps {
@@ -14,12 +15,17 @@ export const FloatActionButton = ({
 }: FloatActionButtonProps) => {
   const { theme } = useUnistyles();
 
+  const handlePress = () => {
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    onPress();
+  };
+
   return (
     <Pressable
       key="add-member-button"
       accessibilityRole="button"
       accessibilityLabel="Add Member"
-      onPress={onPress}
+      onPress={handlePress}
       style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
     >
       <Ionicons name={icon} size={32} color={theme.colors.onTint} />

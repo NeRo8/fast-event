@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ActivityIndicator, Animated, Pressable, View } from "react-native";
 
 import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
+import * as Haptics from "expo-haptics";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
@@ -99,6 +100,7 @@ export const GroupTabBar = ({
                 canPreventDefault: true,
               });
               if (!isFocused && !event.defaultPrevented) {
+                Haptics.selectionAsync();
                 navigation.navigate(route.name, route.params);
               }
             };
