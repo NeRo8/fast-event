@@ -1,6 +1,6 @@
 {
   "name": "fastevent",
-  "main": "src/index.tsx",
+  "main": "index.ts",
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",

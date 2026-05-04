@@ -28,13 +28,18 @@ export const useCreateGroup = () => {
       }
       return createGroup(organizationId, body);
     },
-    onSettled: () => {
+    onSettled: async () => {
       if (!organizationId) return;
-      void queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: ["groups", organizationId],
       });
     },
   });
+};
+
+type CreateEventVariables = {
+  body: CreateEventBody;
+  groupId?: number;
 };
 
 export const useCreateEvent = () => {
@@ -43,23 +48,28 @@ export const useCreateEvent = () => {
   const groupId = useSelectedGroupIdSelector();
 
   return useMutation({
-    mutationFn: (body: CreateEventBody) => {
+    mutationFn: ({ body, groupId: overrideGroupId }: CreateEventVariables) => {
       if (!organizationId) {
         throw new Error("Organization ID is required");
       }
-      if (!groupId) {
+      const resolvedGroupId = overrideGroupId ?? groupId;
+
+      if (!resolvedGroupId) {
         throw new Error("Group ID is required");
       }
 
-      return createEvent(organizationId, groupId, body);
+      return createEvent(organizationId, resolvedGroupId, body);
     },
-    onSettled: () => {
-      if (!organizationId || !groupId) return;
-      void queryClient.invalidateQueries({
-        queryKey: ["groupEvents", organizationId, groupId],
-      });
+    onSettled: async (_data, _error, variables) => {
+      if (!organizationId) return;
+      const resolvedGroupId = variables?.groupId ?? groupId;
+      if (resolvedGroupId) {
+        await queryClient.invalidateQueries({
+          queryKey: ["groupEvents", organizationId, resolvedGroupId],
+        });
+      }
 
-      void queryClient.invalidateQueries({
+      await queryClient.invalidateQueries({
         queryKey: ["events", organizationId],
       });
     },
@@ -82,14 +92,16 @@ export const useInviteGroupMember = () => {
 
       return inviteGroupMember(organizationId, groupId, body);
     },
-    onSettled: () => {
+    onSettled: async () => {
       if (!organizationId || !groupId) return;
-      void queryClient.invalidateQueries({
-        queryKey: ["groupMembers", organizationId, groupId],
-      });
-      void queryClient.invalidateQueries({
-        queryKey: ["availableGroupMembers", organizationId, groupId],
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["groupMembers", organizationId, groupId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["availableGroupMembers", organizationId, groupId],
+        }),
+      ]);
     },
   });
 };
@@ -110,14 +122,16 @@ export const useRemoveGroupMember = () => {
 
       return removeGroupMember(organizationId, groupId, userId);
     },
-    onSettled: () => {
+    onSettled: async () => {
       if (!organizationId || !groupId) return;
-      void queryClient.invalidateQueries({
-        queryKey: ["groupMembers", organizationId, groupId],
-      });
-      void queryClient.invalidateQueries({
-        queryKey: ["availableGroupMembers", organizationId, groupId],
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["groupMembers", organizationId, groupId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["availableGroupMembers", organizationId, groupId],
+        }),
+      ]);
     },
   });
 };

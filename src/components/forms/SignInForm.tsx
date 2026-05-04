@@ -6,7 +6,7 @@ import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
-import { Input } from "@components/inputs/Input";
+import { Input } from "@components/fields/Input";
 
 import { useSignIn } from "@services/api/auth/mutations";
 

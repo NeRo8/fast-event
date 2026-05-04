@@ -15,6 +15,8 @@ export const colors = {
   cardBackground: "#FFFFFF",
   callButton: "#34C759",
 
+  error: "#FF3B30",
+
   text: "#111827",
 
   tint: "#007AFF",

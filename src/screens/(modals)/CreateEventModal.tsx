@@ -4,13 +4,17 @@ import { CreateEventForm } from "@components/forms/CreateEventForm";
 
 import { CreateEventModalScreenProps } from "@navigations/types";
 
-export const CreateEventModalScreen = (_: CreateEventModalScreenProps) => {
+export const CreateEventModalScreen = ({
+  route,
+}: CreateEventModalScreenProps) => {
+  const { showGroupSelector = false } = route.params ?? {};
+
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
-      <CreateEventForm />
+      <CreateEventForm showGroupSelector={showGroupSelector} />
     </ScrollView>
   );
 };

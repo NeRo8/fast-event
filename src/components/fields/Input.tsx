@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 14,
-    color: "#FF3B30",
+    color: colors.error,
     textAlign: "center",
   },
 });

@@ -21,14 +21,16 @@ export const useRespondToEvent = () => {
       }
       return respondToEvent(organizationId, eventId, body);
     },
-    onSettled: (_data, _error, variables) => {
+    onSettled: async (_data, _error, variables) => {
       if (!organizationId) return;
-      void queryClient.invalidateQueries({
-        queryKey: ["events", organizationId],
-      });
-      void queryClient.invalidateQueries({
-        queryKey: ["event", organizationId, variables.eventId],
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["events", organizationId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["event", organizationId, variables.eventId],
+        }),
+      ]);
     },
   });
 };

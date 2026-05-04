@@ -24,7 +24,7 @@ export const FloatActionButton = ({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        { bottom: insets.bottom + 10, right: 10 },
+        { bottom: insets.bottom, right: 10 },
         pressed && styles.buttonPressed,
       ]}
     >

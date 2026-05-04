@@ -7,19 +7,22 @@ import { Controller, useForm } from "react-hook-form";
 import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
-import { Input } from "@components/inputs/Input";
+import { Input } from "@components/fields/Input";
+import { GroupPickerField } from "@components/forms/widgets/GroupPickerField";
 
 import { useCreateEvent } from "@services/api/groups/mutations";
 
 type CreateEventFormValues = {
   title: string;
   description?: string;
+  groupId?: number;
 };
 
 const schema: yup.ObjectSchema<CreateEventFormValues> = yup
   .object({
     title: yup.string().required("Title is required"),
     description: yup.string(),
+    groupId: yup.number().optional(),
   })
   .required();
 
@@ -29,7 +32,13 @@ const defaultValues: CreateEventFormValues = {
 
 const resolver = yupResolver(schema);
 
-export const CreateEventForm = () => {
+interface CreateEventFormProps {
+  showGroupSelector?: boolean;
+}
+
+export const CreateEventForm = ({
+  showGroupSelector,
+}: CreateEventFormProps) => {
   const { mutateAsync: createEvent, isPending } = useCreateEvent();
   const navigation = useNavigation();
 
@@ -47,8 +56,11 @@ export const CreateEventForm = () => {
 
     try {
       await createEvent({
-        title: data.title,
-        description: data.description,
+        body: {
+          title: data.title,
+          description: data.description,
+        },
+        groupId: showGroupSelector ? data.groupId : undefined,
       });
 
       navigation.goBack();
@@ -65,15 +77,30 @@ export const CreateEventForm = () => {
           name="title"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Input
-              label="Event Title"
-              placeholder="Event Title"
-              icon="text-outline"
+              label="Title"
+              placeholder="Title"
+              icon="create-outline"
               value={value}
               onChangeText={onChange}
               error={error?.message}
             />
           )}
         />
+
+        {!!showGroupSelector && (
+          <Controller
+            control={control}
+            name="groupId"
+            render={({ field: { value, onChange }, fieldState: { error } }) => (
+              <GroupPickerField
+                value={value}
+                onChange={onChange}
+                error={error?.message}
+              />
+            )}
+          />
+        )}
+
         <Controller
           control={control}
           name="description"

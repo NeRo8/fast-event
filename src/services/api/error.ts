@@ -8,12 +8,12 @@ export interface IErrorHandler {
 
 // Error handling implementation (Single Responsibility Principle)
 export class ErrorHandler implements IErrorHandler {
-  private showErrorMessage(error: Error): void {
+  private showErrorMessage(error: Error) {
     //TODO: implement error handling
     console.error(error);
   }
 
-  handle(error: Error | unknown): void {
+  handle(error: Error | unknown) {
     // Ensure we have an Error object
     const errorObj = error instanceof Error ? error : new Error(String(error));
 

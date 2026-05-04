@@ -1,5 +1,6 @@
 import { ListRenderItemInfo } from "react-native";
 
+import { FloatActionButton } from "@components/buttons/FloatActionButton";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
 import { EventItem } from "@components/items";
@@ -23,15 +24,21 @@ const renderItem = ({ item }: ListRenderItemInfo<Event>) => (
   <EventItem {...item} />
 );
 
-export const EventsScreen = (_: EventsScreenProps) => {
+export const EventsScreen = ({ navigation }: EventsScreenProps) => {
   const { data: events } = useEvents();
 
+  const handleAddEvent = () =>
+    navigation.navigate("CreateEventModal", { showGroupSelector: true });
+
   return (
-    <ItemList
-      data={events}
-      renderItem={renderItem}
-      keyExtractor={keyExtractor}
-      ListEmptyComponent={EmptyState}
-    />
+    <>
+      <ItemList
+        data={events}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+        ListEmptyComponent={EmptyState}
+      />
+      <FloatActionButton onPress={handleAddEvent} />
+    </>
   );
 };

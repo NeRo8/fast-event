@@ -31,7 +31,10 @@ export type MainTabsParamList = {
 type MainBottomTabNavigationScreenProps<T extends keyof MainTabsParamList> =
   BottomTabScreenProps<MainTabsParamList, T>;
 
-export type EventsScreenProps = MainBottomTabNavigationScreenProps<"Events">;
+export type EventsScreenProps = CompositeScreenProps<
+  MainBottomTabNavigationScreenProps<"Events">,
+  GlobalNativeStackNavigationScreenProps
+>;
 export type MembersScreenProps = MainBottomTabNavigationScreenProps<"Members">;
 
 export type ProfileCompositeScreenProps = CompositeScreenProps<
@@ -72,7 +75,11 @@ export type GlobalStackParamList = {
   Group: undefined;
   CreateGroupModal: undefined;
   Event: { eventId: number };
-  CreateEventModal: undefined;
+  CreateEventModal:
+    | {
+        showGroupSelector?: boolean;
+      }
+    | undefined;
   ChooseOrganization: undefined;
   AddMemeberToGroupModal: undefined;
 };
