@@ -43,7 +43,7 @@ export const MemberInfoBlock = ({
           </Text>
         </View>
       )}
-      <Text variant="labelSmall" style={styles.joined}>
+      <Text variant="description" style={styles.joined}>
         Joined {joinedDate}
       </Text>
     </View>

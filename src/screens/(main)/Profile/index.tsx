@@ -127,11 +127,15 @@ export const ProfileScreen = ({ navigation }: ProfileCompositeScreenProps) => {
               />
             </View>
             <View style={styles.orgText}>
-              <Text variant="body" style={styles.orgName}>
+              <Text variant="subHeaderSmall" style={styles.orgName}>
                 {organization?.name ?? "—"}
               </Text>
               {!!organization?.description && (
-                <Text variant="labelSmall" style={styles.orgDescription} numberOfLines={2}>
+                <Text
+                  variant="description"
+                  style={styles.orgDescription}
+                  numberOfLines={2}
+                >
                   {organization.description}
                 </Text>
               )}

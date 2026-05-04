@@ -42,7 +42,11 @@ export const EventItem = ({
       {({ pressed }) => (
         <View style={[styles.card, pressed && styles.cardPressed]}>
           <View style={styles.headerRow}>
-            <Text variant="subHeaderSmall" style={styles.title} numberOfLines={1}>
+            <Text
+              variant="subHeaderSmall"
+              style={styles.title}
+              numberOfLines={1}
+            >
               {title}
             </Text>
             <View style={[styles.badge, badgeStyle]}>
@@ -53,7 +57,11 @@ export const EventItem = ({
           </View>
 
           {!!description && (
-            <Text variant="labelMedium" style={styles.description} numberOfLines={2}>
+            <Text
+              variant="description"
+              style={styles.description}
+              numberOfLines={2}
+            >
               {description}
             </Text>
           )}

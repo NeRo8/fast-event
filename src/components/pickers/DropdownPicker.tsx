@@ -1,19 +1,13 @@
 import { useMemo, useState } from "react";
 
-import {
-  Dimensions,
-  Modal,
-  Pressable,
-  ScrollView,
-  View,
-} from "react-native";
+import { Dimensions, Modal, Pressable, ScrollView, View } from "react-native";
 
 import * as Haptics from "expo-haptics";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { StyleSheet } from "react-native-unistyles";
 
 import { PickerTrigger } from "@components/fields/PickerTrigger";
-import { DropdownPickerOption } from "@components/pickers/widgets/DropdownPickerOption";
+import { DropdownPickerOption } from "@components/items/DropdownPickerOption";
 import { Text } from "@components/Text";
 
 export type DropdownOption<T extends string | number> = {

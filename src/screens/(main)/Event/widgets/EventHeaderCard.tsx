@@ -31,9 +31,7 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
         >
           <Text
             variant="labelSmall"
-            style={[
-              isActive ? styles.badgeTextActive : styles.badgeTextClosed,
-            ]}
+            style={[isActive ? styles.badgeTextActive : styles.badgeTextClosed]}
           >
             {isActive ? "Active" : "Closed"}
           </Text>
@@ -52,7 +50,7 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
           size={15}
           color={theme.colors.tertiaryLabel}
         />
-        <Text variant="labelSmall" style={styles.metaText}>
+        <Text variant="description" style={styles.metaText}>
           Created {formatDate(event.created_at)}
         </Text>
       </View>
@@ -64,7 +62,7 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
             size={15}
             color={theme.colors.tertiaryLabel}
           />
-          <Text variant="labelSmall" style={styles.metaText}>
+          <Text variant="description" style={styles.metaText}>
             Closed {formatDate(event.closed_at)}
           </Text>
         </View>

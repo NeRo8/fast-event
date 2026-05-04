@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { Animated, Pressable, View } from "react-native";
+import { ActivityIndicator, Animated, Pressable, View } from "react-native";
 
 import { MaterialTopTabBarProps } from "@react-navigation/material-top-tabs";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -8,6 +8,41 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { Text } from "@components/Text";
 
 import { useGroup } from "@services/api/groups/queries";
+
+const GroupHeader = () => {
+  const { theme } = useUnistyles();
+  const { data: group, isLoading, isFetching } = useGroup();
+
+  if (isLoading || isFetching) {
+    return (
+      <View style={styles.header}>
+        <ActivityIndicator color={theme.colors.tint} />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.header}>
+      <View style={styles.headerContent}>
+        <View style={styles.iconCircle}>
+          <Text style={styles.iconText}>
+            {group?.name?.[0]?.toUpperCase() ?? "G"}
+          </Text>
+        </View>
+        <View style={styles.headerText}>
+          <Text style={styles.groupName} numberOfLines={1}>
+            {group?.name ?? "Group"}
+          </Text>
+          {!!group?.description && (
+            <Text style={styles.groupDescription} numberOfLines={1}>
+              {group.description}
+            </Text>
+          )}
+        </View>
+      </View>
+    </View>
+  );
+};
 
 export const GroupTabBar = ({
   state,
@@ -17,8 +52,6 @@ export const GroupTabBar = ({
 }: MaterialTopTabBarProps) => {
   const [containerWidth, setContainerWidth] = useState(0);
   const { theme } = useUnistyles();
-
-  const { data: group } = useGroup();
 
   const tabWidth =
     state.routes.length > 0 ? containerWidth / state.routes.length : 0;
@@ -31,25 +64,7 @@ export const GroupTabBar = ({
 
   return (
     <View style={styles.container}>
-      <View style={styles.header}>
-        <View style={styles.headerContent}>
-          <View style={styles.iconCircle}>
-            <Text style={styles.iconText}>
-              {group?.name?.[0]?.toUpperCase() ?? "G"}
-            </Text>
-          </View>
-          <View style={styles.headerText}>
-            <Text style={styles.groupName} numberOfLines={1}>
-              {group?.name ?? "Group"}
-            </Text>
-            {!!group?.description && (
-              <Text style={styles.groupDescription} numberOfLines={1}>
-                {group.description}
-              </Text>
-            )}
-          </View>
-        </View>
-      </View>
+      <GroupHeader />
 
       <View style={styles.tabBarWrapper}>
         <View

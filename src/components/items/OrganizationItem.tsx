@@ -1,6 +1,5 @@
 import { Pressable, View } from "react-native";
 
-
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
@@ -55,7 +54,11 @@ export const OrganizationItem = ({
           <View style={styles.textBlock}>
             <Text variant="subHeaderSmall">{name}</Text>
             {!!description && (
-              <Text variant="labelMedium" style={styles.description} numberOfLines={1}>
+              <Text
+                variant="description"
+                style={styles.description}
+                numberOfLines={1}
+              >
                 {description}
               </Text>
             )}

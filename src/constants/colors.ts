@@ -4,6 +4,7 @@ export const colors = {
   secondaryLabel: "#4B5563",
   tertiaryLabel: "#9CA3AF",
   placeholderText: "#9CA3AF",
+  descriptionText: "#9CA3AF",
 
   // ── Backgrounds ───────────────────────────────────────────────────────────
   systemBackground: "#FFFFFF",

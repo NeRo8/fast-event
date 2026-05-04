@@ -82,6 +82,11 @@ const stylesheet = StyleSheet.create((theme) => ({
           fontWeight: "400",
           color: theme.colors.placeholderText,
         },
+        description: {
+          fontSize: 14,
+          fontWeight: "400",
+          color: theme.colors.descriptionText,
+        },
       },
     },
   },

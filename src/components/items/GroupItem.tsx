@@ -33,7 +33,11 @@ export const GroupItem = ({ id, name, description }: Group) => {
         <View style={styles.textBlock}>
           <Text variant="subHeaderSmall">{name}</Text>
           {!!description && (
-            <Text variant="labelMedium" style={styles.description} numberOfLines={2}>
+            <Text
+              variant="description"
+              style={styles.description}
+              numberOfLines={2}
+            >
               {description}
             </Text>
           )}

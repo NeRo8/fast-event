@@ -5,7 +5,7 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import { PickerOption } from "./widgets/PickerOption";
+import { PickerOption } from "../items/PickerOption";
 
 type PickerData = {
   label: string;
