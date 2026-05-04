@@ -81,6 +81,7 @@ export type GlobalStackParamList = {
       }
     | undefined;
   ChooseOrganization: undefined;
+  Invitations: undefined;
   AddMemberToGroupModal: undefined;
 };
 

@@ -7,3 +7,8 @@ export type OrganizationResponse = ResponseBody<"organizations_retrieve">;
 
 export type OrgMembersListResponse = ResponseBody<"organizations_members_list">;
 export type OrgMember = ResponseItem<"organizations_members_list">;
+
+export type OrganizationInvitationsListResponse =
+  ResponseBody<"organizations_invitations_list">;
+export type OrganizationInvitation =
+  ResponseItem<"organizations_invitations_list">;

@@ -6,6 +6,7 @@ import { EventScreen } from "@screens/(main)/Event";
 import { AddMemberToGroupModalScreen } from "@screens/(modals)/AddMemberToGroupModal";
 import { CreateEventModalScreen } from "@screens/(modals)/CreateEventModal";
 import { CreateGroupModalScreen } from "@screens/(modals)/CreateGroupModal";
+import { InvitationsModalScreen } from "@screens/(modals)/InvitationsModal";
 
 import {
   useGroupPermissions,
@@ -98,6 +99,15 @@ export const GlobalNavigation = () => {
         options={{
           headerShown: true,
           headerTitle: "Choose Organization",
+        }}
+      />
+      <GlobalNativeStack.Screen
+        name="Invitations"
+        component={InvitationsModalScreen}
+        options={{
+          headerShown: true,
+          headerTitle: "Invitations",
+          presentation: "modal",
         }}
       />
     </GlobalNativeStack.Navigator>
