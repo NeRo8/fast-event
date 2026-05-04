@@ -47,14 +47,14 @@ export function DropdownPicker<T extends string | number>({
     if (data.length === 0) {
       return;
     }
-    await Haptics.selectionAsync();
+    Haptics.selectionAsync();
     setOpen(true);
   };
 
   const closeSheet = () => setOpen(false);
 
   const handleSelect = async (next: T) => {
-    await Haptics.selectionAsync();
+    Haptics.selectionAsync();
     onChange(next);
     closeSheet();
   };
@@ -96,6 +96,7 @@ export function DropdownPicker<T extends string | number>({
               keyboardShouldPersistTaps="handled"
               bounces={false}
               style={styles.sheetList}
+              contentContainerStyle={styles.sheetListContent}
             >
               {data.map((item) => {
                 const isSelected = item.value === value;
@@ -155,5 +156,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   sheetList: {
     flexGrow: 0,
+  },
+  sheetListContent: {
+    paddingVertical: 16,
+    gap: 4,
   },
 }));

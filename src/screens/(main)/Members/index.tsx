@@ -31,14 +31,12 @@ const EmptyState = () => (
   />
 );
 
-export const MembersScreen = (_: MembersScreenProps) => {
+export const MembersScreen = ({ navigation }: MembersScreenProps) => {
   const permissions = useOrganizationPermissionsSelector();
 
   const { data: members, refetch, isRefetching } = useOrgMembers();
 
-  const handleAddMember = () => {
-    console.log("add member");
-  };
+  const handleAddMember = () => navigation.navigate("CreateInvitationModal");
 
   return (
     <>

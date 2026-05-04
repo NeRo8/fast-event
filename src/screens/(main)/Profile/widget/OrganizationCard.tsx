@@ -21,14 +21,14 @@ export const OrganizationCard = () => {
     isFetching,
   } = useOrganization(selectedOrganizationId);
 
-  const handleChangeOrganization = () => {
+  const handleChangeOrganization = async () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     navigation.navigate("ChooseOrganization");
   };
 
-  const handleInvitations = () => {
+  const handleInvitations = async () => {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
-    navigation.navigate("Invitations");
+    navigation.navigate("OrganizationInvitations");
   };
 
   if (isLoading || isFetching) {

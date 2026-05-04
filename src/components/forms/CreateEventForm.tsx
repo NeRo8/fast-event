@@ -53,7 +53,7 @@ export const CreateEventForm = ({
   });
 
   const onSubmit = async (data: CreateEventFormValues) => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
 
     try {
       await createEvent({

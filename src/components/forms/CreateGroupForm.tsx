@@ -43,7 +43,7 @@ export const CreateGroupForm = () => {
   });
 
   const onSubmit = async (data: CreateGroupFormValues) => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       await createGroup({
         name: data.name,

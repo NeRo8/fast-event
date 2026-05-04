@@ -1,6 +1,7 @@
 import api from "../client";
 
 import type {
+  CreateInvitationInput,
   OrgMembersListResponse,
   OrganizationInvitationsListResponse,
   OrganizationResponse,
@@ -29,6 +30,17 @@ export const getOrgMembers = async (organizationId: number) => {
 export const getOrganizationInvitations = async (organizationId: number) => {
   const { data } = await api.get<OrganizationInvitationsListResponse>(
     `/organizations/${organizationId}/invitations/`,
+  );
+  return data;
+};
+
+export const createInvitation = async (
+  organizationId: number,
+  body: CreateInvitationInput,
+) => {
+  const { data } = await api.post(
+    `/organizations/${organizationId}/invitations/`,
+    body,
   );
   return data;
 };

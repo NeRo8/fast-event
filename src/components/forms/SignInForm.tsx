@@ -51,7 +51,7 @@ export const SignInForm = () => {
   });
 
   const onSubmit = async (data: SignInFormValues) => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       const { access, refresh } = await signIn(data);
       setCredentials(access, refresh);

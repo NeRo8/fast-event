@@ -1,9 +1,4 @@
-import {
-  FlatList,
-  ListRenderItemInfo,
-  Pressable,
-  View,
-} from "react-native";
+import { FlatList, ListRenderItemInfo, Pressable, View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigation } from "@react-navigation/native";
@@ -64,7 +59,7 @@ export const AddMemberToGroupForm = () => {
   const selectedUserId = watch("userId");
 
   const onSubmit = async (data: AddMemberToGroupFormValues) => {
-    await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
       await inviteGroupMember({
         user_id: data.userId,

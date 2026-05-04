@@ -1,4 +1,4 @@
-import type { ResponseBody, ResponseItem } from "../types";
+import type { RequestBody, ResponseBody, ResponseItem } from "../types";
 
 export type OrganizationsListResponse = ResponseBody<"organizations_list">;
 export type Organization = ResponseItem<"organizations_list">;
@@ -12,3 +12,6 @@ export type OrganizationInvitationsListResponse =
   ResponseBody<"organizations_invitations_list">;
 export type OrganizationInvitation =
   ResponseItem<"organizations_invitations_list">;
+
+export type CreateInvitationInput =
+  RequestBody<"organizations_invitations_create">;

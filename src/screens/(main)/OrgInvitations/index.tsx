@@ -12,49 +12,19 @@ import { OrganizationInvitation } from "@services/api/organizations/types";
 
 import { formatDateShort } from "@utils/format";
 
+import { STATUS_CONFIG } from "@constants/invitation";
+import { ROLE_CONFIG } from "@constants/role";
+
 type Status = OrganizationInvitation["status"];
-type Role = NonNullable<OrganizationInvitation["role"]>;
-
-const ROLE_LABEL: Record<Role, string> = {
-  org_admin: "Org Admin",
-  manager: "Manager",
-  worker: "Worker",
-};
-
-const STATUS_LABEL: Record<Status, string> = {
-  pending: "Pending",
-  accepted: "Accepted",
-  declined: "Declined",
-};
 
 const StatusBadge = ({ status }: { status: Status }) => {
-  const { theme } = useUnistyles();
-
-  const config: Record<Status, { color: string; bg: string; icon: React.ComponentProps<typeof Ionicons>["name"] }> = {
-    pending: {
-      color: theme.colors.warning,
-      bg: "rgba(255, 149, 0, 0.12)",
-      icon: "time-outline",
-    },
-    accepted: {
-      color: theme.colors.success,
-      bg: theme.colors.successMutedBg,
-      icon: "checkmark-circle-outline",
-    },
-    declined: {
-      color: theme.colors.error,
-      bg: "rgba(255, 59, 48, 0.12)",
-      icon: "close-circle-outline",
-    },
-  };
-
-  const { color, bg, icon } = config[status];
+  const { color, bg, icon, label } = STATUS_CONFIG[status];
 
   return (
     <View style={[styles.badge, { backgroundColor: bg }]}>
       <Ionicons name={icon} size={12} color={color} />
       <Text variant="labelSmall" style={[styles.badgeText, { color }]}>
-        {STATUS_LABEL[status]}
+        {label}
       </Text>
     </View>
   );
@@ -66,11 +36,7 @@ const InvitationItem = ({ item }: { item: OrganizationInvitation }) => {
   return (
     <View style={styles.card}>
       <View style={styles.iconWrap}>
-        <Ionicons
-          name="mail-outline"
-          size={20}
-          color={theme.colors.tint}
-        />
+        <Ionicons name="mail-outline" size={20} color={theme.colors.tint} />
       </View>
 
       <View style={styles.content}>
@@ -85,7 +51,7 @@ const InvitationItem = ({ item }: { item: OrganizationInvitation }) => {
           {item.role && (
             <View style={styles.roleTag}>
               <Text variant="labelSmall" style={styles.roleText}>
-                {ROLE_LABEL[item.role]}
+                {ROLE_CONFIG[item.role].label}
               </Text>
             </View>
           )}
@@ -104,10 +70,20 @@ const SkeletonItem = () => (
     <View style={styles.content}>
       <View style={styles.row}>
         <View style={[styles.skeletonLine, { width: "55%" }]} />
-        <View style={[styles.skeletonLine, { width: 72, height: 22, borderRadius: 11 }]} />
+        <View
+          style={[
+            styles.skeletonLine,
+            { width: 72, height: 22, borderRadius: 11 },
+          ]}
+        />
       </View>
       <View style={[styles.meta, { marginTop: 8 }]}>
-        <View style={[styles.skeletonLine, { width: 64, height: 18, borderRadius: 6 }]} />
+        <View
+          style={[
+            styles.skeletonLine,
+            { width: 64, height: 18, borderRadius: 6 },
+          ]}
+        />
         <View style={[styles.skeletonLine, { width: 80 }]} />
       </View>
     </View>
@@ -128,7 +104,7 @@ const EmptyState = () => (
   />
 );
 
-export const InvitationsModalScreen = () => {
+export const OrganizationInvitationsScreen = () => {
   const { data, isLoading, isFetching, refetch } = useOrganizationInvitations();
 
   if (isLoading) {

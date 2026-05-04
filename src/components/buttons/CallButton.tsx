@@ -13,7 +13,7 @@ export const CallButton = ({ phoneNumber }: CallButtonProps) => {
 
   const handlePress = async () => {
     try {
-      await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
       Linking.openURL(`tel:${phoneNumber}`);
     } catch (error) {
       console.error(error);
