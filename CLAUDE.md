@@ -49,9 +49,11 @@ RootNavigation (conditional on isAuthenticated)
     │   ├── GroupEvents
     │   └── GroupMembers
     ├── Event                           — event detail
+    ├── OrganizationInvitations         — modal
     └── Modals (screens/(modals)/)
         ├── CreateEventModal
         ├── CreateGroupModal
+        ├── CreateInvitationModal
         └── AddMemberToGroupModal
 ```
 
@@ -95,13 +97,24 @@ The shared Axios instance and QueryClient are in `src/services/api/client.ts`. `
 
 - `registerBackgroundHandler()` — must be called at module level (outside React tree) in `src/index.tsx`
 - `setupForegroundHandler()` — returns an unsubscribe function; call inside `useEffect` in the root component
-- `requestUserPermission()` / `getFCMToken()` — called from `GlobalNavigation` after auth
+- Device registration (permission request + FCM token + `useRegisterDevice` mutation) is encapsulated in `src/navigations/hooks/useDeviceRegistration.ts`, called from `GlobalNavigation`
 
 ### Styling Conventions
 
-- `StyleSheet.create()` at the bottom of each file
-- Colors centralized in `src/constants/colors.ts` — semantic names (`tint`, `label`, `systemBackground`, etc.) with hex values; use `PlatformColor` for iOS-native light/dark adaptations where needed
-- Safe area insets via `useSafeAreaInsets()` — do not hardcode padding for notch/home-indicator areas
+Styling uses **react-native-unistyles** — import `StyleSheet` from `"react-native-unistyles"`, not from `"react-native"`.
+
+- `StyleSheet.create((theme) => ({ ... }))` — theme callback gives access to `theme.colors.*`
+- Theme is configured in `src/themes/unistyles.ts`; it exposes a single `default` theme whose `colors` come from `src/constants/colors.ts`
+- Use `useUnistyles()` when you need `theme` at runtime (e.g. for inline styles or imperative logic); static styles use the `(theme) => ...` callback form
+- `StyleSheet.create(...)` call goes at the bottom of each file
+
+### Domain Constants
+
+`src/constants/` holds domain-level lookup tables referenced across screens and components:
+
+- `events.ts` — `RESPONSE_OPTIONS` array (maps `ResponseEnum` values to label/icon/color)
+- `invitation.ts` — `STATUS_CONFIG` record (maps `InvitationStatusEnum` to label/icon/color/bg)
+- `role.ts` — `ROLE_CONFIG` record (maps role strings to label/bg/color)
 
 ### Code Conventions
 

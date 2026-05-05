@@ -5,6 +5,7 @@ import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
 import { GroupItem, GroupItemSkeleton } from "@components/items";
 import { SkeletonList } from "@components/SkeletonList";
+import { SKELETON_STAGGER_MS } from "@components/SkeletonPulse";
 
 import { GroupsCompositeScreenProps } from "@navigations/types";
 
@@ -33,7 +34,14 @@ export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
 
   const handleAddGroup = () => navigation.navigate("CreateGroupModal");
 
-  if (isLoading) return <SkeletonList renderItem={GroupItemSkeleton} />;
+  if (isLoading)
+    return (
+      <SkeletonList
+        renderItem={(i) => (
+          <GroupItemSkeleton delayMs={i * SKELETON_STAGGER_MS} />
+        )}
+      />
+    );
 
   return (
     <>

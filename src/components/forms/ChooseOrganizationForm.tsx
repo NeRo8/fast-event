@@ -17,6 +17,7 @@ import {
   OrganizationItemSkeleton,
 } from "@components/items/OrganizationItem";
 import { SkeletonList } from "@components/SkeletonList";
+import { SKELETON_STAGGER_MS } from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { useOrganizations } from "@services/api/organizations/queries";
@@ -89,7 +90,12 @@ export const ChooseOrganizationForm = ({
   return (
     <>
       {isLoading ? (
-        <SkeletonList count={4} renderItem={OrganizationItemSkeleton} />
+        <SkeletonList
+          count={4}
+          renderItem={(i) => (
+            <OrganizationItemSkeleton delayMs={i * SKELETON_STAGGER_MS} />
+          )}
+        />
       ) : (
         <FlatList
           data={organizations}

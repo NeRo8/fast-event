@@ -24,7 +24,7 @@ export const FloatActionButton = ({
     <Pressable
       key="add-member-button"
       accessibilityRole="button"
-      accessibilityLabel="Add Member"
+      accessibilityLabel="Add new record"
       onPress={handlePress}
       style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
     >

@@ -4,6 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { StyleSheet } from "react-native-unistyles";
 
+import { SkeletonPulse } from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { GlobalNativeStackNavigationProp } from "@navigations/types";
@@ -77,18 +78,20 @@ export const EventItem = ({
   );
 };
 
-export const EventItemSkeleton = () => (
-  <View style={skeletonStyles.card}>
-    <View style={skeletonStyles.headerRow}>
-      <View style={[skeletonStyles.line, { width: "60%" }]} />
-      <View style={skeletonStyles.badge} />
+export const EventItemSkeleton = ({ delayMs = 0 }: { delayMs?: number }) => (
+  <SkeletonPulse delayMs={delayMs}>
+    <View style={skeletonStyles.card}>
+      <View style={skeletonStyles.headerRow}>
+        <View style={[skeletonStyles.line, { width: "60%" }]} />
+        <View style={skeletonStyles.badge} />
+      </View>
+      <View style={[skeletonStyles.line, { width: "85%" }]} />
+      <View style={[skeletonStyles.line, { width: "55%" }]} />
+      <View style={skeletonStyles.metaRow}>
+        <View style={[skeletonStyles.line, { width: 140 }]} />
+      </View>
     </View>
-    <View style={[skeletonStyles.line, { width: "85%" }]} />
-    <View style={[skeletonStyles.line, { width: "55%" }]} />
-    <View style={skeletonStyles.metaRow}>
-      <View style={[skeletonStyles.line, { width: 140 }]} />
-    </View>
-  </View>
+  </SkeletonPulse>
 );
 
 const skeletonStyles = StyleSheet.create((theme) => ({

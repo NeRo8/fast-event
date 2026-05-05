@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import { SkeletonPulse } from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { Organization } from "@services/api/organizations/types";
@@ -77,14 +78,20 @@ export const OrganizationItem = ({
   );
 };
 
-export const OrganizationItemSkeleton = () => (
-  <View style={skeletonStyles.row}>
-    <View style={skeletonStyles.iconWrap} />
-    <View style={skeletonStyles.textBlock}>
-      <View style={[skeletonStyles.line, { width: "50%" }]} />
-      <View style={[skeletonStyles.line, { width: "30%", marginTop: 2 }]} />
+export const OrganizationItemSkeleton = ({
+  delayMs = 0,
+}: {
+  delayMs?: number;
+}) => (
+  <SkeletonPulse delayMs={delayMs}>
+    <View style={skeletonStyles.row}>
+      <View style={skeletonStyles.iconWrap} />
+      <View style={skeletonStyles.textBlock}>
+        <View style={[skeletonStyles.line, { width: "50%" }]} />
+        <View style={[skeletonStyles.line, { width: "30%", marginTop: 2 }]} />
+      </View>
     </View>
-  </View>
+  </SkeletonPulse>
 );
 
 const skeletonStyles = StyleSheet.create((theme) => ({

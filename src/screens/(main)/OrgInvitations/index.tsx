@@ -6,6 +6,7 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
 import { SkeletonList } from "@components/SkeletonList";
+import { SKELETON_STAGGER_MS, SkeletonPulse } from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { useOrganizationInvitations } from "@services/api/organizations/queries";
@@ -65,30 +66,32 @@ const InvitationItem = ({ item }: { item: OrganizationInvitation }) => {
   );
 };
 
-const InvitationItemSkeleton = () => (
-  <View style={styles.card}>
-    <View style={[styles.iconWrap, styles.skeleton]} />
-    <View style={styles.content}>
-      <View style={styles.row}>
-        <View style={[styles.skeletonLine, { width: "55%" }]} />
-        <View
-          style={[
-            styles.skeletonLine,
-            { width: 72, height: 22, borderRadius: 11 },
-          ]}
-        />
-      </View>
-      <View style={[styles.meta, { marginTop: 8 }]}>
-        <View
-          style={[
-            styles.skeletonLine,
-            { width: 64, height: 18, borderRadius: 6 },
-          ]}
-        />
-        <View style={[styles.skeletonLine, { width: 80 }]} />
+const InvitationItemSkeleton = ({ delayMs = 0 }: { delayMs?: number }) => (
+  <SkeletonPulse delayMs={delayMs}>
+    <View style={styles.card}>
+      <View style={[styles.iconWrap, styles.skeleton]} />
+      <View style={styles.content}>
+        <View style={styles.row}>
+          <View style={[styles.skeletonLine, { width: "55%" }]} />
+          <View
+            style={[
+              styles.skeletonLine,
+              { width: 72, height: 22, borderRadius: 11 },
+            ]}
+          />
+        </View>
+        <View style={[styles.meta, { marginTop: 8 }]}>
+          <View
+            style={[
+              styles.skeletonLine,
+              { width: 64, height: 18, borderRadius: 6 },
+            ]}
+          />
+          <View style={[styles.skeletonLine, { width: 80 }]} />
+        </View>
       </View>
     </View>
-  </View>
+  </SkeletonPulse>
 );
 
 const renderItem = ({ item }: ListRenderItemInfo<OrganizationInvitation>) => (
@@ -110,7 +113,12 @@ export const OrganizationInvitationsScreen = () => {
 
   if (isLoading) {
     return (
-      <SkeletonList count={3} renderItem={InvitationItemSkeleton} />
+      <SkeletonList
+        count={3}
+        renderItem={(i) => (
+          <InvitationItemSkeleton delayMs={i * SKELETON_STAGGER_MS} />
+        )}
+      />
     );
   }
 

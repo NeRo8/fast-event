@@ -5,6 +5,7 @@ import { EmptyList } from "@components/EmptyList";
 import { ItemList } from "@components/ItemList";
 import { EventItem, EventItemSkeleton } from "@components/items";
 import { SkeletonList } from "@components/SkeletonList";
+import { SKELETON_STAGGER_MS } from "@components/SkeletonPulse";
 
 import { EventsScreenProps } from "@navigations/types";
 
@@ -35,7 +36,14 @@ export const EventsScreen = ({ navigation }: EventsScreenProps) => {
   const handleAddEvent = () =>
     navigation.navigate("CreateEventModal", { showGroupSelector: true });
 
-  if (isLoading) return <SkeletonList renderItem={EventItemSkeleton} />;
+  if (isLoading)
+    return (
+      <SkeletonList
+        renderItem={(i) => (
+          <EventItemSkeleton delayMs={i * SKELETON_STAGGER_MS} />
+        )}
+      />
+    );
 
   return (
     <>

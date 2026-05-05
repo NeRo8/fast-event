@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import * as Haptics from "expo-haptics";
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
+import { SkeletonPulse } from "@components/SkeletonPulse";
 import { Text } from "@components/Text";
 
 import { GlobalNativeStackNavigationProp } from "@navigations/types";
@@ -47,14 +48,16 @@ export const GroupItem = ({ id, name, description }: Group) => {
   );
 };
 
-export const GroupItemSkeleton = () => (
-  <View style={skeletonStyles.card}>
-    <View style={skeletonStyles.iconWrap} />
-    <View style={skeletonStyles.textBlock}>
-      <View style={[skeletonStyles.line, { width: "55%" }]} />
-      <View style={[skeletonStyles.line, { width: "35%", marginTop: 2 }]} />
+export const GroupItemSkeleton = ({ delayMs = 0 }: { delayMs?: number }) => (
+  <SkeletonPulse delayMs={delayMs}>
+    <View style={skeletonStyles.card}>
+      <View style={skeletonStyles.iconWrap} />
+      <View style={skeletonStyles.textBlock}>
+        <View style={[skeletonStyles.line, { width: "55%" }]} />
+        <View style={[skeletonStyles.line, { width: "35%", marginTop: 2 }]} />
+      </View>
     </View>
-  </View>
+  </SkeletonPulse>
 );
 
 const skeletonStyles = StyleSheet.create((theme) => ({

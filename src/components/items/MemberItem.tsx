@@ -5,23 +5,26 @@ import { View } from "react-native";
 import { StyleSheet } from "react-native-unistyles";
 
 import { CallButton } from "@components/buttons/CallButton";
+import { SkeletonPulse } from "@components/SkeletonPulse";
 
 import { MemberAvatarCol } from "./widgets/MemberAvatarCol";
 import { MemberInfoBlock } from "./widgets/MemberInfoBlock";
 import { MemberRole } from "./widgets/memberTypes";
 
-export const MemberItemSkeleton = () => (
-  <View style={skeletonStyles.card}>
-    <View style={skeletonStyles.avatarCol}>
-      <View style={skeletonStyles.avatar} />
-      <View style={skeletonStyles.roleBadge} />
+export const MemberItemSkeleton = ({ delayMs = 0 }: { delayMs?: number }) => (
+  <SkeletonPulse delayMs={delayMs}>
+    <View style={skeletonStyles.card}>
+      <View style={skeletonStyles.avatarCol}>
+        <View style={skeletonStyles.avatar} />
+        <View style={skeletonStyles.roleBadge} />
+      </View>
+      <View style={skeletonStyles.info}>
+        <View style={[skeletonStyles.line, { width: "65%" }]} />
+        <View style={[skeletonStyles.line, { width: "45%" }]} />
+        <View style={[skeletonStyles.line, { width: "55%", marginTop: 2 }]} />
+      </View>
     </View>
-    <View style={skeletonStyles.info}>
-      <View style={[skeletonStyles.line, { width: "65%" }]} />
-      <View style={[skeletonStyles.line, { width: "45%" }]} />
-      <View style={[skeletonStyles.line, { width: "55%", marginTop: 2 }]} />
-    </View>
-  </View>
+  </SkeletonPulse>
 );
 
 const skeletonStyles = StyleSheet.create((theme) => ({
