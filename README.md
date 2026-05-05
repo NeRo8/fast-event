@@ -1,50 +1,179 @@
-# Welcome to your Expo app 👋
+# FastEvent
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A cross-platform mobile app for event management and attendance tracking within organizations. Built with React Native / Expo.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Event Management** — Create and manage events organized by groups
+- **Attendance Tracking** — Members respond with statuses: Arriving now, On my way, In an hour, Later, or Reject
+- **Group & Member Management** — Organize members into groups under an organization
+- **Role-Based Permissions** — Manager / Worker / Org Admin roles with granular access control
+- **Multi-Organization Support** — Switch between organizations; app remembers the selection
+- **Push Notifications** — Firebase Cloud Messaging for real-time event updates
 
-   ```bash
-   npm install
-   ```
+## Tech Stack
 
-2. Start the app
+| Layer | Library |
+|---|---|
+| Framework | Expo ~54, React Native 0.81.5, React 19 |
+| Navigation | React Navigation (native-stack, bottom-tabs, material-top-tabs) |
+| Server state | TanStack Query 5 |
+| Client state | Zustand 5 |
+| HTTP | Axios with Bearer token interceptor |
+| Styling | react-native-unistyles 3 |
+| Forms | React Hook Form + Yup |
+| Notifications | Firebase Messaging + expo-notifications |
+| Storage | expo-secure-store (tokens), AsyncStorage (app state) |
 
-   ```bash
-   npx expo start
-   ```
+## Prerequisites
 
-In the output, you'll find options to open the app in a
+- **Node.js** 18+
+- **Expo CLI** — `npm install -g expo-cli` (or use `npx expo` without global install)
+- **iOS** — Xcode + CocoaPods
+- **Android** — Android Studio + SDK
+- **Backend API** — running on `http://127.0.0.1:8000` (default)
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+# 1. Install dependencies
+npm install
+
+# 2. Configure environment (optional — defaults shown below)
+echo "EXPO_PUBLIC_API_URL=http://127.0.0.1:8000" > .env
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Firebase (push notifications)
 
-## Learn more
+Place your Firebase config files inside `src/services/firebase/`:
 
-To learn more about developing your project with Expo, look at the following resources:
+- `GoogleService-Info.plist` — iOS
+- `google-services.json` — Android
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Without these files the app runs but push notifications will not work.
 
-## Join the community
+## Running
 
-Join our community of developers creating universal apps.
+```bash
+npx expo start           # Start dev server (choose platform interactively)
+npx expo start --ios     # iOS simulator
+npx expo start --android # Android emulator
+npx expo start --web     # Web browser
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+> Native modules (Firebase, secure-store) require a **development build**, not Expo Go.
+> Run `npx expo run:ios` or `npx expo run:android` to build locally.
+
+## Code Quality
+
+```bash
+npm run lint         # ESLint
+npm run lint:fix     # ESLint with auto-fix
+npm run type-check   # TypeScript (no emit)
+```
+
+## Regenerating API Types
+
+The types in `src/services/api/schema.d.ts` are auto-generated from the backend OpenAPI schema.
+Run this after any backend schema changes:
+
+```bash
+npm run generate:api   # requires the backend to be running at EXPO_PUBLIC_API_URL
+```
+
+## Project Structure
+
+```
+src/
+├── App.tsx                         # Root component
+├── navigations/                    # All navigators + navigation types
+│   └── hooks/                     # useDeviceRegistration
+├── screens/
+│   ├── (auth)/                    # SignIn
+│   ├── (main)/                    # Events, Groups, Members, Profile, ...
+│   └── (modals)/                  # CreateEvent, CreateGroup, CreateInvitation, AddMember
+├── components/                    # Shared UI (buttons, fields, items, pickers)
+├── services/
+│   ├── api/                       # Per-resource: api.ts / queries.ts / mutations.ts / types.ts
+│   │   └── client.ts              # Axios instance + QueryClient
+│   └── firebase/
+│       └── messaging.ts           # FCM foreground/background handlers
+├── store/
+│   ├── AuthStore.ts               # isAuthenticated, tokens (secure-store)
+│   └── AppStore.ts                # selectedOrganizationId, permissions (AsyncStorage)
+├── constants/                     # Domain lookup tables (events, invitations, roles)
+├── themes/                        # react-native-unistyles config
+└── utils/
+    └── logout.ts                  # Centralized logout (clears both stores)
+```
+
+## Navigation
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         RootNavigation                              │
+│                                                                     │
+│   ┌─────────────────┐         ┌─────────────────────────────────┐  │
+│   │  AuthNavigation │         │       GlobalNavigation          │  │
+│   │  (Stack)        │         │       (Stack)                   │  │
+│   │                 │         │                                 │  │
+│   │  ┌───────────┐  │         │  ┌──────────────────────────┐  │  │
+│   │  │  Sign In  │  │         │  │   ChooseOrganization     │  │  │
+│   │  └───────────┘  │         │  │   (shown on first login) │  │  │
+│   └─────────────────┘         │  └──────────────────────────┘  │  │
+│    shown when                 │                                 │  │
+│    unauthenticated            │  ┌──────────────────────────┐  │  │
+│                               │  │   MainNavigation         │  │  │
+│                               │  │   (Bottom Tabs)          │  │  │
+│                               │  │  ┌──────┬───────┬──────┬─┴─┐│  │
+│                               │  │  │Events│Groups │Member│Prof││  │
+│                               │  │  └──────┴───────┴──────┴───┘│  │
+│                               │  └──────────────────────────────┘  │
+│                               │                                 │  │
+│                               │  ┌──────────────────────────┐  │  │
+│                               │  │   GroupNavigation        │  │  │
+│                               │  │   (Material Top Tabs)    │  │  │
+│                               │  │  ┌─────────────┬─────────┤  │  │
+│                               │  │  │ GroupEvents │GroupMem.│  │  │
+│                               │  │  └─────────────┴─────────┘  │  │
+│                               │  └──────────────────────────────┘  │
+│                               │                                 │  │
+│                               │  ┌──────────────────────────┐  │  │
+│                               │  │   Event (detail)         │  │  │
+│                               │  └──────────────────────────┘  │  │
+│                               │                                 │  │
+│                               │  Modals ──────────────────────┐│  │
+│                               │    CreateEvent                 ││  │
+│                               │    CreateGroup                 ││  │
+│                               │    CreateInvitation            ││  │
+│                               │    AddMemberToGroup            ││  │
+│                               │    OrganizationInvitations  ───┘│  │
+│                               └─────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+## Screenshots
+
+### Authentication & Organization
+
+| Sign In | Choose Organization |
+|:---:|:---:|
+| <img src="demo/SignIn.png" width="220"> | <img src="demo/Organizations.png" width="220"> |
+
+### Main Tabs
+
+| Events | Groups | Members | Profile |
+|:---:|:---:|:---:|:---:|
+| <img src="demo/Events.png" width="160"> | <img src="demo/Groups.png" width="160"> | <img src="demo/Members.png" width="160"> | <img src="demo/Profile.png" width="160"> |
+
+### Group Detail
+
+| Group Events | Group Members |
+|:---:|:---:|
+| <img src="demo/GroupEvents.png" width="220"> | <img src="demo/GroupMembers.png" width="220"> |
+
+## Environment Variables
+
+| Variable | Default | Description |
+|---|---|---|
+| `EXPO_PUBLIC_API_URL` | `http://127.0.0.1:8000` | Backend base URL |
