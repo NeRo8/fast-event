@@ -4,7 +4,6 @@ import type { components } from "@services/api/schema.d";
 
 import { colors } from "./colors";
 
-
 type ResponseEnum = components["schemas"]["ResponseEnum"];
 
 export type ResponseOption = {
@@ -45,4 +44,4 @@ export const RESPONSE_OPTIONS: ResponseOption[] = [
     icon: "close-circle-outline",
     color: colors.error,
   },
-];
+] as const;

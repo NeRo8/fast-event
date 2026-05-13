@@ -7,6 +7,8 @@ import { Text } from "@components/Text";
 
 import { useProfile } from "@services/api/profile/queries";
 
+import { getUserFullname, getUserInitials } from "@utils/user";
+
 const ProfileInfoBlockSkeleton = () => (
   <View style={styles.hero}>
     <SkeletonPulse>
@@ -25,14 +27,9 @@ export const ProfileInfoBlock = () => {
 
   if (isLoading) return <ProfileInfoBlockSkeleton />;
 
-  const fullName =
-    profile?.first_name && profile?.last_name
-      ? `${profile.first_name} ${profile.last_name}`
-      : null;
+  const fullName = getUserFullname(profile?.first_name, profile?.last_name);
 
-  const initials = fullName
-    ? `${profile!.first_name![0]}${profile!.last_name![0]}`.toUpperCase()
-    : (profile?.username?.[0]?.toUpperCase() ?? "?");
+  const initials = getUserInitials(profile?.first_name, profile?.last_name);
 
   return (
     <View style={styles.hero}>

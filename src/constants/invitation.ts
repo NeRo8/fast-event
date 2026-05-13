@@ -32,4 +32,4 @@ export const STATUS_CONFIG: Record<InvitationStatus, StatusConfig> = {
     color: colors.error,
     bg: "rgba(255, 59, 48, 0.12)",
   },
-};
+} as const;

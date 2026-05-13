@@ -6,9 +6,11 @@ import { StyleSheet } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
+import { getUserInitials } from "@utils/user";
+
 import { ROLE_CONFIG } from "@constants/role";
 
-import { MemberRole, getMemberDisplayData } from "./memberTypes";
+import { MemberRole } from "./memberTypes";
 
 interface MemberAvatarColProps {
   firstName?: string | null;
@@ -21,11 +23,9 @@ interface MemberAvatarColProps {
 export const MemberAvatarCol = memo(function MemberAvatarCol({
   firstName,
   lastName,
-  username,
-  joinedAt,
   role,
 }: MemberAvatarColProps) {
-  const { initials } = getMemberDisplayData(firstName, lastName, username, joinedAt);
+  const initials = getUserInitials(firstName, lastName);
   const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
 
   return (

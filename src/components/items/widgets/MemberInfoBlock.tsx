@@ -7,7 +7,8 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import { getMemberDisplayData } from "./memberTypes";
+import { formatDateShort } from "@utils/format";
+import { getUserFullname } from "@utils/user";
 
 interface MemberInfoBlockProps {
   firstName?: string | null;
@@ -25,12 +26,8 @@ export const MemberInfoBlock = memo(function MemberInfoBlock({
   phoneNumber,
 }: MemberInfoBlockProps) {
   const { theme } = useUnistyles();
-  const { fullName, joinedDate } = getMemberDisplayData(
-    firstName,
-    lastName,
-    username,
-    joinedAt,
-  );
+  const fullName = getUserFullname(firstName, lastName);
+  const joinedDate = formatDateShort(joinedAt);
 
   return (
     <View style={styles.info}>

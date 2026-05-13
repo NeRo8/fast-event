@@ -50,4 +50,4 @@ export const colors = {
   shadowPrimaryButton: "0 4px 12px rgba(0, 122, 255, 0.3)",
   shadowCard: "0 1px 4px rgba(0, 0, 0, 0.06)",
   shadowOrgSelected: "0 2px 12px rgba(0, 122, 255, 0.15)",
-};
+} as const;
