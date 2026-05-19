@@ -17,7 +17,6 @@ import {
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
 import { GroupNavigation } from "./GroupNavigation";
-import { useDeviceRegistration } from "./hooks/useDeviceRegistration";
 import { MainNavigation } from "./MainNavigation";
 import { GlobalStackParamList } from "./types";
 
@@ -27,7 +26,6 @@ export const GlobalNavigation = () => {
   const hasDefaultOrganization = useSelectedOrganizationIdSelector();
   const { theme } = useUnistyles();
 
-  useDeviceRegistration();
   useOrganizationPermissions();
   useGroupPermissions();
 
