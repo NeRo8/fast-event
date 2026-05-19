@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "436174951935",
+    "project_id": "fastevent-8262c",
+    "storage_bucket": "fastevent-8262c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:436174951935:android:c3c5f421934641678f83ca",
+        "android_client_info": {
+          "package_name": "com.nero.mobile.dev.fastevent"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGuE_7U0bb5MxKp9kCVG93Q3nxrHwwyAI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
