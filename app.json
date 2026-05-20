@@ -12,9 +12,6 @@
       "supportsTablet": true,
       "googleServicesFile": "./src/services/firebase/GoogleService-Info.plist",
       "bundleIdentifier": "com.nero.mobile.dev.fast-event",
-      "entitlements": {
-        "aps-environment": "development"
-      },
       "infoPlist": {
         "UIBackgroundModes": ["remote-notification", "fetch"],
         "NSAppTransportSecurity": {
@@ -60,13 +57,12 @@
         }
       ],
       "@react-native-firebase/app",
-      "@react-native-firebase/messaging",
       [
         "expo-build-properties",
         {
           "ios": {
             "useFrameworks": "static",
-            "forceStaticLinking": ["RNFBApp", "RNFBMessaging"]
+            "forceStaticLinking": ["RNFBApp"]
           }
         }
       ]

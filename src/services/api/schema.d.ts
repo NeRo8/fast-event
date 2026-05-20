@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/auth/fcm-tokens/": {
+    "/api/auth/expo-send/": {
         parameters: {
             query?: never;
             header?: never;
@@ -13,8 +13,24 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["auth_fcm_tokens_create"];
-        delete: operations["auth_fcm_tokens_destroy"];
+        post: operations["auth_expo_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/expo-tokens/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_expo_tokens_create"];
+        delete: operations["auth_expo_tokens_destroy"];
         options?: never;
         head?: never;
         patch?: never;
@@ -246,70 +262,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["organizations_groups_events_respond_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/invitations/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_invitations_list"];
-        put?: never;
-        post: operations["organizations_groups_invitations_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/invitations/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_invitations_retrieve"];
-        put?: never;
-        post?: never;
-        delete: operations["organizations_groups_invitations_destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/invitations/{id}/accept/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_groups_invitations_accept_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/invitations/{id}/decline/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_groups_invitations_decline_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -585,11 +537,11 @@ export interface components {
          * @enum {string}
          */
         EventStatusEnum: "active" | "closed";
-        FCMDeviceRegisterRequest: {
+        ExpoPushTokenRegisterRequest: {
             token: string;
             platform?: components["schemas"]["PlatformEnum"] | components["schemas"]["BlankEnum"];
         };
-        FCMDeviceResponse: {
+        ExpoPushTokenResponse: {
             readonly id: number;
             platform?: components["schemas"]["PlatformEnum"] | components["schemas"]["BlankEnum"];
             /** Format: date-time */
@@ -648,12 +600,11 @@ export interface components {
         };
         Invitation: {
             readonly id: number;
-            readonly organization: number | null;
-            readonly group: number | null;
+            readonly organization: number;
             readonly invited_by: number | null;
             /** Format: email */
             email: string;
-            role?: components["schemas"]["InvitationRoleEnum"];
+            role?: components["schemas"]["RoleD14Enum"];
             readonly status: components["schemas"]["InvitationStatusEnum"];
             /** Format: date-time */
             readonly created_at: string;
@@ -663,15 +614,8 @@ export interface components {
         InvitationRequest: {
             /** Format: email */
             email: string;
-            role?: components["schemas"]["InvitationRoleEnum"];
+            role?: components["schemas"]["RoleD14Enum"];
         };
-        /**
-         * @description * `org_admin` - Organization Administrator
-         *     * `manager` - Group Manager
-         *     * `worker` - Worker
-         * @enum {string}
-         */
-        InvitationRoleEnum: "org_admin" | "manager" | "worker";
         /**
          * @description * `pending` - Pending
          *     * `accepted` - Accepted
@@ -691,20 +635,14 @@ export interface components {
             readonly id: number;
             readonly user: components["schemas"]["User"];
             user_id: number;
-            role?: components["schemas"]["OrganizationMembershipRoleEnum"];
+            role?: components["schemas"]["RoleD14Enum"];
             /** Format: date-time */
             readonly joined_at: string;
         };
         OrganizationMembershipRequest: {
             user_id: number;
-            role?: components["schemas"]["OrganizationMembershipRoleEnum"];
+            role?: components["schemas"]["RoleD14Enum"];
         };
-        /**
-         * @description * `org_admin` - Organization Administrator
-         *     * `worker` - Worker
-         * @enum {string}
-         */
-        OrganizationMembershipRoleEnum: "org_admin" | "worker";
         OrganizationPermissionFlags: {
             edit: boolean;
             delete: boolean;
@@ -801,6 +739,17 @@ export interface components {
          * @enum {string}
          */
         ResponseEnum: "arrivingNow" | "onMyWay" | "willArriveInAHour" | "willArriveInALongTime" | "reject";
+        /**
+         * @description * `org_admin` - Organization Administrator
+         *     * `worker` - Worker
+         * @enum {string}
+         */
+        RoleD14Enum: "org_admin" | "worker";
+        SendNotificationRequest: {
+            token: string;
+            title: string;
+            body: string;
+        };
         TokenObtainPair: {
             readonly access: string;
             readonly refresh: string;
@@ -853,7 +802,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    auth_fcm_tokens_create: {
+    auth_expo_send_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -862,9 +811,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["FCMDeviceRegisterRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["FCMDeviceRegisterRequest"];
-                "multipart/form-data": components["schemas"]["FCMDeviceRegisterRequest"];
+                "application/json": components["schemas"]["SendNotificationRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SendNotificationRequest"];
+                "multipart/form-data": components["schemas"]["SendNotificationRequest"];
             };
         };
         responses: {
@@ -873,12 +822,39 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["FCMDeviceResponse"];
+                    "application/json": {
+                        ticket_id?: string;
+                    };
                 };
             };
         };
     };
-    auth_fcm_tokens_destroy: {
+    auth_expo_tokens_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExpoPushTokenRegisterRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ExpoPushTokenRegisterRequest"];
+                "multipart/form-data": components["schemas"]["ExpoPushTokenRegisterRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExpoPushTokenResponse"];
+                };
+            };
+        };
+    };
+    auth_expo_tokens_destroy: {
         parameters: {
             query?: never;
             header?: never;
@@ -1542,159 +1518,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_invitations_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"][];
-                };
-            };
-        };
-    };
-    organizations_groups_invitations_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_groups_invitations_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_groups_invitations_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_groups_invitations_accept_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_groups_invitations_decline_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
                 };
             };
         };

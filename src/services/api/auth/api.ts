@@ -14,7 +14,7 @@ export const signIn = async (params: SignInParams) => {
 
 export const registerDevice = async (body: RegisterDeviceBody) => {
   const { data } = await api.post<RegisterDeviceResponse>(
-    "/auth/fcm-tokens/",
+    "/auth/expo-tokens/",
     body,
   );
 

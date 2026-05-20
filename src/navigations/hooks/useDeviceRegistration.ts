@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 import { useRegisterDevice } from "@services/api/auth/mutations";
 import {
-  getFCMToken,
+  getPushToken,
   requestNotificationPermissions,
-} from "@services/firebase/messaging";
+} from "@services/notifications";
 
 export const useDeviceRegistration = () => {
   const { mutate: registerDevice } = useRegisterDevice();
@@ -14,8 +14,7 @@ export const useDeviceRegistration = () => {
       const status = await requestNotificationPermissions();
       if (status !== "granted") return;
 
-      const token = await getFCMToken();
-
+      const token = await getPushToken();
       registerDevice({ token });
     };
 

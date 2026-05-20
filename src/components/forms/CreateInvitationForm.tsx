@@ -9,7 +9,10 @@ import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
 import { Input } from "@components/fields/Input";
-import { DropdownPicker, DropdownOption } from "@components/pickers/DropdownPicker";
+import {
+  DropdownOption,
+  DropdownPicker,
+} from "@components/pickers/DropdownPicker";
 
 import { useCreateInvitation } from "@services/api/organizations/mutations";
 import { CreateInvitationInput } from "@services/api/organizations/types";
@@ -23,10 +26,13 @@ type FormValues = {
 
 const schema: yup.ObjectSchema<FormValues> = yup
   .object({
-    email: yup.string().email("Enter a valid email").required("Email is required"),
+    email: yup
+      .string()
+      .email("Enter a valid email")
+      .required("Email is required"),
     role: yup
       .mixed<NonNullable<CreateInvitationInput["role"]>>()
-      .oneOf(["org_admin", "manager", "worker"]),
+      .oneOf(["org_admin", "worker"]),
   })
   .required();
 
@@ -37,9 +43,10 @@ const defaultValues: FormValues = {
 
 const resolver = yupResolver(schema);
 
-const ROLE_OPTIONS: DropdownOption<NonNullable<CreateInvitationInput["role"]>>[] = [
+const ROLE_OPTIONS: DropdownOption<
+  NonNullable<CreateInvitationInput["role"]>
+>[] = [
   { value: "org_admin", label: ROLE_CONFIG.org_admin.label },
-  { value: "manager", label: ROLE_CONFIG.manager.label },
   { value: "worker", label: ROLE_CONFIG.worker.label },
 ];
 

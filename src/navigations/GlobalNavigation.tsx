@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useUnistyles } from "react-native-unistyles";
 
@@ -15,7 +13,6 @@ import {
   useGroupPermissions,
   useOrganizationPermissions,
 } from "@services/api/permissions/queries";
-import { setupForegroundHandler } from "@services/firebase/messaging";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
@@ -33,10 +30,6 @@ export const GlobalNavigation = () => {
   useOrganizationPermissions();
   useGroupPermissions();
   useDeviceRegistration();
-
-  useEffect(() => {
-    return setupForegroundHandler();
-  }, []);
 
   return (
     <GlobalNativeStack.Navigator
