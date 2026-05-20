@@ -8,15 +8,6 @@ import * as Notifications from "expo-notifications";
 
 const messaging = getMessaging();
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
-
 export const requestNotificationPermissions = async () => {
   const { status } = await Notifications.requestPermissionsAsync();
   return status;
