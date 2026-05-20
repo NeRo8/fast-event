@@ -21,7 +21,8 @@
           "NSAllowsArbitraryLoads": true
         },
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "appleTeamId": "W25YBRT2T2"
     },
     "android": {
       "adaptiveIcon": {
