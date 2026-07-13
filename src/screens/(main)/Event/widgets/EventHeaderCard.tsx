@@ -16,12 +16,24 @@ type EventHeaderCardProps = {
 export const EventHeaderCard = ({ event }: EventHeaderCardProps) => {
   const { theme } = useUnistyles();
 
+  const isOpen = event.status === "open";
+
   return (
     <View style={styles.headerCard}>
       <View style={styles.titleRow}>
         <Text variant="headerSmall" style={styles.title}>
           {event.title}
         </Text>
+        <View
+          style={[styles.badge, isOpen ? styles.badgeOpen : styles.badgeClosed]}
+        >
+          <Text
+            variant="labelSmall"
+            style={isOpen ? styles.badgeTextOpen : styles.badgeTextClosed}
+          >
+            {isOpen ? "Open" : "Closed"}
+          </Text>
+        </View>
       </View>
 
       {!!event.description && (
@@ -40,6 +52,19 @@ export const EventHeaderCard = ({ event }: EventHeaderCardProps) => {
           Created {formatDate(event.created_at)}
         </Text>
       </View>
+
+      {!!event.expires_at && (
+        <View style={styles.metaRow}>
+          <Ionicons
+            name="hourglass-outline"
+            size={15}
+            color={theme.colors.tertiaryLabel}
+          />
+          <Text variant="description" style={styles.metaText}>
+            {isOpen ? "Expires" : "Expired"} {formatDate(event.expires_at)}
+          </Text>
+        </View>
+      )}
     </View>
   );
 };
@@ -61,6 +86,24 @@ const styles = StyleSheet.create((theme) => ({
   title: {
     flex: 1,
     lineHeight: 26,
+  },
+  badge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 20,
+    marginTop: 2,
+  },
+  badgeOpen: {
+    backgroundColor: theme.colors.successMutedBg,
+  },
+  badgeClosed: {
+    backgroundColor: theme.colors.tertiarySystemFill,
+  },
+  badgeTextOpen: {
+    color: theme.colors.success,
+  },
+  badgeTextClosed: {
+    color: theme.colors.secondaryLabel,
   },
   description: {
     color: theme.colors.secondaryLabel,

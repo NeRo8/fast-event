@@ -37,3 +37,8 @@ export const respondToEvent = async (
   );
   return data;
 };
+
+export const closeEvent = async (eventId: number) => {
+  const { data } = await api.post<EventDetail>(`/events/${eventId}/close/`);
+  return data;
+};

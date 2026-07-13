@@ -13,8 +13,24 @@ import { Event } from "@services/api/events/types";
 
 import { formatDate } from "@utils/format";
 
-export const EventItem = ({ id, title, description, created_at }: Event) => {
+const STATUS_CONFIG = {
+  open: { label: "Open" },
+  closed: { label: "Closed" },
+};
+
+export const EventItem = ({
+  id,
+  title,
+  description,
+  status,
+  created_at,
+}: Event) => {
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Event">>();
+
+  const statusConfig = STATUS_CONFIG[status];
+  const badgeStyle = status === "open" ? styles.badgeOpen : styles.badgeClosed;
+  const badgeTextStyle =
+    status === "open" ? styles.badgeTextOpen : styles.badgeTextClosed;
 
   const handlePress = () => {
     Haptics.selectionAsync();
@@ -33,6 +49,11 @@ export const EventItem = ({ id, title, description, created_at }: Event) => {
             >
               {title}
             </Text>
+            <View style={[styles.badge, badgeStyle]}>
+              <Text variant="labelSmall" style={badgeTextStyle}>
+                {statusConfig.label}
+              </Text>
+            </View>
           </View>
 
           {!!description && (
@@ -61,6 +82,7 @@ export const EventItemSkeleton = ({ delayMs = 0 }: { delayMs?: number }) => (
     <View style={skeletonStyles.card}>
       <View style={skeletonStyles.headerRow}>
         <View style={[skeletonStyles.line, { width: "60%" }]} />
+        <View style={skeletonStyles.badge} />
       </View>
       <View style={[skeletonStyles.line, { width: "85%" }]} />
       <View style={[skeletonStyles.line, { width: "55%" }]} />
@@ -91,6 +113,12 @@ const skeletonStyles = StyleSheet.create((theme) => ({
     borderRadius: 4,
     backgroundColor: theme.colors.separator,
   },
+  badge: {
+    width: 58,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: theme.colors.separator,
+  },
   metaRow: {
     flexDirection: "row",
     justifyContent: "flex-end",
@@ -117,6 +145,27 @@ const styles = StyleSheet.create((theme) => ({
   },
   title: {
     flex: 1,
+  },
+  badge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 20,
+  },
+  badgeOpen: {
+    backgroundColor: theme.colors.successMutedBg,
+  },
+  badgeClosed: {
+    backgroundColor: theme.colors.tertiarySystemFill,
+  },
+  badgeTextOpen: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: theme.colors.success,
+  },
+  badgeTextClosed: {
+    fontSize: 12,
+    fontWeight: "600",
+    color: theme.colors.secondaryLabel,
   },
   description: {
     color: theme.colors.secondaryLabel,

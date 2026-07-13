@@ -140,6 +140,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/events/{id}/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Close an event early so it stops accepting responses. */
+        post: operations["events_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/events/{id}/response/": {
         parameters: {
             query?: never;
@@ -404,6 +421,9 @@ export interface components {
             readonly created_by: number | null;
             /** Format: date-time */
             readonly created_at: string;
+            /** Format: date-time */
+            expires_at?: string | null;
+            readonly status: components["schemas"]["StatusEnum"];
             readonly response_options: components["schemas"]["ResponseOption"][];
             response_option_ids: number[];
             readonly my_response: {
@@ -555,6 +575,12 @@ export interface components {
          * @enum {string}
          */
         RoleEnum: "admin" | "member";
+        /**
+         * @description * `open` - Open
+         *     * `closed` - Closed
+         * @enum {string}
+         */
+        StatusEnum: "open" | "closed";
         TokenObtainPair: {
             email: string;
             password: string;
@@ -873,6 +899,27 @@ export interface operations {
         };
     };
     events_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"];
+                };
+            };
+        };
+    };
+    events_close_create: {
         parameters: {
             query?: never;
             header?: never;

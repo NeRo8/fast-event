@@ -4,6 +4,7 @@ import { View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useNavigation } from "@react-navigation/native";
+import { addHours } from "date-fns";
 import * as Haptics from "expo-haptics";
 import { Controller, useForm } from "react-hook-form";
 import { StyleSheet } from "react-native-unistyles";
@@ -23,6 +24,7 @@ type CreateEventFormValues = {
   description?: string;
   groupId?: number;
   responseOptionIds: number[];
+  expiresInHours: number;
 };
 
 const schema: yup.ObjectSchema<CreateEventFormValues> = yup
@@ -31,12 +33,24 @@ const schema: yup.ObjectSchema<CreateEventFormValues> = yup
     description: yup.string(),
     groupId: yup.number().optional(),
     responseOptionIds: yup.array().of(yup.number().required()).required(),
+    expiresInHours: yup.number().required(),
   })
   .required();
+
+// 0 means the event never expires
+const EXPIRATION_OPTIONS = [
+  { label: "No expiration", value: 0 },
+  { label: "In 1 hour", value: 1 },
+  { label: "In 3 hours", value: 3 },
+  { label: "In 6 hours", value: 6 },
+  { label: "In 1 day", value: 24 },
+  { label: "In 1 week", value: 24 * 7 },
+];
 
 const defaultValues: CreateEventFormValues = {
   title: "",
   responseOptionIds: [],
+  expiresInHours: 0,
 };
 
 const resolver = yupResolver(schema);
@@ -95,6 +109,10 @@ export const CreateEventForm = ({
           title: data.title,
           description: data.description,
           response_option_ids: data.responseOptionIds,
+          expires_at:
+            data.expiresInHours > 0
+              ? addHours(new Date(), data.expiresInHours).toISOString()
+              : null,
         },
         groupId: showGroupSelector ? data.groupId : undefined,
       });
@@ -162,6 +180,21 @@ export const CreateEventForm = ({
               numberOfLines={4}
               textAlignVertical="center"
               style={styles.descriptionInput}
+            />
+          )}
+        />
+
+        <Controller
+          control={control}
+          name="expiresInHours"
+          render={({ field: { value, onChange }, fieldState: { error } }) => (
+            <DropdownPicker
+              label="Expiration"
+              placeholder="No expiration"
+              data={EXPIRATION_OPTIONS}
+              value={value}
+              onChange={onChange}
+              error={error?.message}
             />
           )}
         />

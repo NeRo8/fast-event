@@ -34,7 +34,7 @@ const schema: yup.ObjectSchema<SignInFormValues> = yup
 
 const defaultValues: SignInFormValues = {
   email: "artur.duchenko@gmail.com",
-  password: "adminadmin",
+  password: "password123",
 };
 
 const resolver = yupResolver(schema);

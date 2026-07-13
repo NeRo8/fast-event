@@ -20,7 +20,7 @@ export type CreateGroupBody = Pick<
 
 export type CreateEventBody = Pick<
   components["schemas"]["Event"],
-  "title" | "description" | "response_option_ids"
+  "title" | "description" | "response_option_ids" | "expires_at"
 >;
 export type CreateEventResponse = ResponseBody<"groups_events_create">;
 
