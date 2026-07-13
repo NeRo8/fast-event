@@ -9,43 +9,49 @@ import * as yup from "yup";
 
 import { Button } from "@components/buttons/Button";
 import { Input } from "@components/fields/Input";
-import { DropdownPicker, DropdownOption } from "@components/pickers/DropdownPicker";
+import {
+  DropdownOption,
+  DropdownPicker,
+} from "@components/pickers/DropdownPicker";
 
-import { useCreateInvitation } from "@services/api/organizations/mutations";
-import { CreateInvitationInput } from "@services/api/organizations/types";
+import { useAddOrgMember } from "@services/api/organizations/mutations";
+import { AddOrgMemberBody } from "@services/api/organizations/types";
 
 import { ROLE_CONFIG } from "@constants/role";
 
 type FormValues = {
   email: string;
-  role?: CreateInvitationInput["role"];
+  role: AddOrgMemberBody["role"];
 };
 
 const schema: yup.ObjectSchema<FormValues> = yup
   .object({
-    email: yup.string().email("Enter a valid email").required("Email is required"),
+    email: yup
+      .string()
+      .email("Enter a valid email")
+      .required("Email is required"),
     role: yup
-      .mixed<NonNullable<CreateInvitationInput["role"]>>()
-      .oneOf(["org_admin", "manager", "worker"]),
+      .mixed<AddOrgMemberBody["role"]>()
+      .oneOf(["admin", "member"])
+      .required("Role is required"),
   })
   .required();
 
 const defaultValues: FormValues = {
   email: "",
-  role: undefined,
+  role: "member",
 };
 
 const resolver = yupResolver(schema);
 
-const ROLE_OPTIONS: DropdownOption<NonNullable<CreateInvitationInput["role"]>>[] = [
-  { value: "org_admin", label: ROLE_CONFIG.org_admin.label },
-  { value: "manager", label: ROLE_CONFIG.manager.label },
-  { value: "worker", label: ROLE_CONFIG.worker.label },
+const ROLE_OPTIONS: DropdownOption<AddOrgMemberBody["role"]>[] = [
+  { value: "member", label: ROLE_CONFIG.member.label },
+  { value: "admin", label: ROLE_CONFIG.admin.label },
 ];
 
-export const CreateInvitationForm = () => {
+export const AddOrgMemberForm = () => {
   const navigation = useNavigation();
-  const { mutateAsync: createInvitation, isPending } = useCreateInvitation();
+  const { mutateAsync: addOrgMember, isPending } = useAddOrgMember();
   const {
     control,
     handleSubmit,
@@ -59,7 +65,7 @@ export const CreateInvitationForm = () => {
   const onSubmit = async (data: FormValues) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
-      await createInvitation({ email: data.email, role: data.role });
+      await addOrgMember({ email: data.email, role: data.role });
       navigation.goBack();
     } catch (error) {
       console.error(error);
@@ -82,6 +88,7 @@ export const CreateInvitationForm = () => {
               error={error?.message}
               keyboardType="email-address"
               autoComplete="email"
+              autoCapitalize="none"
             />
           )}
         />
@@ -104,7 +111,7 @@ export const CreateInvitationForm = () => {
         disabled={isPending || !isValid}
         isPending={isPending}
         onPress={handleSubmit(onSubmit)}
-        title="Send Invitation"
+        title="Add Member"
       />
     </View>
   );

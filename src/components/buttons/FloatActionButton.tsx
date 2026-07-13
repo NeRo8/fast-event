@@ -26,7 +26,10 @@ export const FloatActionButton = ({
       accessibilityRole="button"
       accessibilityLabel="Add new record"
       onPress={handlePress}
-      style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
+      style={({ pressed }) => {
+        styles.useVariants({ pressed });
+        return styles.button;
+      }}
     >
       <Ionicons name={icon} size={32} color={theme.colors.onTint} />
     </Pressable>
@@ -51,8 +54,12 @@ const styles = StyleSheet.create((theme, rt) => ({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-  },
-  buttonPressed: {
-    opacity: 0.75,
+    variants: {
+      pressed: {
+        true: {
+          opacity: 0.75,
+        },
+      },
+    },
   },
 }));

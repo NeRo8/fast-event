@@ -12,7 +12,7 @@ import { MemberRole } from "./widgets/memberTypes";
 export interface SelectableMemberItemProps {
   firstName?: string | null;
   lastName?: string | null;
-  username: string;
+  email: string;
   joined_at: string;
   role: MemberRole;
   isSelected: boolean;
@@ -21,26 +21,28 @@ export interface SelectableMemberItemProps {
 export const SelectableMemberItem = memo(function SelectableMemberItem({
   firstName,
   lastName,
-  username,
+  email,
   joined_at,
   role,
   isSelected,
 }: SelectableMemberItemProps) {
   const { theme } = useUnistyles();
 
+  styles.useVariants({ selected: isSelected });
+
   return (
-    <View style={[styles.card, isSelected && styles.cardSelected]}>
+    <View style={styles.card}>
       <MemberAvatarCol
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
         role={role}
       />
       <MemberInfoBlock
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
       />
       {isSelected && (
@@ -62,9 +64,13 @@ const styles = StyleSheet.create((theme) => ({
     boxShadow: theme.colors.shadowCard,
     borderWidth: 1.5,
     borderColor: "transparent",
-  },
-  cardSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tintAlpha04,
+    variants: {
+      selected: {
+        true: {
+          borderColor: theme.colors.tint,
+          backgroundColor: theme.colors.tintAlpha04,
+        },
+      },
+    },
   },
 }));

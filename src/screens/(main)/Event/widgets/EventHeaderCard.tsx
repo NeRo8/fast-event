@@ -5,17 +5,18 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import type { EventResponse } from "@services/api/events/types";
+import type { EventDetail } from "@services/api/events/types";
 
 import { formatDate } from "@utils/format";
 
 type EventHeaderCardProps = {
-  event: EventResponse;
-  isActive: boolean;
+  event: EventDetail;
 };
 
-export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
+export const EventHeaderCard = ({ event }: EventHeaderCardProps) => {
   const { theme } = useUnistyles();
+
+  const isOpen = event.status === "open";
 
   return (
     <View style={styles.headerCard}>
@@ -24,16 +25,13 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
           {event.title}
         </Text>
         <View
-          style={[
-            styles.badge,
-            isActive ? styles.badgeActive : styles.badgeClosed,
-          ]}
+          style={[styles.badge, isOpen ? styles.badgeOpen : styles.badgeClosed]}
         >
           <Text
             variant="labelSmall"
-            style={[isActive ? styles.badgeTextActive : styles.badgeTextClosed]}
+            style={isOpen ? styles.badgeTextOpen : styles.badgeTextClosed}
           >
-            {isActive ? "Active" : "Closed"}
+            {isOpen ? "Open" : "Closed"}
           </Text>
         </View>
       </View>
@@ -55,15 +53,15 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
         </Text>
       </View>
 
-      {!!event.closed_at && (
+      {!!event.expires_at && (
         <View style={styles.metaRow}>
           <Ionicons
-            name="lock-closed-outline"
+            name="hourglass-outline"
             size={15}
             color={theme.colors.tertiaryLabel}
           />
           <Text variant="description" style={styles.metaText}>
-            Closed {formatDate(event.closed_at)}
+            {isOpen ? "Expires" : "Expired"} {formatDate(event.expires_at)}
           </Text>
         </View>
       )}
@@ -95,13 +93,13 @@ const styles = StyleSheet.create((theme) => ({
     borderRadius: 20,
     marginTop: 2,
   },
-  badgeActive: {
+  badgeOpen: {
     backgroundColor: theme.colors.successMutedBg,
   },
   badgeClosed: {
     backgroundColor: theme.colors.tertiarySystemFill,
   },
-  badgeTextActive: {
+  badgeTextOpen: {
     color: theme.colors.success,
   },
   badgeTextClosed: {

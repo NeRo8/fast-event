@@ -28,6 +28,11 @@ export const PickerTrigger = ({
 }: PickerTriggerProps) => {
   const { theme } = useUnistyles();
 
+  styles.useVariants({
+    disabled,
+    pressed: false,
+  });
+
   return (
     <View style={styles.fieldGroup}>
       <Text variant="labelSmall" style={styles.fieldLabel}>
@@ -37,11 +42,13 @@ export const PickerTrigger = ({
         accessibilityRole="button"
         disabled={disabled}
         onPress={onPress}
-        style={({ pressed }) => [
-          styles.triggerRow,
-          disabled && styles.triggerRowDisabled,
-          pressed && !disabled && styles.triggerRowPressed,
-        ]}
+        style={({ pressed }) => {
+          styles.useVariants({
+            disabled,
+            pressed: pressed && !disabled,
+          });
+          return styles.triggerRow;
+        }}
       >
         {!!leftIcon && (
           <Ionicons
@@ -92,12 +99,18 @@ const styles = StyleSheet.create((theme) => ({
     borderCurve: "continuous",
     paddingHorizontal: 14,
     gap: 10,
-  },
-  triggerRowDisabled: {
-    opacity: 0.55,
-  },
-  triggerRowPressed: {
-    opacity: 0.92,
+    variants: {
+      disabled: {
+        true: {
+          opacity: 0.55,
+        },
+      },
+      pressed: {
+        true: {
+          opacity: 0.92,
+        },
+      },
+    },
   },
   triggerText: {
     flex: 1,

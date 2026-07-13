@@ -1,7 +1,10 @@
-import type { RequestBody, ResponseBody } from "../types";
+import type { components } from "../schema.d";
+import type { ResponseBody } from "../types";
 
-export type SignInParams = RequestBody<"auth_token_create">;
-export type SignInResponse = ResponseBody<"auth_token_create">;
+export type SignInParams = Pick<
+  components["schemas"]["TokenObtainPair"],
+  "email" | "password"
+>;
+export type SignInResponse = ResponseBody<"auth_login_create">;
 
-export type RegisterDeviceBody = RequestBody<"auth_fcm_tokens_create">;
-export type RegisterDeviceResponse = ResponseBody<"auth_fcm_tokens_create">;
+export type RegisterDeviceBody = components["schemas"]["PushToken"];

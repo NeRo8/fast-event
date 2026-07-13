@@ -1,4 +1,4 @@
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
 
@@ -19,7 +19,7 @@ const SectionHeader = ({ title }: { title: string }) => (
 
 export const ProfileScreen = (_: ProfileCompositeScreenProps) => {
   return (
-    <ScrollView style={styles.scroll}>
+    <View style={styles.contianer}>
       <ProfileInfoBlock />
 
       <View style={styles.body}>
@@ -31,17 +31,16 @@ export const ProfileScreen = (_: ProfileCompositeScreenProps) => {
         <SectionHeader title="Account" />
         <SignOutButton />
       </View>
-    </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create((theme) => ({
-  scroll: {
+  contianer: {
     flex: 1,
-    backgroundColor: theme.colors.tertiarySystemBackground,
   },
-
   body: {
+    flex: 1,
     padding: 16,
     gap: 6,
     marginTop: -16,

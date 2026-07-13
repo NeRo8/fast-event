@@ -2,21 +2,15 @@ import api from "../client";
 
 import type {
   RegisterDeviceBody,
-  RegisterDeviceResponse,
   SignInParams,
   SignInResponse,
 } from "./types";
 
 export const signIn = async (params: SignInParams) => {
-  const { data } = await api.post<SignInResponse>("/auth/token/", params);
+  const { data } = await api.post<SignInResponse>("/auth/login/", params);
   return data;
 };
 
 export const registerDevice = async (body: RegisterDeviceBody) => {
-  const { data } = await api.post<RegisterDeviceResponse>(
-    "/auth/fcm-tokens/",
-    body,
-  );
-
-  return data;
+  await api.post("/auth/push-token/", body);
 };

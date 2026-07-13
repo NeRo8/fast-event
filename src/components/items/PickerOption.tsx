@@ -17,15 +17,13 @@ export const PickerOption = ({
   isSelected,
   onPress,
 }: PickerOptionProps) => {
+  styles.useVariants({ selected: isSelected });
+
   return (
-    <Pressable
-      key={value}
-      onPress={onPress}
-      style={[styles.optionWrapper, isSelected && styles.optionWrapperSelected]}
-    >
+    <Pressable key={value} onPress={onPress} style={styles.optionWrapper}>
       <Text
         variant={isSelected ? "labelMedium" : "body"}
-        style={[styles.option, isSelected && styles.optionSelected]}
+        style={styles.option}
       >
         {label}
       </Text>
@@ -39,15 +37,23 @@ const styles = StyleSheet.create((theme) => ({
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 20,
-  },
-  optionWrapperSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tint,
+    variants: {
+      selected: {
+        true: {
+          borderColor: theme.colors.tint,
+          backgroundColor: theme.colors.tint,
+        },
+      },
+    },
   },
   option: {
     color: theme.colors.secondaryLabel,
-  },
-  optionSelected: {
-    color: theme.colors.onTint,
+    variants: {
+      selected: {
+        true: {
+          color: theme.colors.onTint,
+        },
+      },
+    },
   },
 }));

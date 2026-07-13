@@ -5,13 +5,7 @@ import {
   useSelectedOrganizationIdSelector,
 } from "@store/AppStore";
 
-import {
-  availableGroupMembers,
-  getGroup,
-  getGroupEvents,
-  getGroupMembers,
-  getGroups,
-} from "./api";
+import { getGroup, getGroupEvents, getGroupMembers, getGroups } from "./api";
 
 export const useGroups = () => {
   const organizationId = useSelectedOrganizationIdSelector();
@@ -29,76 +23,46 @@ export const useGroups = () => {
 };
 
 export const useGroup = () => {
-  const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
-    queryKey: ["group", organizationId, groupId],
+    queryKey: ["group", groupId],
     queryFn: () => {
-      if (!organizationId || !groupId) {
-        throw new Error("Organization ID and group ID are required");
+      if (!groupId) {
+        throw new Error("Group ID is required");
       }
-      return getGroup(organizationId, groupId);
+      return getGroup(groupId);
     },
-    enabled: !!organizationId && !!groupId,
+    enabled: !!groupId,
   });
 };
 
 export const useGroupEvents = () => {
-  const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
-    queryKey: ["groupEvents", organizationId, groupId],
+    queryKey: ["groupEvents", groupId],
     queryFn: () => {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
-      }
       if (!groupId) {
         throw new Error("Group ID is required");
       }
-      return getGroupEvents(organizationId, groupId);
+      return getGroupEvents(groupId);
     },
-    enabled: !!organizationId && !!groupId,
+    enabled: !!groupId,
   });
 };
 
 export const useGroupMembers = () => {
-  const organizationId = useSelectedOrganizationIdSelector();
   const groupId = useSelectedGroupIdSelector();
 
   return useQuery({
-    queryKey: ["groupMembers", organizationId, groupId],
+    queryKey: ["groupMembers", groupId],
     queryFn: () => {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
-      }
       if (!groupId) {
         throw new Error("Group ID is required");
       }
-      return getGroupMembers(organizationId, groupId);
+      return getGroupMembers(groupId);
     },
-    enabled: !!organizationId && !!groupId,
-  });
-};
-
-export const useAvailableGroupMembers = () => {
-  const organizationId = useSelectedOrganizationIdSelector();
-  const groupId = useSelectedGroupIdSelector();
-
-  return useQuery({
-    queryKey: ["availableGroupMembers", organizationId, groupId],
-    queryFn: () => {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
-      }
-
-      if (!groupId) {
-        throw new Error("Group ID is required");
-      }
-
-      return availableGroupMembers(organizationId, groupId);
-    },
-    enabled: !!organizationId && !!groupId,
+    enabled: !!groupId,
   });
 };

@@ -2,24 +2,44 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
-import { createInvitation } from "./api";
-import type { CreateInvitationInput } from "./types";
+import { addOrgMember, removeOrgMember } from "./api";
+import type { AddOrgMemberBody } from "./types";
 
-export const useCreateInvitation = () => {
+export const useAddOrgMember = () => {
   const queryClient = useQueryClient();
   const organizationId = useSelectedOrganizationIdSelector();
 
   return useMutation({
-    mutationFn: (body: CreateInvitationInput) => {
+    mutationFn: (body: AddOrgMemberBody) => {
       if (!organizationId) {
         throw new Error("Organization ID is required");
       }
-      return createInvitation(organizationId, body);
+      return addOrgMember(organizationId, body);
     },
     onSettled: async () => {
       if (!organizationId) return;
       await queryClient.invalidateQueries({
-        queryKey: ["organizationInvitations", organizationId],
+        queryKey: ["orgMembers", organizationId],
+      });
+    },
+  });
+};
+
+export const useRemoveOrgMember = () => {
+  const queryClient = useQueryClient();
+  const organizationId = useSelectedOrganizationIdSelector();
+
+  return useMutation({
+    mutationFn: (userId: number) => {
+      if (!organizationId) {
+        throw new Error("Organization ID is required");
+      }
+      return removeOrgMember(organizationId, userId);
+    },
+    onSettled: async () => {
+      if (!organizationId) return;
+      await queryClient.invalidateQueries({
+        queryKey: ["orgMembers", organizationId],
       });
     },
   });

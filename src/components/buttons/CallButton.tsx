@@ -23,10 +23,10 @@ export const CallButton = ({ phoneNumber }: CallButtonProps) => {
   return (
     <Pressable
       onPress={handlePress}
-      style={({ pressed }) => [
-        styles.callButton,
-        pressed && styles.callButtonPressed,
-      ]}
+      style={({ pressed }) => {
+        styles.useVariants({ pressed });
+        return styles.callButton;
+      }}
       accessibilityRole="button"
       accessibilityLabel={`Call ${phoneNumber}`}
     >
@@ -49,8 +49,12 @@ const styles = StyleSheet.create((theme) => ({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-  },
-  callButtonPressed: {
-    opacity: 0.7,
+    variants: {
+      pressed: {
+        true: {
+          opacity: 0.7,
+        },
+      },
+    },
   },
 }));

@@ -1,8 +1,4 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  PressableProps,
-} from "react-native";
+import { ActivityIndicator, Pressable, PressableProps } from "react-native";
 
 import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
@@ -20,22 +16,29 @@ export const Button = ({
   isPending,
 }: ButtonProps) => {
   const { theme } = useUnistyles();
-  const titleStyle = disabled ? styles.titleDisabled : styles.title;
+  const isDisabled = Boolean(disabled && !isPending);
+
+  styles.useVariants({
+    disabled: isDisabled,
+    pressed: false,
+  });
 
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
-      style={({ pressed }) => [
-        styles.button,
-        disabled && !isPending && styles.buttonDisabled,
-        pressed && styles.buttonPressed,
-      ]}
+      style={({ pressed }) => {
+        styles.useVariants({
+          disabled: isDisabled,
+          pressed,
+        });
+        return styles.button;
+      }}
     >
       {isPending ? (
         <ActivityIndicator color={theme.colors.onTint} />
       ) : (
-        <Text variant="subHeaderSmall" style={titleStyle}>
+        <Text variant="subHeaderSmall" style={styles.title}>
           {title}
         </Text>
       )}
@@ -57,19 +60,29 @@ const styles = StyleSheet.create((theme) => ({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
-  },
-  buttonDisabled: {
-    backgroundColor: theme.colors.secondarySystemBackground,
-    boxShadow: theme.colors.shadowCard,
-    shadowColor: theme.colors.shadowCard,
-  },
-  buttonPressed: {
-    opacity: 0.75,
+    variants: {
+      disabled: {
+        true: {
+          backgroundColor: theme.colors.secondarySystemBackground,
+          boxShadow: theme.colors.shadowCard,
+          shadowColor: theme.colors.shadowCard,
+        },
+      },
+      pressed: {
+        true: {
+          opacity: 0.75,
+        },
+      },
+    },
   },
   title: {
     color: theme.colors.onTint,
-  },
-  titleDisabled: {
-    color: theme.colors.secondaryLabel,
+    variants: {
+      disabled: {
+        true: {
+          color: theme.colors.secondaryLabel,
+        },
+      },
+    },
   },
 }));

@@ -49,11 +49,10 @@ RootNavigation (conditional on isAuthenticated)
     │   ├── GroupEvents
     │   └── GroupMembers
     ├── Event                           — event detail
-    ├── OrganizationInvitations         — modal
     └── Modals (screens/(modals)/)
         ├── CreateEventModal
         ├── CreateGroupModal
-        ├── CreateInvitationModal
+        ├── AddOrgMemberModal
         └── AddMemberToGroupModal
 ```
 
@@ -64,7 +63,7 @@ Navigation param types live in `src/navigations/types.ts`. All four param lists 
 Two Zustand stores in `src/store/`:
 
 - **AuthStore** — `isAuthenticated`, `accessToken`, `refreshToken`; call `setCredentials()` after login, `reset()` on logout. Persisted via `expo-secure-store`.
-- **AppStore** — `selectedOrganizationId`, `rememberOrganizationId`, `selectedGroupId`, `organizationPermissions`, `groupPermissions`; persisted via AsyncStorage (organization ID only saved when `rememberOrganizationId` is true).
+- **AppStore** — `selectedOrganizationId`, `rememberOrganizationId`, `selectedGroupId`; persisted via AsyncStorage (organization ID only saved when `rememberOrganizationId` is true).
 
 Both export fine-grained selector hooks (e.g. `useSelectedOrganizationIdSelector`) to avoid unnecessary re-renders.
 
@@ -79,7 +78,9 @@ Each resource lives in `src/services/api/<resource>/` with up to four files:
 - `mutations.ts` — React Query `useMutation` hooks
 - `types.ts` — types derived from the OpenAPI schema
 
-Resources: `auth`, `events`, `groups`, `organizations`, `permissions`, `profile`.
+Resources: `auth`, `events`, `event-templates`, `groups`, `organizations`, `profile`, `response-options`.
+
+Org-scoped collections live under `/organizations/{id}/…` (events list, groups list/create, members, response options, event templates); individual resources are flat (`/events/{id}/`, `/groups/{id}/`, `/response-options/{id}/`, `/event-templates/{id}/`). Event responses use per-organization **response options** (dynamic id+label entities), not a hardcoded enum: respond via `POST /events/{id}/response/` with `{ response_option }`, list via `/events/{id}/responses/`. Events have a readonly `status` (`open` | `closed`, `StatusEnum`), an optional `expires_at` datetime set at creation, and can be closed early via `POST /events/{id}/close/` (`useCloseEvent`). Organization members are added directly by email (`POST /organizations/{id}/members/`); there is no invitation flow. Roles are `admin` | `member` (`RoleEnum`). Users are identified by `email` (no username).
 
 Types use helper aliases over the raw schema:
 ```ts
@@ -87,17 +88,15 @@ type EventsListResponse = ResponseBody<"organizations_events_list">
 type Event = ResponseItem<"organizations_events_list">
 ```
 
-Query keys always include `organizationId` when org-scoped; queries are disabled (`enabled: false`) when `selectedOrganizationId` is absent. Mutations invalidate related query keys in `onSettled` — see `useRespondToEvent` in `src/services/api/events/mutations.ts` as the reference pattern.
+Org-scoped query keys include `organizationId` and are disabled (`enabled: false`) when `selectedOrganizationId` is absent; event/group-scoped queries are keyed by their own id (e.g. `["event", eventId]`, `["groupMembers", groupId]`). Mutations invalidate related query keys in `onSettled` — see `useRespondToEvent` in `src/services/api/events/mutations.ts` as the reference pattern.
 
 The shared Axios instance and QueryClient are in `src/services/api/client.ts`. `ErrorHandler` in `src/services/api/error.ts` handles 401s by calling `logout()`.
 
 ### Push Notifications
 
-`src/services/firebase/messaging.ts` wires Firebase Messaging to `expo-notifications`:
+`src/services/notifications/index.ts` configures `expo-notifications` (Android channel + foreground handler at module level) and exposes `requestNotificationPermissions()` / `getPushToken()`.
 
-- `registerBackgroundHandler()` — must be called at module level (outside React tree) in `src/index.tsx`
-- `setupForegroundHandler()` — returns an unsubscribe function; call inside `useEffect` in the root component
-- Device registration (permission request + FCM token + `useRegisterDevice` mutation) is encapsulated in `src/navigations/hooks/useDeviceRegistration.ts`, called from `GlobalNavigation`
+- Device registration (permission request + Expo push token + `useRegisterDevice` mutation posting `{ expo_push_token }` to `/auth/push-token/`) is encapsulated in `src/navigations/hooks/useDeviceRegistration.ts`, called from `GlobalNavigation`
 
 ### Styling Conventions
 
@@ -112,9 +111,9 @@ Styling uses **react-native-unistyles** — import `StyleSheet` from `"react-nat
 
 `src/constants/` holds domain-level lookup tables referenced across screens and components:
 
-- `events.ts` — `RESPONSE_OPTIONS` array (maps `ResponseEnum` values to label/icon/color)
-- `invitation.ts` — `STATUS_CONFIG` record (maps `InvitationStatusEnum` to label/icon/color/bg)
-- `role.ts` — `ROLE_CONFIG` record (maps role strings to label/bg/color)
+- `role.ts` — `ROLE_CONFIG` record (maps `admin` / `member` roles to label/bg/color)
+
+Event response options are dynamic (fetched per organization via `useResponseOptions`), so there is no static response-options table.
 
 ### Code Conventions
 

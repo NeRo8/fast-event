@@ -33,10 +33,6 @@ yarn-error.*
 # local env files
 .env*.local
 
-# Firebase — download from Firebase console; do not commit real keys (see src/services/firebase/README.md)
-src/services/firebase/google-services.json
-src/services/firebase/GoogleService-Info.plist
-
 # typescript
 *.tsbuildinfo
 
