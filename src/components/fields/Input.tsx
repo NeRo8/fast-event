@@ -14,17 +14,14 @@ interface InputProps extends TextInputProps {
 export const Input = ({ label, icon, error, ...props }: InputProps) => {
   const { theme } = useUnistyles();
 
+  styles.useVariants({ disabled: props.editable === false });
+
   return (
     <View style={styles.fieldGroup}>
       <Text variant="labelSmall" style={styles.fieldLabel}>
         {label}
       </Text>
-      <View
-        style={[
-          styles.inputRow,
-          props.editable === false && styles.inputRowDisabled,
-        ]}
-      >
+      <View style={styles.inputRow}>
         {!!icon && (
           <Ionicons name={icon} size={20} color={theme.colors.tertiaryLabel} />
         )}
@@ -64,9 +61,13 @@ const styles = StyleSheet.create((theme) => ({
     borderCurve: "continuous",
     paddingHorizontal: 14,
     gap: 10,
-  },
-  inputRowDisabled: {
-    opacity: 0.5,
+    variants: {
+      disabled: {
+        true: {
+          opacity: 0.5,
+        },
+      },
+    },
   },
   input: {
     flex: 1,

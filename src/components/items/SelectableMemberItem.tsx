@@ -28,8 +28,10 @@ export const SelectableMemberItem = memo(function SelectableMemberItem({
 }: SelectableMemberItemProps) {
   const { theme } = useUnistyles();
 
+  styles.useVariants({ selected: isSelected });
+
   return (
-    <View style={[styles.card, isSelected && styles.cardSelected]}>
+    <View style={styles.card}>
       <MemberAvatarCol
         firstName={firstName}
         lastName={lastName}
@@ -62,9 +64,13 @@ const styles = StyleSheet.create((theme) => ({
     boxShadow: theme.colors.shadowCard,
     borderWidth: 1.5,
     borderColor: "transparent",
-  },
-  cardSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tintAlpha04,
+    variants: {
+      selected: {
+        true: {
+          borderColor: theme.colors.tint,
+          backgroundColor: theme.colors.tintAlpha04,
+        },
+      },
+    },
   },
 }));

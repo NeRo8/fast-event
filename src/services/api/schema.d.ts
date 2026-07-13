@@ -535,6 +535,7 @@ export interface components {
             readonly id?: number;
             readonly organization?: number;
             label?: string;
+            color?: string;
             readonly created_by?: number | null;
             /** Format: date-time */
             readonly created_at?: string;
@@ -565,6 +566,7 @@ export interface components {
             readonly id: number;
             readonly organization: number;
             label: string;
+            color?: string;
             readonly created_by: number | null;
             /** Format: date-time */
             readonly created_at: string;

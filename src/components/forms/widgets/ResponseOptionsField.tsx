@@ -14,12 +14,50 @@ interface ResponseOptionsFieldProps {
   error?: string;
 }
 
+interface ResponseOptionChipProps {
+  label: string;
+  isSelected: boolean;
+  onPress: () => void;
+}
+
+const ResponseOptionChip = ({
+  label,
+  isSelected,
+  onPress,
+}: ResponseOptionChipProps) => {
+  const { theme } = useUnistyles();
+
+  styles.useVariants({
+    selected: isSelected,
+    pressed: false,
+  });
+
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => {
+        styles.useVariants({
+          selected: isSelected,
+          pressed,
+        });
+        return styles.chip;
+      }}
+    >
+      {isSelected && (
+        <Ionicons name="checkmark" size={14} color={theme.colors.tint} />
+      )}
+      <Text variant="body" style={styles.chipLabel}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+};
+
 export const ResponseOptionsField = ({
   value,
   onChange,
   error,
 }: ResponseOptionsFieldProps) => {
-  const { theme } = useUnistyles();
   const { data: options = [] } = useResponseOptions();
 
   const toggleOption = (optionId: number) => {
@@ -40,38 +78,14 @@ export const ResponseOptionsField = ({
         </Text>
       ) : (
         <View style={styles.grid}>
-          {options.map((option) => {
-            const isSelected = value.includes(option.id);
-
-            return (
-              <Pressable
-                key={option.id}
-                onPress={() => toggleOption(option.id)}
-                style={({ pressed }) => [
-                  styles.chip,
-                  isSelected && styles.chipSelected,
-                  pressed && styles.chipPressed,
-                ]}
-              >
-                {isSelected && (
-                  <Ionicons
-                    name="checkmark"
-                    size={14}
-                    color={theme.colors.tint}
-                  />
-                )}
-                <Text
-                  variant="body"
-                  style={[
-                    styles.chipLabel,
-                    isSelected && styles.chipLabelSelected,
-                  ]}
-                >
-                  {option.label}
-                </Text>
-              </Pressable>
-            );
-          })}
+          {options.map((option) => (
+            <ResponseOptionChip
+              key={option.id}
+              label={option.label}
+              isSelected={value.includes(option.id)}
+              onPress={() => toggleOption(option.id)}
+            />
+          ))}
         </View>
       )}
       {!!error && (
@@ -103,20 +117,30 @@ const styles = StyleSheet.create((theme) => ({
     borderWidth: 1.5,
     borderColor: theme.colors.separator,
     backgroundColor: theme.colors.secondarySystemBackground,
-  },
-  chipSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tintAlpha08,
-  },
-  chipPressed: {
-    opacity: 0.7,
+    variants: {
+      selected: {
+        true: {
+          borderColor: theme.colors.tint,
+          backgroundColor: theme.colors.tintAlpha08,
+        },
+      },
+      pressed: {
+        true: {
+          opacity: 0.7,
+        },
+      },
+    },
   },
   chipLabel: {
     color: theme.colors.secondaryLabel,
-  },
-  chipLabelSelected: {
-    color: theme.colors.tint,
-    fontWeight: "600",
+    variants: {
+      selected: {
+        true: {
+          color: theme.colors.tint,
+          fontWeight: 600,
+        },
+      },
+    },
   },
   emptyText: {
     color: theme.colors.tertiaryLabel,

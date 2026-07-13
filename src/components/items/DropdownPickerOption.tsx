@@ -18,25 +18,25 @@ export const DropdownPickerOption = ({
 }: DropdownPickerOptionProps) => {
   const { theme } = useUnistyles();
 
+  styles.useVariants({
+    selected: isSelected,
+    pressed: false,
+  });
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected: isSelected }}
       onPress={onPress}
-      style={({ pressed }) => [
-        styles.optionRow,
-        isSelected && styles.optionRowSelected,
-        pressed && styles.optionRowPressed,
-      ]}
+      style={({ pressed }) => {
+        styles.useVariants({
+          selected: isSelected,
+          pressed,
+        });
+        return styles.optionRow;
+      }}
     >
-      <Text
-        variant="body"
-        style={[
-          styles.optionLabel,
-          { color: isSelected ? theme.colors.tint : theme.colors.label },
-        ]}
-        numberOfLines={2}
-      >
+      <Text variant="body" style={styles.optionLabel} numberOfLines={2}>
         {label}
       </Text>
       {isSelected && (
@@ -57,15 +57,29 @@ const styles = StyleSheet.create((theme) => ({
     gap: 10,
     borderWidth: 1,
     borderColor: theme.colors.separator,
-  },
-  optionRowSelected: {
-    backgroundColor: theme.colors.tintAlpha08,
-  },
-  optionRowPressed: {
-    backgroundColor: theme.colors.secondarySystemBackground,
+    variants: {
+      selected: {
+        true: {
+          backgroundColor: theme.colors.tintAlpha08,
+        },
+      },
+      pressed: {
+        true: {
+          backgroundColor: theme.colors.secondarySystemBackground,
+        },
+      },
+    },
   },
   optionLabel: {
     flex: 1,
     fontWeight: "500",
+    color: theme.colors.label,
+    variants: {
+      selected: {
+        true: {
+          color: theme.colors.tint,
+        },
+      },
+    },
   },
 }));

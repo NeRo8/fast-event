@@ -28,9 +28,11 @@ export const EventItem = ({
   const navigation = useNavigation<GlobalNativeStackNavigationProp<"Event">>();
 
   const statusConfig = STATUS_CONFIG[status];
-  const badgeStyle = status === "open" ? styles.badgeOpen : styles.badgeClosed;
-  const badgeTextStyle =
-    status === "open" ? styles.badgeTextOpen : styles.badgeTextClosed;
+
+  styles.useVariants({
+    status,
+    pressed: false,
+  });
 
   const handlePress = () => {
     Haptics.selectionAsync();
@@ -39,40 +41,47 @@ export const EventItem = ({
 
   return (
     <Pressable onPress={handlePress}>
-      {({ pressed }) => (
-        <View style={[styles.card, pressed && styles.cardPressed]}>
-          <View style={styles.headerRow}>
-            <Text
-              variant="subHeaderSmall"
-              style={styles.title}
-              numberOfLines={1}
-            >
-              {title}
-            </Text>
-            <View style={[styles.badge, badgeStyle]}>
-              <Text variant="labelSmall" style={badgeTextStyle}>
-                {statusConfig.label}
+      {({ pressed }) => {
+        styles.useVariants({
+          status,
+          pressed,
+        });
+
+        return (
+          <View style={styles.card}>
+            <View style={styles.headerRow}>
+              <Text
+                variant="subHeaderSmall"
+                style={styles.title}
+                numberOfLines={1}
+              >
+                {title}
+              </Text>
+              <View style={styles.badge}>
+                <Text variant="labelSmall" style={styles.badgeText}>
+                  {statusConfig.label}
+                </Text>
+              </View>
+            </View>
+
+            {!!description && (
+              <Text
+                variant="description"
+                style={styles.description}
+                numberOfLines={2}
+              >
+                {description}
+              </Text>
+            )}
+
+            <View style={styles.metaRow}>
+              <Text variant="labelSmall" style={styles.metaText}>
+                Created {formatDate(created_at)}
               </Text>
             </View>
           </View>
-
-          {!!description && (
-            <Text
-              variant="description"
-              style={styles.description}
-              numberOfLines={2}
-            >
-              {description}
-            </Text>
-          )}
-
-          <View style={styles.metaRow}>
-            <Text variant="labelSmall" style={styles.metaText}>
-              Created {formatDate(created_at)}
-            </Text>
-          </View>
-        </View>
-      )}
+        );
+      }}
     </Pressable>
   );
 };
@@ -133,9 +142,13 @@ const styles = StyleSheet.create((theme) => ({
     padding: 16,
     gap: 8,
     boxShadow: theme.colors.shadowCard,
-  },
-  cardPressed: {
-    opacity: 0.75,
+    variants: {
+      pressed: {
+        true: {
+          opacity: 0.75,
+        },
+      },
+    },
   },
   headerRow: {
     flexDirection: "row",
@@ -150,22 +163,30 @@ const styles = StyleSheet.create((theme) => ({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 20,
+    variants: {
+      status: {
+        open: {
+          backgroundColor: theme.colors.successMutedBg,
+        },
+        closed: {
+          backgroundColor: theme.colors.tertiarySystemFill,
+        },
+      },
+    },
   },
-  badgeOpen: {
-    backgroundColor: theme.colors.successMutedBg,
-  },
-  badgeClosed: {
-    backgroundColor: theme.colors.tertiarySystemFill,
-  },
-  badgeTextOpen: {
+  badgeText: {
     fontSize: 12,
     fontWeight: "600",
-    color: theme.colors.success,
-  },
-  badgeTextClosed: {
-    fontSize: 12,
-    fontWeight: "600",
-    color: theme.colors.secondaryLabel,
+    variants: {
+      status: {
+        open: {
+          color: theme.colors.success,
+        },
+        closed: {
+          color: theme.colors.secondaryLabel,
+        },
+      },
+    },
   },
   description: {
     color: theme.colors.secondaryLabel,

@@ -22,6 +22,11 @@ export const OrganizationItem = ({
 }: OrganizationItemProps) => {
   const { theme } = useUnistyles();
 
+  styles.useVariants({
+    selected: isSelected,
+    pressed: false,
+  });
+
   const handlePress = () => {
     Haptics.selectionAsync();
     onPress();
@@ -29,51 +34,47 @@ export const OrganizationItem = ({
 
   return (
     <Pressable onPress={handlePress}>
-      {({ pressed }) => (
-        <View
-          style={[
-            styles.row,
-            isSelected ? styles.rowSelected : styles.rowUnselected,
-            pressed && styles.rowPressed,
-          ]}
-        >
-          <View
-            style={[
-              styles.iconWrap,
-              isSelected ? styles.iconWrapSelected : styles.iconWrapDefault,
-            ]}
-          >
-            <Ionicons
-              name="business-outline"
-              size={22}
-              color={
-                isSelected ? theme.colors.onTint : theme.colors.secondaryLabel
-              }
-            />
-          </View>
+      {({ pressed }) => {
+        styles.useVariants({
+          selected: isSelected,
+          pressed,
+        });
 
-          <View style={styles.textBlock}>
-            <Text variant="subHeaderSmall">{name}</Text>
-            {!!location && (
-              <Text
-                variant="description"
-                style={styles.description}
-                numberOfLines={1}
-              >
-                {location}
-              </Text>
+        return (
+          <View style={styles.row}>
+            <View style={styles.iconWrap}>
+              <Ionicons
+                name="business-outline"
+                size={22}
+                color={
+                  isSelected ? theme.colors.onTint : theme.colors.secondaryLabel
+                }
+              />
+            </View>
+
+            <View style={styles.textBlock}>
+              <Text variant="subHeaderSmall">{name}</Text>
+              {!!location && (
+                <Text
+                  variant="description"
+                  style={styles.description}
+                  numberOfLines={1}
+                >
+                  {location}
+                </Text>
+              )}
+            </View>
+
+            {isSelected && (
+              <Ionicons
+                name="checkmark-circle"
+                size={24}
+                color={theme.colors.tint}
+              />
             )}
           </View>
-
-          {isSelected && (
-            <Ionicons
-              name="checkmark-circle"
-              size={24}
-              color={theme.colors.tint}
-            />
-          )}
-        </View>
-      )}
+        );
+      }}
     </Pressable>
   );
 };
@@ -135,16 +136,20 @@ const styles = StyleSheet.create((theme) => ({
     gap: 12,
     borderWidth: 2,
     boxShadow: theme.colors.shadowCard,
-  },
-  rowUnselected: {
     borderColor: theme.colors.transparent,
-  },
-  rowSelected: {
-    borderColor: theme.colors.tint,
-    boxShadow: theme.colors.shadowOrgSelected,
-  },
-  rowPressed: {
-    opacity: 0.75,
+    variants: {
+      selected: {
+        true: {
+          borderColor: theme.colors.tint,
+          boxShadow: theme.colors.shadowOrgSelected,
+        },
+      },
+      pressed: {
+        true: {
+          opacity: 0.75,
+        },
+      },
+    },
   },
   iconWrap: {
     width: 44,
@@ -153,12 +158,14 @@ const styles = StyleSheet.create((theme) => ({
     borderCurve: "continuous",
     alignItems: "center",
     justifyContent: "center",
-  },
-  iconWrapDefault: {
     backgroundColor: theme.colors.tertiarySystemBackground,
-  },
-  iconWrapSelected: {
-    backgroundColor: theme.colors.tint,
+    variants: {
+      selected: {
+        true: {
+          backgroundColor: theme.colors.tint,
+        },
+      },
+    },
   },
   textBlock: {
     flex: 1,

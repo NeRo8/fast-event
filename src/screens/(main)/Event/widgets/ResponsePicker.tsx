@@ -43,6 +43,7 @@ export const ResponsePicker = ({
         {options.map((option) => {
           const isSelected = selectedOptionId === option.id;
           const isLoading = pendingOptionId === option.id;
+          const optionColor = option.color || theme.colors.tint;
 
           return (
             <Pressable
@@ -51,26 +52,27 @@ export const ResponsePicker = ({
               disabled={isPending}
               style={({ pressed }) => [
                 styles.responseOption,
-                isSelected && styles.responseOptionSelected,
+                isSelected && {
+                  borderColor: optionColor,
+                  backgroundColor: `${optionColor}14`,
+                },
                 pressed && !isPending && styles.responseOptionPressed,
               ]}
             >
               {isLoading ? (
-                <ActivityIndicator size="small" color={theme.colors.tint} />
+                <ActivityIndicator size="small" color={optionColor} />
               ) : (
                 <Ionicons
-                  name={
-                    isSelected ? "checkmark-circle" : "ellipse-outline"
-                  }
+                  name={isSelected ? "checkmark-circle" : "ellipse-outline"}
                   size={22}
-                  color={isSelected ? theme.colors.tint : undefined}
+                  color={isSelected ? optionColor : optionColor}
                 />
               )}
               <Text
                 variant={isSelected ? "labelMedium" : "body"}
                 style={[
                   styles.responseOptionLabel,
-                  isSelected && styles.responseOptionLabelSelected,
+                  isSelected && { color: optionColor, fontWeight: "600" },
                 ]}
               >
                 {option.label}
@@ -111,18 +113,10 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.secondarySystemBackground,
     boxShadow: theme.colors.shadowCard,
   },
-  responseOptionSelected: {
-    borderColor: theme.colors.tint,
-    backgroundColor: theme.colors.tintAlpha08,
-  },
   responseOptionPressed: {
     opacity: 0.7,
   },
   responseOptionLabel: {
     color: theme.colors.secondaryLabel,
-  },
-  responseOptionLabelSelected: {
-    color: theme.colors.tint,
-    fontWeight: "600",
   },
 }));

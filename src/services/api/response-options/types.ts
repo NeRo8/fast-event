@@ -7,5 +7,5 @@ export type ResponseOption =
 
 export type CreateResponseOptionBody = Pick<
   components["schemas"]["ResponseOption"],
-  "label"
+  "label" | "color"
 >;
