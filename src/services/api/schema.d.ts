@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/auth/expo-send/": {
+    "/api/auth/google/": {
         parameters: {
             query?: never;
             header?: never;
@@ -13,14 +13,14 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["auth_expo_send_create"];
+        post: operations["auth_google_create"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
         trace?: never;
     };
-    "/api/auth/expo-tokens/": {
+    "/api/auth/login/": {
         parameters: {
             query?: never;
             header?: never;
@@ -29,8 +29,12 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["auth_expo_tokens_create"];
-        delete: operations["auth_expo_tokens_destroy"];
+        /**
+         * @description Takes a set of user credentials and returns an access and refresh JSON web
+         *     token pair to prove the authentication of those credentials.
+         */
+        post: operations["auth_login_create"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -52,6 +56,22 @@ export interface paths {
         patch: operations["auth_me_partial_update"];
         trace?: never;
     };
+    "/api/auth/push-token/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["auth_push_token_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/register/": {
         parameters: {
             query?: never;
@@ -62,26 +82,6 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["auth_register_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/token/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * @description Takes a set of user credentials and returns an access and refresh JSON web
-         *     token pair to prove the authentication of those credentials.
-         */
-        post: operations["auth_token_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -108,6 +108,136 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/event-templates/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["event_templates_retrieve"];
+        put: operations["event_templates_update"];
+        post?: never;
+        delete: operations["event_templates_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["event_templates_partial_update"];
+        trace?: never;
+    };
+    "/api/events/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["events_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/events/{id}/response/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Create or update the current user's single response to an event. */
+        post: operations["events_response_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Create or update the current user's single response to an event. */
+        patch: operations["events_response_partial_update"];
+        trace?: never;
+    };
+    "/api/events/{id}/responses/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["events_responses_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["groups_retrieve"];
+        put: operations["groups_update"];
+        post?: never;
+        delete: operations["groups_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["groups_partial_update"];
+        trace?: never;
+    };
+    "/api/groups/{id}/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["groups_events_list"];
+        put?: never;
+        post: operations["groups_events_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{id}/members/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["groups_members_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/groups/{id}/members/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["groups_members_create"];
+        delete: operations["groups_members_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organizations/": {
         parameters: {
             query?: never;
@@ -118,342 +248,6 @@ export interface paths {
         get: operations["organizations_list"];
         put?: never;
         post: operations["organizations_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/events/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_events_list"];
-        put?: never;
-        post: operations["organizations_events_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/events/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_events_retrieve"];
-        put: operations["organizations_events_update"];
-        post?: never;
-        delete: operations["organizations_events_destroy"];
-        options?: never;
-        head?: never;
-        patch: operations["organizations_events_partial_update"];
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/events/{id}/close/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_events_close_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/events/{id}/respond/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_events_respond_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_list"];
-        put?: never;
-        post: operations["organizations_groups_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/events/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_events_list"];
-        put?: never;
-        post: operations["organizations_groups_events_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/events/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_events_retrieve"];
-        put: operations["organizations_groups_events_update"];
-        post?: never;
-        delete: operations["organizations_groups_events_destroy"];
-        options?: never;
-        head?: never;
-        patch: operations["organizations_groups_events_partial_update"];
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/events/{id}/close/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_groups_events_close_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/events/{id}/respond/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_groups_events_respond_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/members/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_members_list"];
-        put?: never;
-        post: operations["organizations_groups_members_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/members/{user_id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["organizations_groups_members_destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/members/available/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_members_available_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{group_id}/permissions/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_permissions_retrieve"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/groups/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_groups_retrieve"];
-        put: operations["organizations_groups_update"];
-        post?: never;
-        delete: operations["organizations_groups_destroy"];
-        options?: never;
-        head?: never;
-        patch: operations["organizations_groups_partial_update"];
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/invitations/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_invitations_list"];
-        put?: never;
-        post: operations["organizations_invitations_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/invitations/{id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_invitations_retrieve"];
-        put?: never;
-        post?: never;
-        delete: operations["organizations_invitations_destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/invitations/{id}/accept/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_invitations_accept_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/invitations/{id}/decline/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["organizations_invitations_decline_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/members/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_members_list"];
-        put?: never;
-        post: operations["organizations_members_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/members/{user_id}/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete: operations["organizations_members_destroy"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/organizations/{org_id}/permissions/": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["organizations_permissions_retrieve"];
-        put?: never;
-        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -476,20 +270,30 @@ export interface paths {
         patch: operations["organizations_partial_update"];
         trace?: never;
     };
-    "/api/schema/": {
+    "/api/organizations/{id}/event-templates/": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /**
-         * @description OpenApi3 schema for this API. Format can be selected via content negotiation.
-         *
-         *     - YAML: application/vnd.oai.openapi
-         *     - JSON: application/vnd.oai.openapi+json
-         */
-        get: operations["schema_retrieve"];
+        get: operations["organizations_event_templates_list"];
+        put?: never;
+        post: operations["organizations_event_templates_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{id}/events/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_events_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -498,300 +302,278 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/organizations/{id}/groups/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_groups_list"];
+        put?: never;
+        post: operations["organizations_groups_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{id}/members/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_members_list"];
+        put?: never;
+        post: operations["organizations_members_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{id}/members/{user_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["organizations_members_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/organizations/{id}/response-options/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["organizations_response_options_list"];
+        put?: never;
+        post: operations["organizations_response_options_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/response-options/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["response_options_retrieve"];
+        put: operations["response_options_update"];
+        post?: never;
+        delete: operations["response_options_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["response_options_partial_update"];
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        /** @enum {unknown} */
-        BlankEnum: "";
+        AddGroupMember: {
+            /** @default member */
+            role: components["schemas"]["RoleEnum"];
+        };
+        AddOrganizationMember: {
+            /** Format: email */
+            email: string;
+            /** @default member */
+            role: components["schemas"]["RoleEnum"];
+        };
         Event: {
             readonly id: number;
             readonly group: number;
             title: string;
             description?: string;
-            readonly status: components["schemas"]["EventStatusEnum"];
             readonly created_by: number | null;
             /** Format: date-time */
             readonly created_at: string;
-            /** Format: date-time */
-            readonly closed_at: string | null;
-            readonly responses: components["schemas"]["EventResponse"][];
-        };
-        EventRequest: {
-            title: string;
-            description?: string;
+            readonly response_options: components["schemas"]["ResponseOption"][];
+            response_option_ids: number[];
+            readonly my_response: {
+                [key: string]: unknown;
+            } | null;
         };
         EventResponse: {
             readonly id: number;
-            readonly user: components["schemas"]["User"];
-            response: components["schemas"]["ResponseEnum"];
+            readonly user: components["schemas"]["MemberUser"];
+            response_option: number;
+            comment?: string;
             /** Format: date-time */
-            readonly responded_at: string;
-        };
-        EventResponseRequest: {
-            response: components["schemas"]["ResponseEnum"];
-        };
-        /**
-         * @description * `active` - Active
-         *     * `closed` - Closed
-         * @enum {string}
-         */
-        EventStatusEnum: "active" | "closed";
-        ExpoPushTokenRegisterRequest: {
-            token: string;
-            platform?: components["schemas"]["PlatformEnum"] | components["schemas"]["BlankEnum"];
-        };
-        ExpoPushTokenResponse: {
-            readonly id: number;
-            platform?: components["schemas"]["PlatformEnum"] | components["schemas"]["BlankEnum"];
+            readonly created_at: string;
             /** Format: date-time */
             readonly updated_at: string;
         };
+        EventTemplate: {
+            readonly id: number;
+            readonly organization: number;
+            title: string;
+            description?: string;
+            readonly created_by: number | null;
+            /** Format: date-time */
+            readonly created_at: string;
+            readonly response_options: components["schemas"]["ResponseOption"][];
+            response_option_ids: number[];
+        };
+        GoogleAuth: {
+            id_token: string;
+        };
         Group: {
             readonly id: number;
-            name: string;
             readonly organization: number;
+            name: string;
             description?: string;
             /** Format: date-time */
             readonly created_at: string;
         };
         GroupMembership: {
             readonly id: number;
-            readonly user: components["schemas"]["User"];
-            user_id: number;
-            role?: components["schemas"]["GroupMembershipRoleEnum"];
+            readonly user: components["schemas"]["MemberUser"];
+            role?: components["schemas"]["RoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;
         };
-        GroupMembershipRequest: {
-            user_id: number;
-            role?: components["schemas"]["GroupMembershipRoleEnum"];
-        };
-        /**
-         * @description * `manager` - Manager
-         *     * `worker` - Worker
-         * @enum {string}
-         */
-        GroupMembershipRoleEnum: "manager" | "worker";
-        GroupPermissionFlags: {
-            edit: boolean;
-            delete: boolean;
-            create_event: boolean;
-            invite_members: boolean;
-            remove_members: boolean;
-        };
-        GroupPermissions: {
-            group_id: number;
-            group_name: string;
-            organization_id: number;
-            role: components["schemas"]["GroupPermissionsRoleEnum"];
-            permissions: components["schemas"]["GroupPermissionFlags"];
-        };
-        /**
-         * @description * `manager` - manager
-         *     * `worker` - worker
-         *     * `superuser` - superuser
-         * @enum {string}
-         */
-        GroupPermissionsRoleEnum: "manager" | "worker" | "superuser";
-        GroupRequest: {
-            name: string;
-            description?: string;
-        };
-        Invitation: {
+        MemberUser: {
             readonly id: number;
-            readonly organization: number;
-            readonly invited_by: number | null;
             /** Format: email */
             email: string;
-            role?: components["schemas"]["RoleD14Enum"];
-            readonly status: components["schemas"]["InvitationStatusEnum"];
-            /** Format: date-time */
-            readonly created_at: string;
-            /** Format: date-time */
-            readonly accepted_at: string | null;
+            first_name?: string;
+            last_name?: string;
+            phone_number?: string;
         };
-        InvitationRequest: {
-            /** Format: email */
-            email: string;
-            role?: components["schemas"]["RoleD14Enum"];
-        };
-        /**
-         * @description * `pending` - Pending
-         *     * `accepted` - Accepted
-         *     * `declined` - Declined
-         * @enum {string}
-         */
-        InvitationStatusEnum: "pending" | "accepted" | "declined";
         Organization: {
             readonly id: number;
             name: string;
-            description?: string;
+            location?: string;
+            contact_info?: string;
             readonly created_by: number | null;
             /** Format: date-time */
             readonly created_at: string;
         };
         OrganizationMembership: {
             readonly id: number;
-            readonly user: components["schemas"]["User"];
-            user_id: number;
-            role?: components["schemas"]["RoleD14Enum"];
+            readonly user: components["schemas"]["MemberUser"];
+            role?: components["schemas"]["RoleEnum"];
             /** Format: date-time */
             readonly joined_at: string;
         };
-        OrganizationMembershipRequest: {
-            user_id: number;
-            role?: components["schemas"]["RoleD14Enum"];
+        PatchedEventResponse: {
+            readonly id?: number;
+            readonly user?: components["schemas"]["MemberUser"];
+            response_option?: number;
+            comment?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
+            /** Format: date-time */
+            readonly updated_at?: string;
         };
-        OrganizationPermissionFlags: {
-            edit: boolean;
-            delete: boolean;
-            create_group: boolean;
-            invite_members: boolean;
-            remove_members: boolean;
-        };
-        OrganizationPermissions: {
-            organization_id: number;
-            organization_name: string;
-            role: components["schemas"]["OrganizationPermissionsRoleEnum"];
-            permissions: components["schemas"]["OrganizationPermissionFlags"];
-        };
-        /**
-         * @description * `org_admin` - org_admin
-         *     * `worker` - worker
-         *     * `superuser` - superuser
-         * @enum {string}
-         */
-        OrganizationPermissionsRoleEnum: "org_admin" | "worker" | "superuser";
-        OrganizationRequest: {
-            name: string;
-            description?: string;
-        };
-        PatchedEventRequest: {
+        PatchedEventTemplate: {
+            readonly id?: number;
+            readonly organization?: number;
             title?: string;
             description?: string;
+            readonly created_by?: number | null;
+            /** Format: date-time */
+            readonly created_at?: string;
+            readonly response_options?: components["schemas"]["ResponseOption"][];
+            response_option_ids?: number[];
         };
-        PatchedGroupRequest: {
+        PatchedGroup: {
+            readonly id?: number;
+            readonly organization?: number;
             name?: string;
             description?: string;
+            /** Format: date-time */
+            readonly created_at?: string;
         };
-        PatchedOrganizationRequest: {
+        PatchedOrganization: {
+            readonly id?: number;
             name?: string;
-            description?: string;
+            location?: string;
+            contact_info?: string;
+            readonly created_by?: number | null;
+            /** Format: date-time */
+            readonly created_at?: string;
         };
-        PatchedUserRequest: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username?: string;
-            /**
-             * Email address
-             * Format: email
-             */
-            email?: string;
+        PatchedResponseOption: {
+            readonly id?: number;
+            readonly organization?: number;
+            label?: string;
+            readonly created_by?: number | null;
+            /** Format: date-time */
+            readonly created_at?: string;
+        };
+        PatchedUser: {
+            readonly id?: number;
+            /** Format: email */
+            readonly email?: string;
             first_name?: string;
             last_name?: string;
             phone_number?: string;
-            /** Format: binary */
-            avatar?: string;
+            /** Format: date-time */
+            readonly date_joined?: string;
         };
-        /**
-         * @description * `ios` - iOS
-         *     * `android` - Android
-         *     * `web` - Web
-         * @enum {string}
-         */
-        PlatformEnum: "ios" | "android" | "web";
+        PushToken: {
+            expo_push_token: string;
+        };
         Register: {
             readonly id: number;
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            /**
-             * Email address
-             * Format: email
-             */
-            email?: string;
-            first_name?: string;
-            last_name?: string;
-            phone_number?: string;
-            /** Format: uri */
-            avatar?: string;
-        };
-        RegisterRequest: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            /**
-             * Email address
-             * Format: email
-             */
-            email?: string;
-            first_name?: string;
-            last_name?: string;
-            phone_number?: string;
-            /** Format: binary */
-            avatar?: string;
+            /** Format: email */
+            email: string;
             password: string;
+            first_name?: string;
+            last_name?: string;
+            phone_number?: string;
+        };
+        ResponseOption: {
+            readonly id: number;
+            readonly organization: number;
+            label: string;
+            readonly created_by: number | null;
+            /** Format: date-time */
+            readonly created_at: string;
         };
         /**
-         * @description * `arrivingNow` - Arriving now
-         *     * `onMyWay` - On my way
-         *     * `willArriveInAHour` - Will arrive in a hour
-         *     * `willArriveInALongTime` - Will arrive in a long time
-         *     * `reject` - Reject
+         * @description * `admin` - Admin
+         *     * `member` - Member
          * @enum {string}
          */
-        ResponseEnum: "arrivingNow" | "onMyWay" | "willArriveInAHour" | "willArriveInALongTime" | "reject";
-        /**
-         * @description * `org_admin` - Organization Administrator
-         *     * `worker` - Worker
-         * @enum {string}
-         */
-        RoleD14Enum: "org_admin" | "worker";
-        SendNotificationRequest: {
-            token: string;
-            title: string;
-            body: string;
-        };
+        RoleEnum: "admin" | "member";
         TokenObtainPair: {
+            email: string;
+            password: string;
             readonly access: string;
             readonly refresh: string;
         };
-        TokenObtainPairRequest: {
-            username: string;
-            password: string;
-        };
         TokenRefresh: {
             readonly access: string;
-        };
-        TokenRefreshRequest: {
             refresh: string;
         };
         User: {
             readonly id: number;
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            /**
-             * Email address
-             * Format: email
-             */
-            email?: string;
+            /** Format: email */
+            readonly email: string;
             first_name?: string;
             last_name?: string;
             phone_number?: string;
-            /** Format: uri */
-            avatar?: string;
-        };
-        UserRequest: {
-            /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
-            username: string;
-            /**
-             * Email address
-             * Format: email
-             */
-            email?: string;
-            first_name?: string;
-            last_name?: string;
-            phone_number?: string;
-            /** Format: binary */
-            avatar?: string;
+            /** Format: date-time */
+            readonly date_joined: string;
         };
     };
     responses: never;
@@ -802,7 +584,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    auth_expo_send_create: {
+    auth_google_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -811,9 +593,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["SendNotificationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["SendNotificationRequest"];
-                "multipart/form-data": components["schemas"]["SendNotificationRequest"];
+                "application/json": components["schemas"]["GoogleAuth"];
+                "application/x-www-form-urlencoded": components["schemas"]["GoogleAuth"];
+                "multipart/form-data": components["schemas"]["GoogleAuth"];
             };
         };
         responses: {
@@ -822,14 +604,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        ticket_id?: string;
-                    };
+                    "application/json": components["schemas"]["User"];
                 };
             };
         };
     };
-    auth_expo_tokens_create: {
+    auth_login_create: {
         parameters: {
             query?: never;
             header?: never;
@@ -838,9 +618,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["ExpoPushTokenRegisterRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["ExpoPushTokenRegisterRequest"];
-                "multipart/form-data": components["schemas"]["ExpoPushTokenRegisterRequest"];
+                "application/json": components["schemas"]["TokenObtainPair"];
+                "application/x-www-form-urlencoded": components["schemas"]["TokenObtainPair"];
+                "multipart/form-data": components["schemas"]["TokenObtainPair"];
             };
         };
         responses: {
@@ -849,26 +629,8 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ExpoPushTokenResponse"];
+                    "application/json": components["schemas"]["TokenObtainPair"];
                 };
-            };
-        };
-    };
-    auth_expo_tokens_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -898,11 +660,11 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody: {
+        requestBody?: {
             content: {
-                "application/json": components["schemas"]["UserRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["UserRequest"];
-                "multipart/form-data": components["schemas"]["UserRequest"];
+                "application/json": components["schemas"]["User"];
+                "application/x-www-form-urlencoded": components["schemas"]["User"];
+                "multipart/form-data": components["schemas"]["User"];
             };
         };
         responses: {
@@ -925,9 +687,9 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedUserRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedUserRequest"];
-                "multipart/form-data": components["schemas"]["PatchedUserRequest"];
+                "application/json": components["schemas"]["PatchedUser"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedUser"];
+                "multipart/form-data": components["schemas"]["PatchedUser"];
             };
         };
         responses: {
@@ -941,6 +703,30 @@ export interface operations {
             };
         };
     };
+    auth_push_token_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PushToken"];
+                "application/x-www-form-urlencoded": components["schemas"]["PushToken"];
+                "multipart/form-data": components["schemas"]["PushToken"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     auth_register_create: {
         parameters: {
             query?: never;
@@ -950,9 +736,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RegisterRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["RegisterRequest"];
-                "multipart/form-data": components["schemas"]["RegisterRequest"];
+                "application/json": components["schemas"]["Register"];
+                "application/x-www-form-urlencoded": components["schemas"]["Register"];
+                "multipart/form-data": components["schemas"]["Register"];
             };
         };
         responses: {
@@ -966,31 +752,6 @@ export interface operations {
             };
         };
     };
-    auth_token_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TokenObtainPairRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["TokenObtainPairRequest"];
-                "multipart/form-data": components["schemas"]["TokenObtainPairRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TokenObtainPair"];
-                };
-            };
-        };
-    };
     auth_token_refresh_create: {
         parameters: {
             query?: never;
@@ -1000,9 +761,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["TokenRefreshRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["TokenRefreshRequest"];
-                "multipart/form-data": components["schemas"]["TokenRefreshRequest"];
+                "application/json": components["schemas"]["TokenRefresh"];
+                "application/x-www-form-urlencoded": components["schemas"]["TokenRefresh"];
+                "multipart/form-data": components["schemas"]["TokenRefresh"];
             };
         };
         responses: {
@@ -1013,6 +774,410 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["TokenRefresh"];
                 };
+            };
+        };
+    };
+    event_templates_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventTemplate"];
+                };
+            };
+        };
+    };
+    event_templates_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventTemplate"];
+                "multipart/form-data": components["schemas"]["EventTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventTemplate"];
+                };
+            };
+        };
+    };
+    event_templates_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    event_templates_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEventTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventTemplate"];
+                "multipart/form-data": components["schemas"]["PatchedEventTemplate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventTemplate"];
+                };
+            };
+        };
+    };
+    events_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"];
+                };
+            };
+        };
+    };
+    events_response_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventResponse"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventResponse"];
+                "multipart/form-data": components["schemas"]["EventResponse"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"];
+                };
+            };
+        };
+    };
+    events_response_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedEventResponse"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventResponse"];
+                "multipart/form-data": components["schemas"]["PatchedEventResponse"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"];
+                };
+            };
+        };
+    };
+    events_responses_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventResponse"][];
+                };
+            };
+        };
+    };
+    groups_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    groups_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Group"];
+                "application/x-www-form-urlencoded": components["schemas"]["Group"];
+                "multipart/form-data": components["schemas"]["Group"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    groups_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    groups_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedGroup"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedGroup"];
+                "multipart/form-data": components["schemas"]["PatchedGroup"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    groups_events_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"][];
+                };
+            };
+        };
+    };
+    groups_events_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Event"];
+                "application/x-www-form-urlencoded": components["schemas"]["Event"];
+                "multipart/form-data": components["schemas"]["Event"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"];
+                };
+            };
+        };
+    };
+    groups_members_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"][];
+                };
+            };
+        };
+    };
+    groups_members_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AddGroupMember"];
+                "application/x-www-form-urlencoded": components["schemas"]["AddGroupMember"];
+                "multipart/form-data": components["schemas"]["AddGroupMember"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GroupMembership"];
+                };
+            };
+        };
+    };
+    groups_members_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1044,9 +1209,9 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OrganizationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["OrganizationRequest"];
-                "multipart/form-data": components["schemas"]["OrganizationRequest"];
+                "application/json": components["schemas"]["Organization"];
+                "application/x-www-form-urlencoded": components["schemas"]["Organization"];
+                "multipart/form-data": components["schemas"]["Organization"];
             };
         };
         responses: {
@@ -1060,926 +1225,12 @@ export interface operations {
             };
         };
     };
-    organizations_events_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"][];
-                };
-            };
-        };
-    };
-    organizations_events_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_events_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_events_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_events_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_events_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedEventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventRequest"];
-                "multipart/form-data": components["schemas"]["PatchedEventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_events_close_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_events_respond_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"][];
-                };
-            };
-        };
-    };
-    organizations_groups_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GroupRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["GroupRequest"];
-                "multipart/form-data": components["schemas"]["GroupRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"][];
-                };
-            };
-        };
-    };
-    organizations_groups_events_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_groups_events_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedEventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedEventRequest"];
-                "multipart/form-data": components["schemas"]["PatchedEventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_close_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_events_respond_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["EventRequest"];
-                "multipart/form-data": components["schemas"]["EventRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Event"];
-                };
-            };
-        };
-    };
-    organizations_groups_members_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupMembership"][];
-                };
-            };
-        };
-    };
-    organizations_groups_members_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GroupMembershipRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["GroupMembershipRequest"];
-                "multipart/form-data": components["schemas"]["GroupMembershipRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupMembership"];
-                };
-            };
-        };
-    };
-    organizations_groups_members_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-                user_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_groups_members_available_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrganizationMembership"][];
-                };
-            };
-        };
-    };
-    organizations_groups_permissions_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                group_id: number;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["GroupPermissions"];
-                };
-            };
-        };
-    };
-    organizations_groups_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    organizations_groups_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["GroupRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["GroupRequest"];
-                "multipart/form-data": components["schemas"]["GroupRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    organizations_groups_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_groups_partial_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "application/json": components["schemas"]["PatchedGroupRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedGroupRequest"];
-                "multipart/form-data": components["schemas"]["PatchedGroupRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Group"];
-                };
-            };
-        };
-    };
-    organizations_invitations_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"][];
-                };
-            };
-        };
-    };
-    organizations_invitations_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_invitations_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_invitations_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_invitations_accept_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_invitations_decline_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InvitationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["InvitationRequest"];
-                "multipart/form-data": components["schemas"]["InvitationRequest"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["Invitation"];
-                };
-            };
-        };
-    };
-    organizations_members_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrganizationMembership"][];
-                };
-            };
-        };
-    };
-    organizations_members_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["OrganizationMembershipRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["OrganizationMembershipRequest"];
-                "multipart/form-data": components["schemas"]["OrganizationMembershipRequest"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrganizationMembership"];
-                };
-            };
-        };
-    };
-    organizations_members_destroy: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-                user_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No response body */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    organizations_permissions_retrieve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                org_id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OrganizationPermissions"];
-                };
-            };
-        };
-    };
     organizations_retrieve: {
         parameters: {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
@@ -2000,15 +1251,15 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["OrganizationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["OrganizationRequest"];
-                "multipart/form-data": components["schemas"]["OrganizationRequest"];
+                "application/json": components["schemas"]["Organization"];
+                "application/x-www-form-urlencoded": components["schemas"]["Organization"];
+                "multipart/form-data": components["schemas"]["Organization"];
             };
         };
         responses: {
@@ -2027,7 +1278,7 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
@@ -2047,15 +1298,15 @@ export interface operations {
             query?: never;
             header?: never;
             path: {
-                id: string;
+                id: number;
             };
             cookie?: never;
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["PatchedOrganizationRequest"];
-                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganizationRequest"];
-                "multipart/form-data": components["schemas"]["PatchedOrganizationRequest"];
+                "application/json": components["schemas"]["PatchedOrganization"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedOrganization"];
+                "multipart/form-data": components["schemas"]["PatchedOrganization"];
             };
         };
         responses: {
@@ -2069,14 +1320,13 @@ export interface operations {
             };
         };
     };
-    schema_retrieve: {
+    organizations_event_templates_list: {
         parameters: {
-            query?: {
-                format?: "json" | "yaml";
-                lang?: "af" | "ar" | "ar-dz" | "ast" | "az" | "be" | "bg" | "bn" | "br" | "bs" | "ca" | "ckb" | "cs" | "cy" | "da" | "de" | "dsb" | "el" | "en" | "en-au" | "en-gb" | "eo" | "es" | "es-ar" | "es-co" | "es-mx" | "es-ni" | "es-ve" | "et" | "eu" | "fa" | "fi" | "fr" | "fy" | "ga" | "gd" | "gl" | "he" | "hi" | "hr" | "hsb" | "hu" | "hy" | "ia" | "id" | "ig" | "io" | "is" | "it" | "ja" | "ka" | "kab" | "kk" | "km" | "kn" | "ko" | "ky" | "lb" | "lt" | "lv" | "mk" | "ml" | "mn" | "mr" | "ms" | "my" | "nb" | "ne" | "nl" | "nn" | "os" | "pa" | "pl" | "pt" | "pt-br" | "ro" | "ru" | "sk" | "sl" | "sq" | "sr" | "sr-latn" | "sv" | "sw" | "ta" | "te" | "tg" | "th" | "tk" | "tr" | "tt" | "udm" | "uk" | "ur" | "uz" | "vi" | "zh-hans" | "zh-hant";
-            };
+            query?: never;
             header?: never;
-            path?: never;
+            path: {
+                id: number;
+            };
             cookie?: never;
         };
         requestBody?: never;
@@ -2086,18 +1336,315 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/vnd.oai.openapi": {
-                        [key: string]: unknown;
-                    };
-                    "application/yaml": {
-                        [key: string]: unknown;
-                    };
-                    "application/vnd.oai.openapi+json": {
-                        [key: string]: unknown;
-                    };
-                    "application/json": {
-                        [key: string]: unknown;
-                    };
+                    "application/json": components["schemas"]["EventTemplate"][];
+                };
+            };
+        };
+    };
+    organizations_event_templates_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventTemplate"];
+                "application/x-www-form-urlencoded": components["schemas"]["EventTemplate"];
+                "multipart/form-data": components["schemas"]["EventTemplate"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EventTemplate"];
+                };
+            };
+        };
+    };
+    organizations_events_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Event"][];
+                };
+            };
+        };
+    };
+    organizations_groups_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"][];
+                };
+            };
+        };
+    };
+    organizations_groups_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["Group"];
+                "application/x-www-form-urlencoded": components["schemas"]["Group"];
+                "multipart/form-data": components["schemas"]["Group"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Group"];
+                };
+            };
+        };
+    };
+    organizations_members_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationMembership"][];
+                };
+            };
+        };
+    };
+    organizations_members_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddOrganizationMember"];
+                "application/x-www-form-urlencoded": components["schemas"]["AddOrganizationMember"];
+                "multipart/form-data": components["schemas"]["AddOrganizationMember"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationMembership"];
+                };
+            };
+        };
+    };
+    organizations_members_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                user_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    organizations_response_options_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseOption"][];
+                };
+            };
+        };
+    };
+    organizations_response_options_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResponseOption"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResponseOption"];
+                "multipart/form-data": components["schemas"]["ResponseOption"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseOption"];
+                };
+            };
+        };
+    };
+    response_options_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseOption"];
+                };
+            };
+        };
+    };
+    response_options_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResponseOption"];
+                "application/x-www-form-urlencoded": components["schemas"]["ResponseOption"];
+                "multipart/form-data": components["schemas"]["ResponseOption"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseOption"];
+                };
+            };
+        };
+    };
+    response_options_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    response_options_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedResponseOption"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedResponseOption"];
+                "multipart/form-data": components["schemas"]["PatchedResponseOption"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResponseOption"];
                 };
             };
         };

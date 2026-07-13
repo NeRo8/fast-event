@@ -5,16 +5,15 @@ import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import type { EventResponse } from "@services/api/events/types";
+import type { EventDetail } from "@services/api/events/types";
 
 import { formatDate } from "@utils/format";
 
 type EventHeaderCardProps = {
-  event: EventResponse;
-  isActive: boolean;
+  event: EventDetail;
 };
 
-export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
+export const EventHeaderCard = ({ event }: EventHeaderCardProps) => {
   const { theme } = useUnistyles();
 
   return (
@@ -23,19 +22,6 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
         <Text variant="headerSmall" style={styles.title}>
           {event.title}
         </Text>
-        <View
-          style={[
-            styles.badge,
-            isActive ? styles.badgeActive : styles.badgeClosed,
-          ]}
-        >
-          <Text
-            variant="labelSmall"
-            style={[isActive ? styles.badgeTextActive : styles.badgeTextClosed]}
-          >
-            {isActive ? "Active" : "Closed"}
-          </Text>
-        </View>
       </View>
 
       {!!event.description && (
@@ -54,19 +40,6 @@ export const EventHeaderCard = ({ event, isActive }: EventHeaderCardProps) => {
           Created {formatDate(event.created_at)}
         </Text>
       </View>
-
-      {!!event.closed_at && (
-        <View style={styles.metaRow}>
-          <Ionicons
-            name="lock-closed-outline"
-            size={15}
-            color={theme.colors.tertiaryLabel}
-          />
-          <Text variant="description" style={styles.metaText}>
-            Closed {formatDate(event.closed_at)}
-          </Text>
-        </View>
-      )}
     </View>
   );
 };
@@ -88,24 +61,6 @@ const styles = StyleSheet.create((theme) => ({
   title: {
     flex: 1,
     lineHeight: 26,
-  },
-  badge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 20,
-    marginTop: 2,
-  },
-  badgeActive: {
-    backgroundColor: theme.colors.successMutedBg,
-  },
-  badgeClosed: {
-    backgroundColor: theme.colors.tertiarySystemFill,
-  },
-  badgeTextActive: {
-    color: theme.colors.success,
-  },
-  badgeTextClosed: {
-    color: theme.colors.secondaryLabel,
   },
   description: {
     color: theme.colors.secondaryLabel,

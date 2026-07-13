@@ -15,7 +15,7 @@ export const useDeviceRegistration = () => {
       if (status !== "granted") return;
 
       const token = await getPushToken();
-      registerDevice({ token });
+      registerDevice({ expo_push_token: token });
     };
 
     register();

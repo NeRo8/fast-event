@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+
 import { FlatList, ListRenderItemInfo, Pressable, View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -13,28 +15,29 @@ import { SelectableMemberItem } from "@components/items/SelectableMemberItem";
 import { Picker } from "@components/pickers/Picker";
 import { Text } from "@components/Text";
 
-import { useInviteGroupMember } from "@services/api/groups/mutations";
-import { useAvailableGroupMembers } from "@services/api/groups/queries";
-import { GroupMembershipRoleEnum } from "@services/api/groups/types";
+import { useAddGroupMember } from "@services/api/groups/mutations";
+import { useGroupMembers } from "@services/api/groups/queries";
+import { RoleEnum } from "@services/api/groups/types";
+import { useOrgMembers } from "@services/api/organizations/queries";
 import { OrgMember } from "@services/api/organizations/types";
 
 type AddMemberToGroupFormValues = {
   userId: number;
-  role: GroupMembershipRoleEnum;
+  role: RoleEnum;
 };
 
 const schema: yup.ObjectSchema<AddMemberToGroupFormValues> = yup
   .object({
     userId: yup.number().required("User is required"),
     role: yup
-      .mixed<GroupMembershipRoleEnum>()
-      .oneOf(["manager", "worker"])
+      .mixed<RoleEnum>()
+      .oneOf(["admin", "member"])
       .required("Role is required"),
   })
   .required();
 
 const defaultValues: Partial<AddMemberToGroupFormValues> = {
-  role: "worker",
+  role: "member",
 };
 
 const resolver = yupResolver(schema);
@@ -42,8 +45,17 @@ const resolver = yupResolver(schema);
 export const AddMemberToGroupForm = () => {
   const navigation = useNavigation();
   const insets = useSafeAreaInsets();
-  const { mutateAsync: inviteGroupMember, isPending } = useInviteGroupMember();
-  const { data: availableGroupMembers } = useAvailableGroupMembers();
+  const { mutateAsync: addGroupMember, isPending } = useAddGroupMember();
+  const { data: orgMembers } = useOrgMembers();
+  const { data: groupMembers } = useGroupMembers();
+
+  const availableMembers = useMemo(() => {
+    if (!orgMembers) return [];
+    const groupMemberIds = new Set(
+      (groupMembers ?? []).map((member) => member.user.id),
+    );
+    return orgMembers.filter((member) => !groupMemberIds.has(member.user.id));
+  }, [orgMembers, groupMembers]);
 
   const {
     control,
@@ -61,9 +73,9 @@ export const AddMemberToGroupForm = () => {
   const onSubmit = async (data: AddMemberToGroupFormValues) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     try {
-      await inviteGroupMember({
-        user_id: data.userId,
-        role: data.role,
+      await addGroupMember({
+        userId: data.userId,
+        body: { role: data.role },
       });
 
       navigation.goBack();
@@ -84,7 +96,7 @@ export const AddMemberToGroupForm = () => {
         <SelectableMemberItem
           firstName={item.user.first_name}
           lastName={item.user.last_name}
-          username={item.user.username}
+          email={item.user.email}
           joined_at={item.joined_at}
           role={item.role}
           isSelected={isSelected}
@@ -96,7 +108,7 @@ export const AddMemberToGroupForm = () => {
   return (
     <View style={styles.container}>
       <FlatList
-        data={availableGroupMembers}
+        data={availableMembers}
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
@@ -115,8 +127,8 @@ export const AddMemberToGroupForm = () => {
             <Picker
               label="Select a role"
               data={[
-                { label: "Worker", value: "worker" },
-                { label: "Manager", value: "manager" },
+                { label: "Member", value: "member" },
+                { label: "Admin", value: "admin" },
               ]}
               selectedValue={value}
               onValueChange={onChange}

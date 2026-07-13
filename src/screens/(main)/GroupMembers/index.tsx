@@ -12,13 +12,11 @@ import { GroupMembersCompositeScreenProps } from "@navigations/types";
 import { useGroupMembers } from "@services/api/groups/queries";
 import { GroupMember } from "@services/api/groups/types";
 
-import { useGroupPermissionsSelector } from "@store/AppStore";
-
 const renderItem = ({ item }: ListRenderItemInfo<GroupMember>) => (
   <MemberItem
     firstName={item.user.first_name}
     lastName={item.user.last_name}
-    username={item.user.username}
+    email={item.user.email}
     joined_at={item.joined_at}
     role={item.role}
     phoneNumber={item.user.phone_number}
@@ -38,7 +36,6 @@ const EmptyState = () => (
 export const GroupMembersScreen = ({
   navigation,
 }: GroupMembersCompositeScreenProps) => {
-  const permissions = useGroupPermissionsSelector();
   const { data: members, isLoading, refetch, isRefetching } = useGroupMembers();
 
   const handleAddMember = () => navigation.navigate("AddMemberToGroupModal");
@@ -62,9 +59,7 @@ export const GroupMembersScreen = ({
         refreshing={isRefetching}
         onRefresh={refetch}
       />
-      {permissions.invite_members && (
-        <FloatActionButton onPress={handleAddMember} />
-      )}
+      <FloatActionButton onPress={handleAddMember} />
     </>
   );
 };

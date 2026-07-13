@@ -8,8 +8,8 @@ import { EventResponseItem } from "@components/items/EventResponseItem";
 
 import { EventScreenProps } from "@navigations/types";
 
-import { useEvent } from "@services/api/events/queries";
-import type { EventResponseItem as EventResponseItemType } from "@services/api/events/types";
+import { useEvent, useEventResponses } from "@services/api/events/queries";
+import type { EventResponse } from "@services/api/events/types";
 import { useProfile } from "@services/api/profile/queries";
 
 import { EventDetailSkeleton } from "./widgets/EventDetailSkeleton";
@@ -24,33 +24,51 @@ const EmptyState = () => (
   />
 );
 
-const renderItem = ({ item }: ListRenderItemInfo<EventResponseItemType>) => (
-  <EventResponseItem {...item} />
-);
-
 export const EventScreen = ({ route }: EventScreenProps) => {
   const { eventId } = route.params;
   const { data: event, refetch, isRefetching } = useEvent(eventId);
+  const {
+    data: responses,
+    refetch: refetchResponses,
+    isRefetching: isRefetchingResponses,
+  } = useEventResponses(eventId);
   const { data: profile } = useProfile();
 
-  const isActive = event?.status === "active";
-  const myResponse = event?.responses?.find((r) => r.user.id === profile?.id);
+  const myResponse = responses?.find((r) => r.user.id === profile?.id);
 
   if (!event) return <EventDetailSkeleton />;
 
+  const getResponseLabel = (responseOptionId: number) =>
+    event.response_options.find((option) => option.id === responseOptionId)
+      ?.label ?? "Unknown";
+
+  const renderItem = ({ item }: ListRenderItemInfo<EventResponse>) => (
+    <EventResponseItem
+      response={item}
+      responseLabel={getResponseLabel(item.response_option)}
+    />
+  );
+
+  const handleRefresh = () => {
+    refetch();
+    refetchResponses();
+  };
+
   return (
     <ItemList
-      data={event.responses}
+      data={responses}
       keyExtractor={(item) => String(item.id)}
       renderItem={renderItem}
-      refreshing={isRefetching}
-      onRefresh={refetch}
+      refreshing={isRefetching || isRefetchingResponses}
+      onRefresh={handleRefresh}
       ListHeaderComponent={
         <View style={styles.header}>
-          <EventHeaderCard event={event} isActive={isActive} />
-          {isActive && (
-            <ResponsePicker myResponse={myResponse} eventId={eventId} />
-          )}
+          <EventHeaderCard event={event} />
+          <ResponsePicker
+            options={event.response_options}
+            selectedOptionId={myResponse?.response_option}
+            eventId={eventId}
+          />
         </View>
       }
       ListEmptyComponent={EmptyState}

@@ -1,7 +1,8 @@
 import api from "../client";
 
 import type {
-  AvailableGroupMembersListResponse,
+  AddGroupMemberBody,
+  AddGroupMemberResponse,
   CreateEventBody,
   CreateEventResponse,
   CreateGroupBody,
@@ -9,8 +10,6 @@ import type {
   GroupMembersListResponse,
   GroupResponse,
   GroupsListResponse,
-  InviteGroupMemberBody,
-  RemoveGroupMemberResponse,
 } from "./types";
 
 export const getGroups = async (organizationId: number) => {
@@ -20,29 +19,21 @@ export const getGroups = async (organizationId: number) => {
   return data;
 };
 
-export const getGroup = async (organizationId: number, groupId: number) => {
-  const { data } = await api.get<GroupResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/`,
-  );
+export const getGroup = async (groupId: number) => {
+  const { data } = await api.get<GroupResponse>(`/groups/${groupId}/`);
   return data;
 };
 
-export const getGroupEvents = async (
-  organizationId: number,
-  groupId: number,
-) => {
+export const getGroupEvents = async (groupId: number) => {
   const { data } = await api.get<GroupEventsListResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/events/`,
+    `/groups/${groupId}/events/`,
   );
   return data;
 };
 
-export const getGroupMembers = async (
-  organizationId: number,
-  groupId: number,
-) => {
+export const getGroupMembers = async (groupId: number) => {
   const { data } = await api.get<GroupMembersListResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/members/`,
+    `/groups/${groupId}/members/`,
   );
   return data;
 };
@@ -59,49 +50,27 @@ export const createGroup = async (
   return data;
 };
 
-export const createEvent = async (
-  organizationId: number,
-  groupId: number,
-  body: CreateEventBody,
-) => {
+export const createEvent = async (groupId: number, body: CreateEventBody) => {
   const { data } = await api.post<CreateEventResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/events/`,
+    `/groups/${groupId}/events/`,
     body,
   );
 
   return data;
 };
 
-export const inviteGroupMember = async (
-  organizationId: number,
-  groupId: number,
-  body: InviteGroupMemberBody,
-) => {
-  const { data } = await api.post<GroupMembersListResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/members/`,
-    body,
-  );
-  return data;
-};
-
-export const removeGroupMember = async (
-  organizationId: number,
+export const addGroupMember = async (
   groupId: number,
   userId: number,
+  body: AddGroupMemberBody,
 ) => {
-  const { data } = await api.delete<RemoveGroupMemberResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/members/${userId}/`,
+  const { data } = await api.post<AddGroupMemberResponse>(
+    `/groups/${groupId}/members/${userId}/`,
+    body,
   );
-
   return data;
 };
 
-export const availableGroupMembers = async (
-  organizationId: number,
-  groupId: number,
-) => {
-  const { data } = await api.get<AvailableGroupMembersListResponse>(
-    `/organizations/${organizationId}/groups/${groupId}/members/available/`,
-  );
-  return data;
+export const removeGroupMember = async (groupId: number, userId: number) => {
+  await api.delete(`/groups/${groupId}/members/${userId}/`);
 };

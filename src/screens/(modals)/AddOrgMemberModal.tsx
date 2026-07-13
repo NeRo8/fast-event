@@ -2,20 +2,18 @@ import { ScrollView } from "react-native";
 
 import { StyleSheet } from "react-native-unistyles";
 
-import { CreateInvitationForm } from "@components/forms/CreateInvitationForm";
+import { AddOrgMemberForm } from "@components/forms/AddOrgMemberForm";
 
-import { CreateInvitationModalScreenProps } from "@navigations/types";
+import { AddOrgMemberModalScreenProps } from "@navigations/types";
 
-export const CreateInvitationModalScreen = (
-  _: CreateInvitationModalScreenProps,
-) => {
+export const AddOrgMemberModalScreen = (_: AddOrgMemberModalScreenProps) => {
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
       keyboardShouldPersistTaps="handled"
     >
-      <CreateInvitationForm />
+      <AddOrgMemberForm />
     </ScrollView>
   );
 };

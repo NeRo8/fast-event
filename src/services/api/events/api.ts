@@ -1,7 +1,9 @@
 import api from "../client";
 
 import type {
+  EventDetail,
   EventResponse,
+  EventResponsesListResponse,
   EventsListResponse,
   RespondToEventInput,
 } from "./types";
@@ -13,20 +15,24 @@ export const getEvents = async (organizationId: number) => {
   return data;
 };
 
-export const getEvent = async (organizationId: number, eventId: number) => {
-  const { data } = await api.get<EventResponse>(
-    `/organizations/${organizationId}/events/${eventId}/`,
+export const getEvent = async (eventId: number) => {
+  const { data } = await api.get<EventDetail>(`/events/${eventId}/`);
+  return data;
+};
+
+export const getEventResponses = async (eventId: number) => {
+  const { data } = await api.get<EventResponsesListResponse>(
+    `/events/${eventId}/responses/`,
   );
   return data;
 };
 
 export const respondToEvent = async (
-  organizationId: number,
   eventId: number,
   body: RespondToEventInput,
 ) => {
   const { data } = await api.post<EventResponse>(
-    `/organizations/${organizationId}/events/${eventId}/respond/`,
+    `/events/${eventId}/response/`,
     body,
   );
   return data;

@@ -1,1 +1,1 @@
-export type MemberRole = "manager" | "worker" | "org_admin" | undefined;
+export type MemberRole = "admin" | "member" | undefined;

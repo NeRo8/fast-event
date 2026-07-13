@@ -1,3 +1,5 @@
+import { useMemo, useState } from "react";
+
 import { View } from "react-native";
 
 import { yupResolver } from "@hookform/resolvers/yup";
@@ -10,13 +12,17 @@ import * as yup from "yup";
 import { Button } from "@components/buttons/Button";
 import { Input } from "@components/fields/Input";
 import { GroupPickerField } from "@components/forms/widgets/GroupPickerField";
+import { ResponseOptionsField } from "@components/forms/widgets/ResponseOptionsField";
+import { DropdownPicker } from "@components/pickers/DropdownPicker";
 
+import { useEventTemplates } from "@services/api/event-templates/queries";
 import { useCreateEvent } from "@services/api/groups/mutations";
 
 type CreateEventFormValues = {
   title: string;
   description?: string;
   groupId?: number;
+  responseOptionIds: number[];
 };
 
 const schema: yup.ObjectSchema<CreateEventFormValues> = yup
@@ -24,11 +30,13 @@ const schema: yup.ObjectSchema<CreateEventFormValues> = yup
     title: yup.string().required("Title is required"),
     description: yup.string(),
     groupId: yup.number().optional(),
+    responseOptionIds: yup.array().of(yup.number().required()).required(),
   })
   .required();
 
 const defaultValues: CreateEventFormValues = {
   title: "",
+  responseOptionIds: [],
 };
 
 const resolver = yupResolver(schema);
@@ -41,16 +49,42 @@ export const CreateEventForm = ({
   showGroupSelector,
 }: CreateEventFormProps) => {
   const { mutateAsync: createEvent, isPending } = useCreateEvent();
+  const { data: templates = [] } = useEventTemplates();
   const navigation = useNavigation();
+  const [templateId, setTemplateId] = useState<number | null>(null);
+
+  const templateOptions = useMemo(
+    () =>
+      templates.map((template) => ({
+        label: template.title,
+        value: template.id,
+      })),
+    [templates],
+  );
 
   const {
     control,
     handleSubmit,
+    setValue,
     formState: { isValid },
   } = useForm<CreateEventFormValues>({
     defaultValues,
     resolver,
   });
+
+  const handleTemplateChange = (nextTemplateId: number) => {
+    setTemplateId(nextTemplateId);
+
+    const template = templates.find((t) => t.id === nextTemplateId);
+    if (!template) return;
+
+    setValue("title", template.title, { shouldValidate: true });
+    setValue("description", template.description ?? "");
+    setValue(
+      "responseOptionIds",
+      template.response_options.map((option) => option.id),
+    );
+  };
 
   const onSubmit = async (data: CreateEventFormValues) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
@@ -60,6 +94,7 @@ export const CreateEventForm = ({
         body: {
           title: data.title,
           description: data.description,
+          response_option_ids: data.responseOptionIds,
         },
         groupId: showGroupSelector ? data.groupId : undefined,
       });
@@ -73,6 +108,16 @@ export const CreateEventForm = ({
   return (
     <View style={styles.formWrapper}>
       <View style={styles.contentWrapper}>
+        {templateOptions.length > 0 && (
+          <DropdownPicker
+            label="Template"
+            placeholder="Start from a template (optional)"
+            data={templateOptions}
+            value={templateId}
+            onChange={handleTemplateChange}
+          />
+        )}
+
         <Controller
           control={control}
           name="title"
@@ -117,6 +162,18 @@ export const CreateEventForm = ({
               numberOfLines={4}
               textAlignVertical="center"
               style={styles.descriptionInput}
+            />
+          )}
+        />
+
+        <Controller
+          control={control}
+          name="responseOptionIds"
+          render={({ field: { value, onChange }, fieldState: { error } }) => (
+            <ResponseOptionsField
+              value={value}
+              onChange={onChange}
+              error={error?.message}
             />
           )}
         />

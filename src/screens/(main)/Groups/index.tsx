@@ -12,8 +12,6 @@ import { GroupsCompositeScreenProps } from "@navigations/types";
 import { useGroups } from "@services/api/groups/queries";
 import { Group } from "@services/api/groups/types";
 
-import { useOrganizationPermissionsSelector } from "@store/AppStore";
-
 const keyExtractor = (item: Group) => item.id.toString();
 
 const renderItem = ({ item }: ListRenderItemInfo<Group>) => (
@@ -29,7 +27,6 @@ const EmptyState = () => (
 );
 
 export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
-  const permissions = useOrganizationPermissionsSelector();
   const { data: groups, isLoading, refetch, isRefetching } = useGroups();
 
   const handleAddGroup = () => navigation.navigate("CreateGroupModal");
@@ -53,9 +50,7 @@ export const GroupsScreen = ({ navigation }: GroupsCompositeScreenProps) => {
         refreshing={isRefetching}
         onRefresh={refetch}
       />
-      {permissions.create_group && (
-        <FloatActionButton onPress={handleAddGroup} />
-      )}
+      <FloatActionButton onPress={handleAddGroup} />
     </>
   );
 };

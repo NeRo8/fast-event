@@ -12,8 +12,6 @@ import { GroupEventsCompositeScreenProps } from "@navigations/types";
 import { useGroupEvents } from "@services/api/groups/queries";
 import { GroupEvent } from "@services/api/groups/types";
 
-import { useGroupPermissionsSelector } from "@store/AppStore";
-
 const renderItem = ({ item }: ListRenderItemInfo<GroupEvent>) => (
   <EventItem {...item} />
 );
@@ -31,7 +29,6 @@ const EmptyState = () => (
 export const GroupEventsScreen = ({
   navigation,
 }: GroupEventsCompositeScreenProps) => {
-  const permissions = useGroupPermissionsSelector();
   const { data: events, isLoading, refetch, isRefetching } = useGroupEvents();
 
   const handleAddEvent = () => navigation.navigate("CreateEventModal");
@@ -55,9 +52,7 @@ export const GroupEventsScreen = ({
         refreshing={isRefetching}
         onRefresh={refetch}
       />
-      {permissions.create_event && (
-        <FloatActionButton onPress={handleAddEvent} />
-      )}
+      <FloatActionButton onPress={handleAddEvent} />
     </>
   );
 };

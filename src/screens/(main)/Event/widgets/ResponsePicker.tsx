@@ -1,40 +1,38 @@
-import {
-  ActivityIndicator,
-  Pressable,
-  View,
-} from "react-native";
+import { ActivityIndicator, Pressable, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
 import { useRespondToEvent } from "@services/api/events/mutations";
-import type { components } from "@services/api/schema.d";
-
-import { RESPONSE_OPTIONS } from "@constants/events";
-
-type ResponseEnum = components["schemas"]["ResponseEnum"];
-type EventResponse = components["schemas"]["EventResponse"];
+import type { ResponseOption } from "@services/api/events/types";
 
 type ResponsePickerProps = {
-  myResponse: EventResponse | undefined;
+  options: ResponseOption[];
+  selectedOptionId: number | undefined;
   eventId: number;
 };
 
 export const ResponsePicker = ({
-  myResponse,
+  options,
+  selectedOptionId,
   eventId,
 }: ResponsePickerProps) => {
+  const { theme } = useUnistyles();
   const { mutate: respond, isPending, variables } = useRespondToEvent();
-  const pendingResponse = isPending ? (variables?.body.response ?? null) : null;
+  const pendingOptionId = isPending
+    ? (variables?.body.response_option ?? null)
+    : null;
 
-  const handleRespond = (response: ResponseEnum) => {
+  const handleRespond = (responseOptionId: number) => {
     if (isPending) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-    respond({ eventId, body: { response } });
+    respond({ eventId, body: { response_option: responseOptionId } });
   };
+
+  if (options.length === 0) return null;
 
   return (
     <View style={styles.section}>
@@ -42,38 +40,37 @@ export const ResponsePicker = ({
         Your Response
       </Text>
       <View style={styles.responseGrid}>
-        {RESPONSE_OPTIONS.map((option) => {
-          const isSelected = myResponse?.response === option.value;
-          const isLoading = pendingResponse === option.value;
+        {options.map((option) => {
+          const isSelected = selectedOptionId === option.id;
+          const isLoading = pendingOptionId === option.id;
 
           return (
             <Pressable
-              key={option.value}
-              onPress={() => handleRespond(option.value)}
+              key={option.id}
+              onPress={() => handleRespond(option.id)}
               disabled={isPending}
               style={({ pressed }) => [
                 styles.responseOption,
-                isSelected && {
-                  borderColor: option.color,
-                  backgroundColor: `${option.color}14`,
-                },
+                isSelected && styles.responseOptionSelected,
                 pressed && !isPending && styles.responseOptionPressed,
               ]}
             >
               {isLoading ? (
-                <ActivityIndicator size="small" color={option.color} />
+                <ActivityIndicator size="small" color={theme.colors.tint} />
               ) : (
                 <Ionicons
-                  name={option.icon}
+                  name={
+                    isSelected ? "checkmark-circle" : "ellipse-outline"
+                  }
                   size={22}
-                  color={isSelected ? option.color : undefined}
+                  color={isSelected ? theme.colors.tint : undefined}
                 />
               )}
               <Text
                 variant={isSelected ? "labelMedium" : "body"}
                 style={[
                   styles.responseOptionLabel,
-                  isSelected && { color: option.color, fontWeight: "600" },
+                  isSelected && styles.responseOptionLabelSelected,
                 ]}
               >
                 {option.label}
@@ -114,10 +111,18 @@ const styles = StyleSheet.create((theme) => ({
     backgroundColor: theme.colors.secondarySystemBackground,
     boxShadow: theme.colors.shadowCard,
   },
+  responseOptionSelected: {
+    borderColor: theme.colors.tint,
+    backgroundColor: theme.colors.tintAlpha08,
+  },
   responseOptionPressed: {
     opacity: 0.7,
   },
   responseOptionLabel: {
     color: theme.colors.secondaryLabel,
+  },
+  responseOptionLabelSelected: {
+    color: theme.colors.tint,
+    fontWeight: "600",
   },
 }));

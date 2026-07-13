@@ -69,7 +69,7 @@ const skeletonStyles = StyleSheet.create((theme) => ({
 export interface MemberItemProps {
   firstName?: string | null;
   lastName?: string | null;
-  username: string;
+  email: string;
   joined_at: string;
   role: MemberRole;
   phoneNumber: string | undefined;
@@ -78,7 +78,7 @@ export interface MemberItemProps {
 export const MemberItem = memo(function MemberItem({
   firstName,
   lastName,
-  username,
+  email,
   joined_at,
   role,
   phoneNumber,
@@ -88,14 +88,14 @@ export const MemberItem = memo(function MemberItem({
       <MemberAvatarCol
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
         role={role}
       />
       <MemberInfoBlock
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
         phoneNumber={phoneNumber}
       />

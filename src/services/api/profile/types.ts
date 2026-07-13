@@ -1,4 +1,4 @@
-import type { ResponseBody, ResponseItem } from "../types";
+import type { ResponseBody } from "../types";
 
 export type ProfileResponse = ResponseBody<"auth_me_retrieve">;
-export type Profile = ResponseItem<"auth_me_retrieve">;
+export type Profile = ProfileResponse;

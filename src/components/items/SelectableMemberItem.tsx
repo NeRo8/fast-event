@@ -12,7 +12,7 @@ import { MemberRole } from "./widgets/memberTypes";
 export interface SelectableMemberItemProps {
   firstName?: string | null;
   lastName?: string | null;
-  username: string;
+  email: string;
   joined_at: string;
   role: MemberRole;
   isSelected: boolean;
@@ -21,7 +21,7 @@ export interface SelectableMemberItemProps {
 export const SelectableMemberItem = memo(function SelectableMemberItem({
   firstName,
   lastName,
-  username,
+  email,
   joined_at,
   role,
   isSelected,
@@ -33,14 +33,14 @@ export const SelectableMemberItem = memo(function SelectableMemberItem({
       <MemberAvatarCol
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
         role={role}
       />
       <MemberInfoBlock
         firstName={firstName}
         lastName={lastName}
-        username={username}
+        email={email}
         joinedAt={joined_at}
       />
       {isSelected && (

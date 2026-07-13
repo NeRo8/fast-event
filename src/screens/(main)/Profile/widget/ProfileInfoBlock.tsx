@@ -44,7 +44,7 @@ export const ProfileInfoBlock = () => {
         </Text>
       )}
       <Text variant="labelMedium" style={styles.username}>
-        @{profile?.username}
+        {profile?.email}
       </Text>
     </View>
   );

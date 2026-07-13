@@ -12,13 +12,11 @@ import { MembersScreenProps } from "@navigations/types";
 import { useOrgMembers } from "@services/api/organizations/queries";
 import { OrgMember } from "@services/api/organizations/types";
 
-import { useOrganizationPermissionsSelector } from "@store/AppStore";
-
 const renderItem = ({ item }: ListRenderItemInfo<OrgMember>) => (
   <MemberItem
     firstName={item.user.first_name}
     lastName={item.user.last_name}
-    username={item.user.username}
+    email={item.user.email}
     joined_at={item.joined_at}
     role={item.role}
     phoneNumber={item.user.phone_number}
@@ -36,10 +34,9 @@ const EmptyState = () => (
 );
 
 export const MembersScreen = ({ navigation }: MembersScreenProps) => {
-  const permissions = useOrganizationPermissionsSelector();
   const { data: members, isLoading, refetch, isRefetching } = useOrgMembers();
 
-  const handleAddMember = () => navigation.navigate("CreateInvitationModal");
+  const handleAddMember = () => navigation.navigate("AddOrgMemberModal");
 
   if (isLoading)
     return (
@@ -60,9 +57,7 @@ export const MembersScreen = ({ navigation }: MembersScreenProps) => {
         refreshing={isRefetching}
         onRefresh={refetch}
       />
-      {permissions.invite_members && (
-        <FloatActionButton onPress={handleAddMember} />
-      )}
+      <FloatActionButton onPress={handleAddMember} />
     </>
   );
 };

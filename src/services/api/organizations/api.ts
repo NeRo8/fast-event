@@ -1,9 +1,9 @@
 import api from "../client";
 
 import type {
-  CreateInvitationInput,
+  AddOrgMemberBody,
+  AddOrgMemberResponse,
   OrgMembersListResponse,
-  OrganizationInvitationsListResponse,
   OrganizationResponse,
   OrganizationsListResponse,
 } from "./types";
@@ -27,20 +27,20 @@ export const getOrgMembers = async (organizationId: number) => {
   return data;
 };
 
-export const getOrganizationInvitations = async (organizationId: number) => {
-  const { data } = await api.get<OrganizationInvitationsListResponse>(
-    `/organizations/${organizationId}/invitations/`,
+export const addOrgMember = async (
+  organizationId: number,
+  body: AddOrgMemberBody,
+) => {
+  const { data } = await api.post<AddOrgMemberResponse>(
+    `/organizations/${organizationId}/members/`,
+    body,
   );
   return data;
 };
 
-export const createInvitation = async (
+export const removeOrgMember = async (
   organizationId: number,
-  body: CreateInvitationInput,
+  userId: number,
 ) => {
-  const { data } = await api.post(
-    `/organizations/${organizationId}/invitations/`,
-    body,
-  );
-  return data;
+  await api.delete(`/organizations/${organizationId}/members/${userId}/`);
 };

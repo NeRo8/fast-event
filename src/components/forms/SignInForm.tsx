@@ -14,13 +14,16 @@ import { useSignIn } from "@services/api/auth/mutations";
 import { useSetCredentials } from "@store/AuthStore";
 
 type SignInFormValues = {
-  username: string;
+  email: string;
   password: string;
 };
 
 const schema: yup.ObjectSchema<SignInFormValues> = yup
   .object({
-    username: yup.string().required("Username is required"),
+    email: yup
+      .string()
+      .email("Enter a valid email")
+      .required("Email is required"),
     password: yup
       .string()
       .min(8, "Password must be at least 8 characters")
@@ -30,7 +33,7 @@ const schema: yup.ObjectSchema<SignInFormValues> = yup
   .required();
 
 const defaultValues: SignInFormValues = {
-  username: "artur.duchenko@gmail.com",
+  email: "artur.duchenko@gmail.com",
   password: "adminadmin",
 };
 
@@ -65,16 +68,19 @@ export const SignInForm = () => {
       <View style={styles.contentWrapper}>
         <Controller
           control={control}
-          name="username"
+          name="email"
           render={({ field: { value, onChange }, fieldState: { error } }) => (
             <Input
-              label="Username"
-              placeholder="Username"
+              label="Email"
+              placeholder="Email"
               icon="mail-outline"
               value={value}
               onChangeText={onChange}
               error={error?.message}
               editable={!isPending}
+              keyboardType="email-address"
+              autoComplete="email"
+              autoCapitalize="none"
             />
           )}
         />

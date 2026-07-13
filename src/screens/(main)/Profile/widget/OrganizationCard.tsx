@@ -56,11 +56,6 @@ export const OrganizationCard = () => {
     navigation.navigate("ChooseOrganization");
   };
 
-  const handleInvitations = () => {
-    Haptics.selectionAsync();
-    navigation.navigate("OrganizationInvitations");
-  };
-
   if (isLoading || isFetching) return <OrganizationCardSkeleton />;
 
   return (
@@ -77,13 +72,13 @@ export const OrganizationCard = () => {
           <Text variant="subHeaderSmall" style={styles.orgName}>
             {organization?.name ?? "—"}
           </Text>
-          {!!organization?.description && (
+          {!!organization?.location && (
             <Text
               variant="description"
               style={styles.orgDescription}
               numberOfLines={2}
             >
-              {organization.description}
+              {organization.location}
             </Text>
           )}
         </View>
@@ -98,18 +93,6 @@ export const OrganizationCard = () => {
       >
         <Text variant="body" style={styles.changeOrgText}>
           Switch organization
-        </Text>
-        <Ionicons name="chevron-forward" size={16} color={theme.colors.tint} />
-      </Pressable>
-      <Pressable
-        onPress={handleInvitations}
-        style={({ pressed }) => [
-          styles.changeOrgRow,
-          pressed && styles.pressed,
-        ]}
-      >
-        <Text variant="body" style={styles.changeOrgText}>
-          Invitations
         </Text>
         <Ionicons name="chevron-forward" size={16} color={theme.colors.tint} />
       </Pressable>

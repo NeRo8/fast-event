@@ -3,16 +3,10 @@ import { useUnistyles } from "react-native-unistyles";
 
 import { ChooseOrganizationScreen } from "@screens/(main)/ChooseOrganization";
 import { EventScreen } from "@screens/(main)/Event";
-import { OrganizationInvitationsScreen } from "@screens/(main)/OrgInvitations";
 import { AddMemberToGroupModalScreen } from "@screens/(modals)/AddMemberToGroupModal";
+import { AddOrgMemberModalScreen } from "@screens/(modals)/AddOrgMemberModal";
 import { CreateEventModalScreen } from "@screens/(modals)/CreateEventModal";
 import { CreateGroupModalScreen } from "@screens/(modals)/CreateGroupModal";
-import { CreateInvitationModalScreen } from "@screens/(modals)/CreateInvitationModal";
-
-import {
-  useGroupPermissions,
-  useOrganizationPermissions,
-} from "@services/api/permissions/queries";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
@@ -27,8 +21,6 @@ export const GlobalNavigation = () => {
   const hasDefaultOrganization = useSelectedOrganizationIdSelector();
   const { theme } = useUnistyles();
 
-  useOrganizationPermissions();
-  useGroupPermissions();
   useDeviceRegistration();
 
   return (
@@ -103,20 +95,11 @@ export const GlobalNavigation = () => {
         }}
       />
       <GlobalNativeStack.Screen
-        name="OrganizationInvitations"
-        component={OrganizationInvitationsScreen}
+        name="AddOrgMemberModal"
+        component={AddOrgMemberModalScreen}
         options={{
           headerShown: true,
-          headerTitle: "Invitations",
-          presentation: "modal",
-        }}
-      />
-      <GlobalNativeStack.Screen
-        name="CreateInvitationModal"
-        component={CreateInvitationModalScreen}
-        options={{
-          headerShown: true,
-          headerTitle: "Create Invitation",
+          headerTitle: "Add Member",
           presentation: "modal",
         }}
       />

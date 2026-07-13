@@ -15,7 +15,7 @@ import { MemberRole } from "./memberTypes";
 interface MemberAvatarColProps {
   firstName?: string | null;
   lastName?: string | null;
-  username: string;
+  email: string;
   joinedAt: string;
   role: MemberRole;
 }
@@ -23,10 +23,11 @@ interface MemberAvatarColProps {
 export const MemberAvatarCol = memo(function MemberAvatarCol({
   firstName,
   lastName,
+  email,
   role,
 }: MemberAvatarColProps) {
-  const initials = getUserInitials(firstName, lastName);
-  const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.worker;
+  const initials = getUserInitials(firstName, lastName) ?? email[0]?.toUpperCase();
+  const roleBadge = role ? ROLE_CONFIG[role] : ROLE_CONFIG.member;
 
   return (
     <View style={styles.avatarCol}>

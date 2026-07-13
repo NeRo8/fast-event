@@ -1,73 +1,63 @@
 import { View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { StyleSheet } from "react-native-unistyles";
+import { StyleSheet, useUnistyles } from "react-native-unistyles";
 
 import { Text } from "@components/Text";
 
-import type { EventResponseItem as EventResponseItemType } from "@services/api/events/types";
+import type { EventResponse } from "@services/api/events/types";
 
-import { RESPONSE_OPTIONS } from "@constants/events";
+import { getUserFullname, getUserInitials } from "@utils/user";
 
-type getUserInitialsParams = {
-  firstName?: string;
-  lastName?: string;
-  username: string;
-};
-
-const getUserInitials = ({
-  firstName,
-  lastName,
-  username,
-}: getUserInitialsParams) => {
-  const first = firstName?.[0] ?? "";
-  const last = lastName?.[0] ?? "";
-  return (first + last).toUpperCase() || username[0].toUpperCase();
+type EventResponseItemProps = {
+  response: EventResponse;
+  responseLabel: string;
 };
 
 export const EventResponseItem = ({
   response,
-  user,
-}: EventResponseItemType) => {
-  const cfg = RESPONSE_OPTIONS.find((o) => o.value === response)!;
+  responseLabel,
+}: EventResponseItemProps) => {
+  const { theme } = useUnistyles();
+  const { user, comment } = response;
+
+  const initials =
+    getUserInitials(user.first_name, user.last_name) ??
+    user.email[0]?.toUpperCase();
+  const fullName = getUserFullname(user.first_name, user.last_name);
 
   return (
     <View style={styles.responseRow}>
       <View style={styles.avatar}>
         <Text variant="subHeaderSmall" style={styles.avatarText}>
-          {getUserInitials({
-            firstName: user.first_name,
-            lastName: user.last_name,
-            username: user.username,
-          })}
+          {initials}
         </Text>
       </View>
       <View style={styles.responseInfo}>
         <Text variant="subHeaderSmall" style={styles.responseName}>
-          {user.first_name && user.last_name
-            ? `${user.first_name} ${user.last_name}`
-            : user.username}
+          {fullName ?? user.email}
         </Text>
         <View style={styles.responseStatusRow}>
-          <Ionicons name={cfg.icon} size={13} color={cfg.color} />
-          <Text variant="labelMedium" style={[styles.responseStatus, { color: cfg.color }]}>
-            {cfg.label}
+          <Ionicons
+            name="checkmark-circle-outline"
+            size={13}
+            color={theme.colors.tint}
+          />
+          <Text variant="labelMedium" style={styles.responseStatus}>
+            {responseLabel}
           </Text>
         </View>
+        {!!comment && (
+          <Text variant="description" style={styles.comment}>
+            {comment}
+          </Text>
+        )}
       </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create((theme) => ({
-  sectionTitle: {
-    fontSize: 13,
-    fontWeight: "600",
-    color: theme.colors.secondaryLabel,
-    textTransform: "uppercase",
-    letterSpacing: 0.6,
-    paddingHorizontal: 2,
-  },
   responseRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -100,5 +90,9 @@ const styles = StyleSheet.create((theme) => ({
   },
   responseStatus: {
     fontWeight: "500",
+    color: theme.colors.tint,
+  },
+  comment: {
+    color: theme.colors.tertiaryLabel,
   },
 }));

@@ -84,9 +84,8 @@ export type GlobalStackParamList = {
       }
     | undefined;
   ChooseOrganization: undefined;
-  OrganizationInvitations: undefined;
   AddMemberToGroupModal: undefined;
-  CreateInvitationModal: undefined;
+  AddOrgMemberModal: undefined;
 };
 
 type GlobalNativeStackNavigationScreenProps<
@@ -104,8 +103,8 @@ export type ChooseOrganizationScreenProps =
   GlobalNativeStackNavigationScreenProps<"ChooseOrganization">;
 export type AddMemberToGroupModalScreenProps =
   GlobalNativeStackNavigationScreenProps<"AddMemberToGroupModal">;
-export type CreateInvitationModalScreenProps =
-  GlobalNativeStackNavigationScreenProps<"CreateInvitationModal">;
+export type AddOrgMemberModalScreenProps =
+  GlobalNativeStackNavigationScreenProps<"AddOrgMemberModal">;
 export type GlobalNativeStackNavigationProp<
   T extends keyof GlobalStackParamList = keyof GlobalStackParamList,
 > = NativeStackNavigationProp<GlobalStackParamList, T>;

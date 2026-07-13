@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 import { useSelectedOrganizationIdSelector } from "@store/AppStore";
 
-import { getEvent, getEvents } from "./api";
+import { getEvent, getEventResponses, getEvents } from "./api";
 
 export const useEvents = () => {
   const organizationId = useSelectedOrganizationIdSelector();
@@ -20,16 +20,14 @@ export const useEvents = () => {
   });
 };
 
-export const useEvent = (eventId: number) => {
-  const organizationId = useSelectedOrganizationIdSelector();
-
-  return useQuery({
-    queryKey: ["event", organizationId, eventId],
-    queryFn: () => {
-      if (!organizationId) {
-        throw new Error("Organization ID is required");
-      }
-      return getEvent(organizationId, eventId);
-    },
+export const useEvent = (eventId: number) =>
+  useQuery({
+    queryKey: ["event", eventId],
+    queryFn: () => getEvent(eventId),
   });
-};
+
+export const useEventResponses = (eventId: number) =>
+  useQuery({
+    queryKey: ["eventResponses", eventId],
+    queryFn: () => getEventResponses(eventId),
+  });

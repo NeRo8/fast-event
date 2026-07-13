@@ -16,7 +16,7 @@ type OrganizationItemProps = Organization & {
 
 export const OrganizationItem = ({
   name,
-  description,
+  location,
   onPress,
   isSelected,
 }: OrganizationItemProps) => {
@@ -54,13 +54,13 @@ export const OrganizationItem = ({
 
           <View style={styles.textBlock}>
             <Text variant="subHeaderSmall">{name}</Text>
-            {!!description && (
+            {!!location && (
               <Text
                 variant="description"
                 style={styles.description}
                 numberOfLines={1}
               >
-                {description}
+                {location}
               </Text>
             )}
           </View>
